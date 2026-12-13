@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta name="description" content="Explore Terra in interactive WebGPU scenes, from playable physics to GPU animation. Inspect the TypeScript source for each scene.">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./navigation.css">
+  <title>Terra · Demo gallery</title>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h3m4 0h11M3 12h3m4 0h11M3 19h3m4 0h11"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></symbol>
+    <symbol id="lines" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a4 4 0 0 1 0 8h-4m3-3-3 3 3 3M3 18h5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="grow" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <div class="wrap">
+    <header>
+      <div class="brand"><img src="./mark.svg" alt="" width="34" height="30">Terra</div>
+      <h1>Demo gallery</h1>
+      <button id="browse-scenes" class="quiet" type="button">Browse scenes <svg><use href="#down"/></svg></button>
+      <button id="search" aria-label="Find a scene" aria-haspopup="dialog"><svg><use href="#find"/></svg><span>Find a scene</span><kbd>/</kbd></button>
+      <button id="info" class="quiet" aria-haspopup="dialog">About Terra <span aria-hidden="true">↗</span></button>
+    </header>
+    <main>
+      <section class="feature" aria-labelledby="title">
+        <img id="hero" fetchpriority="high" alt="A trefoil woven from copper, pink and violet wires">
+        <div class="intro">
+          <div class="label"><i></i>Featured scene <span>/</span> WebGPU</div>
+          <h2 id="title">Solar Knot</h2>
+          <p>Orbit a braid of 28 metallic strands. Move the key light to trace the path of a trefoil knot.</p>
+          <div class="actions">
+            <a class="button primary" href="#solar"><svg><use href="#play"/></svg>Play scene</a>
+            <button class="button" id="source"><svg><use href="#code"/></svg>View code</button>
+          </div>
+        </div>
+      </section>
+      <section id="catalog" aria-labelledby="more">
+        <div class="browse">
+          <h2 id="more"><span id="listing-name">More scenes</span> <span id="count" aria-live="polite"></span></h2>
+          <label class="filter-query"><svg><use href="#find"/></svg><input id="query" type="search" aria-label="Filter by name or technique" placeholder="Filter by name or technique" autocomplete="off"></label>
+          <select id="category-picker" aria-label="Scene category"></select>
+          <div class="view-mode" role="group" aria-label="Gallery layout">
+            <button type="button" aria-label="Grid view" title="Grid view" aria-pressed="true"><svg><use href="#grid"/></svg></button>
+            <button type="button" aria-label="List view" title="List view" aria-pressed="false"><svg><use href="#list"/></svg></button>
+          </div>
+          <div id="filters" role="group" aria-label="Filter scenes"></div>
+        </div>
+        <div class="cards"></div>
+        <div id="empty-results" hidden><p>No scenes match these filters.</p><button class="button" id="clear-filters">Show all scenes</button></div>
+      </section>
+    </main>
+    <footer><a href="./credits.html">Demo credits ↗</a><span>TypeScript &nbsp; / &nbsp; WebGPU</span></footer>
+  </div>
+
+  <dialog id="player" aria-labelledby="name">
+    <div class="bar">
+      <button id="back" class="quiet"><svg><use href="#prev"/></svg>Gallery</button>
+      <div class="scene-nav" role="group" aria-label="Browse scenes">
+        <button id="previous" class="square" aria-label="Previous scene" aria-keyshortcuts="["><svg><use href="#prev"/></svg><img alt=""></button>
+        <button id="switch" type="button" title="Find a scene (/)" aria-label="Find a scene" aria-haspopup="dialog" autofocus>
+          <span class="scene-title"><span id="name"></span><svg><use href="#down"/></svg></span>
+          <span class="scene-sub"><span id="scope"></span><span id="position"></span></span>
+        </button>
+        <button id="next-scene" class="square" aria-label="Next scene" aria-keyshortcuts="]"><img alt=""><svg><use href="#next"/></svg></button>
+      </div>
+      <div class="scene-actions">
+      <a class="square" id="standalone" hidden title="Open standalone demo" aria-label="Open standalone demo" target="_blank" rel="noopener"><svg><use href="#open"/></svg></a>
+      <button id="share" class="square" title="Copy scene link" aria-label="Copy scene link"><svg><use href="#link"/></svg></button>
+      <button class="button" id="scene-code" aria-label="View code"><svg><use href="#code"/></svg>View code</button>
+      <button id="quick-toggle" class="button" type="button" hidden>Pause</button>
+      <button id="expand" class="square" type="button" title="Expand scene (F)" aria-label="Expand scene" aria-keyshortcuts="F"><svg><use href="#grow"/></svg></button>
+      </div>
+    </div>
+    <div class="stage">
+      <img alt="" id="still">
+      <canvas tabindex="0" aria-label="3D scene. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+      <div id="metrics" hidden aria-label="Frame statistics"></div>
+      <p id="message" role="status"></p>
+      <span id="notice" role="status"></span>
+      <button id="retry" class="button primary" hidden>Retry WebGPU</button>
+    </div>
+    <div id="tools" hidden>
+      <input id="local" type="file" hidden>
+      <button class="button" id="open-local" hidden></button>
+      <button class="quiet" id="restore" hidden>Restore demo</button>
+      <button class="button primary" id="action" hidden></button>
+      <span id="file-state" role="status"></span>
+      <label id="tune" hidden><span></span><input type="range" min="0" max="100" step="1"><output></output></label>
+    </div>
+    <div class="bar controls">
+      <button id="toggle" class="button primary">Pause</button>
+      <button id="reset" class="square" title="Reset scene" aria-label="Reset scene"><svg><use href="#replay"/></svg></button>
+      <button id="stats" class="button" aria-controls="metrics" aria-pressed="false">Stats</button>
+      <span class="hint">Drag to orbit · Scroll or pinch to zoom</span>
+      <span id="detail"></span>
+    </div>
+  </dialog>
+
+  <dialog id="finder" aria-label="Find a scene">
+    <div class="bar">
+      <svg><use href="#find"/></svg>
+      <input type="search" enterkeyhint="go" aria-label="Scene or technique" placeholder="Search scenes and techniques" autocomplete="off" autofocus>
+      <button data-close class="square" aria-label="Close search"><svg><use href="#close"/></svg></button>
+    </div>
+    <ul></ul>
+    <p role="status" hidden>No matches. Try “lighting” or “GPU”.</p>
+  </dialog>
+
+  <dialog id="files" aria-label="TypeScript source">
+    <div class="bar">
+      <h2 id="brief-title" hidden>Agent brief</h2>
+      <select aria-label="Source file"></select>
+      <button id="wrap" class="square" title="Wrap lines" aria-label="Wrap lines" aria-pressed="false"><svg><use href="#lines"/></svg></button>
+      <button id="copy" class="button">Copy</button>
+      <button data-close class="square" aria-label="Close source"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="source-heading">
+      <p id="file-path"></p>
+      <button id="brief" class="button" type="button" aria-pressed="false" aria-controls="listing">Agent brief</button>
+    </div>
+    <pre tabindex="0" id="listing"><code></code></pre>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="bar"><h2 id="about-title">About Terra</h2><button data-close class="square" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <article>
+      <p>Terra is a TypeScript 3D engine for WebGPU, built for AI coding agents. The engine includes skills, API lookup and tested examples. All 39 bundled scenes run from the gallery. The optional City Streaming scene fetches live data from Helsinki.</p>
+      <p>Choose a scene to render it live. Drag to orbit, scroll to zoom, or focus the canvas and use the arrow and +/− keys. Previews and source work without WebGPU. In View code, choose Agent brief to copy a task and checks for a coding agent.</p>
+      <p>Press <kbd>/</kbd> to find a scene or technique. In the core player, use <kbd>[</kbd> and <kbd>]</kbd> to switch scenes. Where Expand is available press <kbd>F</kbd> to expand the scene and <kbd>Esc</kbd> to restore the controls.</p>
+      <p>Try a self-contained GLB in Orrery or a track in Pulse Rings. Files are read locally in your browser. Stats shows the mean frame interval and CPU work over 30 intervals.</p>
+      <button class="button primary" data-close>Explore scenes</button>
+    </article>
+  </dialog>
+  <noscript>Enable JavaScript to explore the scenes.</noscript>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

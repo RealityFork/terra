@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra specular IBL reflection direction GPU test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 920px; margin: auto; }
+    pre { min-height: 260px; white-space: pre-wrap; background: #1a222d; padding: 14px; border: 1px solid #394658; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Split-sum specular reflection direction</h1>
+    <p>This standalone WebGPU fixture uses six asymmetric cubemap faces and compares numeric readback against an independent CPU face/mip selection and the specular helper's CPU DFG evaluator. Cases cover all signed cube axes using varied camera-view and surface-normal vectors. The shader is a fixture implementation of the experimental split-sum prototype; specular IBL is not connected to the GLB viewer shader.</p>
+    <pre id="result">Running WebGPU reflection checks…</pre>
+    <p>Limits: directional sampling and split-sum composition only. It does not prove the viewer material pipeline, full environment prefilter quality, energy conservation with diffuse SH, or production performance. Inputs and intermediate textures are linear HDR rgba16float.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/specular-ibl-reflection-browser-test.ts"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GLB workgroup compaction A/B fixture</title>
+  <style>
+    body { margin: 0; padding: 24px; color: #e8edf4; background: #101820; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    pre { white-space: pre-wrap; padding: 16px; background: #18232e; border: 1px solid #344352; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GLB workgroup compaction A/B fixture</h1>
+    <p>Runs a generated static GLB through the importer and cluster preparation, then compares direct, per-cluster indirect, and workgroup compacted output. Requires WebGPU.</p>
+    <p>Workgroup compaction uses two GPU compute passes and one CPU-submitted indexed indirect draw. This fixture avoids overlapping triangles and does not claim equivalence for arbitrary assets with depth ties.</p>
+    <pre id="result" data-state="running">Running GPU checks…</pre>
+  </main>
+  <script type="module" src="/tests/support/terra/gltf-workgroup-compaction-browser-test.ts"></script>
+</body>
+</html>

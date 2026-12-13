@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Installed Terra examples</title>
+<style>
+  canvas { display: block; width: min(640px, 94vw); height: 360px; margin: 20px auto; touch-action: none; }
+</style>
+<input id="file" type="file">
+<button id="play">Play</button>
+<button id="reset">Reset</button>
+<button id="stop">Stop</button>
+<output id="state">idle</output>
+<output id="events"></output>
+<canvas></canvas>
+<script type="module">
+  import { openModel } from './inspect-model.ts';
+  import { startPickupGame } from './pickup-game.ts';
+
+  const canvas = document.querySelector('canvas');
+  const state = document.querySelector('#state');
+  const events = document.querySelector('#events');
+  let view, game, frame;
+  window.readRound = () => game?.read();
+  const report = error => { state.textContent = 'error ' + String(error); };
+  const record = value => { events.textContent += value + ' '; };
+
+  function draw() {
+    try {
+      view.draw();
+      frame = requestAnimationFrame(draw);
+    } catch (error) { report(error); }
+  }
+
+  async function change(mode, file) {
+    try {
+      state.textContent = 'loading';
+      cancelAnimationFrame(frame);
+      await view?.dispose();
+      await game?.dispose();
+      view = game = undefined;
+      events.textContent = '';
+      if (mode === 'model') {
+        view = await openModel(canvas, file, hit => record(hit?.nodeIndex ?? 'miss'), report);
+      } else if (mode === 'game') {
+        game = await startPickupGame(canvas, window, record, report);
+      }
+      state.textContent = mode;
+      if (view) draw();
+    } catch (error) { report(error); }
+  }
+
+  document.querySelector('#file').onchange = ({ target }) => {
+    const file = target.files[0];
+    target.value = '';
+    if (file) void change('model', file);
+  };
+  document.querySelector('#play').onclick = () => change('game');
+  document.querySelector('#stop').onclick = () => change('stopped');
+  document.querySelector('#reset').onclick = () => {
+    view?.reset();
+    game?.restart();
+    events.textContent = '';
+  };
+</script>

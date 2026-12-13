@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra viewer material ABI variant compatibility</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 2rem; background: #111820; color: #e6edf3; }
+    pre { white-space: pre-wrap; padding: 1rem; background: #1b2733; }
+    [data-state="pass"] { color: #7ee787; } [data-state="fail"] { color: #ff7b72; }
+  </style>
+</head>
+<body>
+  <h1>Production 160-byte material ABI compatibility</h1>
+  <p>Compiles the direct, SSAO, directional shadow, CSM box9/cross5, and specular production WGSL variants with independent metallic-roughness and emissive UV rows.</p>
+  <pre id="status" data-state="running">Compiling WebGPU shader variants…</pre>
+  <script type="module" src="/tests/terra-viewer-pbr-texture-uv-variants-gpu.browser.ts"></script>
+</body>
+</html>

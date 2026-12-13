@@ -1,0 +1,67 @@
+name: Terra checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Build, test and install on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Check release files for private paths and credential patterns
+        run: npm run check:release
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build Terra library
+        run: npm run build
+      - name: Check the package file list against the build
+        run: git diff --exit-code -- packages/terra-experimental/package.json
+      - name: Type-check and build the standalone gallery
+        run: npm run build:gallery
+      - name: Run CPU tests
+        run: npm test
+      - name: Check installed package consumer
+        run: npm run test:archive-consumer --prefix packages/terra-experimental
+      - name: Build browser checks
+        if: runner.os == 'Linux'
+        run: npm run build:checks && npm run build:baked-gi-checks
+      - name: Install Chromium for software WebGPU
+        if: runner.os == 'Linux'
+        run: npx --no-install playwright-core install --with-deps chromium
+      - name: Build and verify the site, API and release files
+        if: runner.os == 'Linux'
+        env:
+          TERRA_BROWSER_CHANNEL: chromium
+        run: |
+          npm run build:site
+          npm run check:release:artifacts
+          npm run test:site
+      - name: Check installed Terra, interactive examples and renderer on software WebGPU
+        if: runner.os == 'Linux'
+        env:
+          TERRA_BROWSER_CHANNEL: chromium
+        run: npm run test:release-browser:software
+      - name: Check gallery scenes, local files and mobile previews
+        if: runner.os == 'Linux'
+        env:
+          TERRA_BROWSER_CHANNEL: chromium
+        run: npm run test:gallery -- --software

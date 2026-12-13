@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Terra quantized textured GLB GPU fixture</title>
+<style>body{font:16px/1.5 system-ui;background:#10141b;color:#e4ebf4;margin:2rem}pre{white-space:pre-wrap}</style>
+</head><body><h1>Quantized textured GLB GPU fixture</h1>
+<p>Production viewer import, scene preparation and packing; diagnostic GPU shader and pixel readback. This is not the production viewer shader or a full viewer render.</p>
+<pre id="status" role="status">Running…</pre>
+<script type="module">
+const status = document.querySelector('#status');
+try {
+  const { runQuantizedTexturedGpuFixture } = await import('/tests/terra-quantized-textured-gpu.browser.ts');
+  status.textContent = await runQuantizedTexturedGpuFixture();
+  status.dataset.result = 'pass';
+} catch (error) {
+  status.textContent = error instanceof Error ? error.stack || error.message : String(error);
+  status.dataset.result = 'fail';
+}
+</script></body></html>

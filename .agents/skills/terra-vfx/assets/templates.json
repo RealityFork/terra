@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "families": {
+    "ember-shot": {
+      "launch": "ember-launch",
+      "flight": "ember-flight",
+      "impact": "ember-impact"
+    }
+  },
+  "templates": {
+    "ember-launch": {
+      "brief": "recipes/ember-launch.brief.json",
+      "summary": "Warm ignition at the launch anchor."
+    },
+    "ember-flight": {
+      "brief": "recipes/ember-flight.brief.json",
+      "summary": "Warm moving bolt core. Move its handle with the projectile."
+    },
+    "ember-impact": {
+      "brief": "recipes/ember-impact.brief.json",
+      "summary": "Fire flipbook, expanding floor ring and sparse rising fragments."
+    },
+    "mending-aura": {
+      "brief": "recipes/mending-aura.brief.json",
+      "summary": "Ground seal and upward healing wave at a confirmed heal."
+    },
+    "ward-hit": {
+      "brief": "recipes/ward-hit.brief.json",
+      "summary": "Small violet fracture at the contact point of a shield hit."
+    },
+    "rift-open": {
+      "brief": "recipes/rift-open.brief.json",
+      "summary": "Ground portal opening with a spiral and activation cue."
+    },
+    "fractal-aura": {
+      "brief": "recipes/fractal-aura.brief.json",
+      "summary": "Branch-by-branch lightning, swept ground runes and a rising spiral."
+    },
+    "phase-break": {
+      "brief": "recipes/phase-break.brief.json",
+      "summary": "Low-profile surface flash and irregular shockwave."
+    },
+    "crescent-sweep": {
+      "brief": "recipes/crescent-sweep.brief.json",
+      "summary": "View-facing crescent with a swept reveal and a shorter residual stroke."
+    },
+    "storm-mark": {
+      "brief": "recipes/storm-mark.brief.json",
+      "summary": "Floor-bound electrical crack followed by a marked footprint."
+    },
+    "tide-contact": {
+      "brief": "recipes/tide-contact.brief.json",
+      "summary": "Stylized splash cue with an expanding water-plane ripple."
+    }
+  }
+}

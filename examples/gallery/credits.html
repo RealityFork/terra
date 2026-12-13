@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./labs/stage.css">
+  <title>Demo credits · Terra</title>
+  <style>
+    main { max-width:76ch; margin:auto; padding:24px 24px 64px }
+    h1 { margin-top:1.6em; letter-spacing:-.04em }
+    li { margin-bottom:18px; color:var(--muted) }
+    a { color:var(--orange) }
+    summary { cursor:pointer; color:var(--orange) }
+    pre { white-space:pre-wrap; font-size:14px }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./">← Demo gallery</a>
+    <h1>Models and terrain</h1>
+    <ul>
+    <li><a href="https://polyhaven.com/a/marble_bust_01">Marble Bust 01</a> by Rico Cilliers, <a href="https://polyhaven.com/a/lion_head">Lion Head</a> by Tina, and <a href="https://polyhaven.com/a/cobblestone_05">Cobblestone 05</a> by Rob Tuytel. Poly Haven, CC0. The models keep their geometry and textures. Their glTF packaging was converted to GLB.</li>
+    <li><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox">Fox</a> by PixelMannen, CC0. Rigging and animation by tomkranis, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. glTF conversion by Asobo Studio and scurest. The model keeps its original geometry and animation. Its primitive was indexed and face normals were added for Terra’s GPU skinning path.</li>
+    <li><a href="https://polyhaven.com/a/rock_moss_set_01">Rock Moss Set 01</a> by Kless Gyzen and <a href="https://polyhaven.com/a/leafy_grass">Leafy Grass</a> by Charlotte Baglioni. Poly Haven, CC0.</li>
+    <li>Grand Canyon elevation uses <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>, a U.S. tile built from elevation datasets detailed in the <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">upstream attribution</a>. Terrain Raycast uses the elevation mesh for surface picking. Alpine Inversion uses a separate Terrarium mosaic of the Swiss Alps at zoom 13, tile columns 4274–4277 and rows 2893–2898.</li>
+    </ul>
+    <h1 id="tokyo">Littlest Tokyo</h1>
+    <p><a href="https://glenatron.artstation.com/projects/AJGbV">Littlest Tokyo</a> by
+      <a href="https://sketchfab.com/glenatron">Glen Fox (glenatron)</a>,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      The <a href="https://threejs.org/examples/models/gltf/LittlestTokyo.glb">original GLB</a>
+      appears in the Three.js Animation / Keyframes example.</p>
+    <p>The Terra conversion decodes Draco geometry, removes duplicate keyframe times, uses alpha masking,
+      bakes skinned meshes into their rest poses and omits the ambient occlusion map from the second UV set.</p>
+    <h1>Worlds, characters and sound</h1>
+    <ul>
+      <li><strong>Black Fairway</strong> features The Black Wake, an original galleon by RealityFork.
+        The model was built procedurally in Blender with Python. Terra and Three.js load the same GLB
+        with 173,154 triangles, 17 material groups and four embedded textures.
+        <details><summary>Three.js license</summary><pre id="three-license"></pre></details></li>
+      <li>RealityFork created Runner, Infantry and Shieldbearer for IdleTowerD using Tripo.
+        Gatebreaker, Lookout and Crowd Clash use these character models and their original Run and Idle animations.</li>
+      <li>Global Illumination uses the <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Sponza">Sponza atrium</a>, © 2016 Crytek, distributed by Khronos.
+        <a id="sponza-license" href="https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/LICENSES/LicenseRef-CRYENGINE-Agreement.txt">CRYENGINE Limited License Agreement</a>.
+        The <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/Sponza/LICENSE.md">Khronos metadata</a>
+        is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Links and preview paths were adapted for this gallery.</li>
+      <li>The Light of Terra features <em>Neuroglitch Protocol</em>, created by RealityFork with Suno.
+        The particle choreography is adapted from The Light.</li>
+      <li>City Streaming uses <a href="https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d">Helsinki 3D</a> data, © City of Helsinki, CC BY 4.0.</li>
+    </ul>
+    <script type="module">
+      import sponza from './assets/sponza/LicenseRef-CRYENGINE-Agreement.txt?url&no-inline';
+      import three from '../../node_modules/three/LICENSE?raw';
+      document.querySelector('#sponza-license').href = sponza;
+      document.querySelector('#three-license').textContent = three;
+    </script>
+    <h1>Scene inspiration</h1>
+    <ul>
+    <li>Cloudlift takes its idea from <a href="https://karimbeyrouti.github.io/rainforest/codevember.html#/flight">Cloud Flight by Karim Beyrouti</a>.</li>
+    <li>Frostgarden takes its idea from <a href="https://mrdoob.github.io/codevember-2026/13/">Labyrinth by Ricardo Cabello (mrdoob)</a>.</li>
+    <li>Canopy Atlas takes its idea from <a href="https://karimbeyrouti.github.io/rainforest/">This Green Earth by Karim Beyrouti</a>.</li>
+    <li>Kinetic Foundry takes its idea from <a href="https://github.com/klevron/test-webgpu/tree/master/src/test2">Kevin Levron’s GPU-side physics experiment</a>.</li>
+    <li>Chromatic Ribbons takes its idea from <a href="https://codepen.io/soju22/pen/qEbdVjK">Kevin Levron’s Tubes Cursor</a>.</li>
+    <li>Tidal Cell takes its idea from <a href="https://github.com/matsuoka-601/Splash">Splash by matsuoka-601</a>. Tidal Cell uses a local particle pressure and viscosity solver, while Splash uses MLS-MPM.</li>
+    </ul>
+  </main>
+</body>
+</html>

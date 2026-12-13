@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra bloom reusable GPU helper check</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #11151b; color: #e6edf5; }
+    body { max-width: 900px; margin: 32px auto; padding: 0 20px; }
+    h1 { font-size: 1.4rem; }
+    p { color: #b8c4d1; }
+    #result { padding: 14px; border: 1px solid #485363; border-radius: 7px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #result[data-state="running"] { color: #f2c66d; }
+    #result[data-state="pass"] { color: #91e5ac; border-color: #417653; }
+    #result[data-state="fail"] { color: #ff9292; border-color: #974c4c; }
+    code { color: #d6e7ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Terra bloom reusable GPU helper check</h1>
+    <p>This page runs the reusable RGBA32F bloom helper on a small linear-HDR fixture. It compares glow and composite buffers with the independent CPU reference across two submitted encodes, including zero intensity.</p>
+    <p>The fixture uses caller-owned input and helper-owned intermediate/output buffers. It does not integrate bloom into the Terra viewer or verify a real tone-map pass, visual quality, other formats, or other devices. A PASS only reports that this browser's WebGPU result matched this fixture within the harness tolerance.</p>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU and executing the bloom fixture…</pre>
+  </main>
+  <script type="module">
+    import { runTerraBloomGpuHelperFixture } from '/tests/terra-bloom-gpu.browser.ts';
+
+    const result = document.querySelector('#result');
+    (async () => {
+      try {
+        const message = await runTerraBloomGpuHelperFixture();
+        result.dataset.state = 'pass';
+        result.textContent = message;
+      } catch (error) {
+        result.dataset.state = 'fail';
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      }
+    })();
+  </script>
+</body>
+</html>

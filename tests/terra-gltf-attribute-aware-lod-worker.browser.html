@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GLB to module Worker LOD parity fixture</title>
+  <style>
+    body { max-width: 900px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre[data-status="failed"] { color: #ffb4b4; }
+  </style>
+</head>
+<body>
+  <h1>GLB → real module Worker → attribute-aware LOD parity</h1>
+  <p>This CPU-only fixture imports the self-authored production GLB, adapts its shared static primitive, runs the production Vite module Worker, and compares prepared plus viewer-repacked bytes against the synchronous CPU oracle. It also checks that imported/adapted source arrays remain unchanged and that the CPU result lease is released. No GPU device is requested.</p>
+  <pre id="worker-result" data-status="running" role="status" aria-live="polite">Starting real module Worker fixture…</pre>
+  <script type="module">
+    import { runTerraGltfAttributeAwareLodWorkerFixture } from './terra-gltf-attribute-aware-lod-worker.browser.ts';
+    const result = document.querySelector('#worker-result');
+    let phase = 'starting';
+    let timeoutId;
+    const timeout = new Promise((_, reject) => {
+      timeoutId = window.setTimeout(() => reject(new Error('Timed out after 45s during: ' + phase)), 45000);
+    });
+    const run = runTerraGltfAttributeAwareLodWorkerFixture((nextPhase) => {
+      phase = nextPhase;
+      result.textContent = nextPhase;
+    });
+    Promise.race([run, timeout]).then((message) => {
+      window.clearTimeout(timeoutId);
+      result.textContent = message;
+      result.dataset.status = 'passed';
+    }).catch((error) => {
+      window.clearTimeout(timeoutId);
+      result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

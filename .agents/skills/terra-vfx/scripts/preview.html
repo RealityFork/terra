@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terra VFX preview</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0 auto; max-width: 1080px; padding: 24px; color: #e4e8ef; background: #12161d; font: 14px/1.5 system-ui,sans-serif }
+  h1 { margin: 0 0 8px } h2 { margin: 22px 0 8px; font-size: 16px }
+  p { color: #c4ccd8; margin: 0 0 14px }
+  section > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px }
+  figure { margin: 0; background: #202631; border-radius: 7px; overflow: hidden }
+  canvas { display: block; width: 100%; height: auto }
+  figcaption { padding: 5px 9px; font-size: 12px }
+  #status[data-state="error"] { color: #ff9d92 }
+  #status:empty { display: none }
+  a { color: #bfdbff }
+  #mode { display: inline-block; margin-bottom: 4px }
+  #controls:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 9px }
+  button, select { font: inherit; color: inherit; background: #202631; border: 1px solid #526073; border-radius: 6px; padding: 5px 10px }
+  button { cursor: pointer }
+  output { font-variant-numeric: tabular-nums; color: #c4ccd8 }
+  main.live { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+  @media (max-width: 660px) { section > div, main.live { grid-template-columns: 1fr } }
+</style>
+<h1 id="name">Terra VFX</h1>
+<p id="intent"></p>
+<p id="status" role="status">Loading WebGPU preview…</p>
+<a id="mode"></a>
+<div id="controls" hidden>
+  <button id="toggle" type="button">Pause</button>
+  <button id="replay" type="button">Replay</button>
+  <label>Speed <select id="speed">
+    <option value="0.25">0.25×</option>
+    <option value="0.5">0.5×</option>
+    <option value="1" selected>1×</option>
+  </select></label>
+  <output id="clock" aria-label="Playback time">0.00 s</output>
+</div>
+<main></main>
+<script type="module" src="/preview.mjs"></script>
+</html>

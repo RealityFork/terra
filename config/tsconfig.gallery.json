@@ -1,0 +1,18 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "types": ["@webgpu/types", "vite/client"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "paths": {
+      "@realityfork/terra": ["../packages/terra-experimental/dist/index.d.ts"],
+      "@realityfork/terra/ecs": ["../packages/terra-experimental/dist/terra/modules/ecs.d.ts"],
+      "@realityfork/terra/vfx": ["../packages/terra-experimental/dist/terra/vfx/index.d.ts"],
+      "@realityfork/terra/runtime": ["../packages/terra-experimental/dist/terra/runtime/index.d.ts"],
+      "@realityfork/terra/render": ["../packages/terra-experimental/dist/render.d.ts"],
+      "@realityfork/terra/performance": ["../packages/terra-experimental/dist/terra/performance.d.ts"]
+    }
+  },
+  "include": ["../examples/gallery/**/*.ts", "../examples/site/**/*.ts"]
+}

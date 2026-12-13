@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra alpha mask GPU test</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; background: #11151b; color: #e6edf5; padding: 24px; }
+    #result { white-space: pre-wrap; font-family: ui-monospace, monospace; }
+    [data-state="pass"] { color: #91e5ac; }
+    [data-state="fail"] { color: #ff9292; }
+  </style>
+</head>
+<body>
+  <h1>Terra MASK pixel and depth test</h1>
+  <p>Exercises the viewer WGSL with front and rear emissive triangles. A rejected front fragment must leave depth untouched so the rear triangle appears.</p>
+  <pre id="result" data-state="running">Running WebGPU checks…</pre>
+  <script type="module" src="/tests/support/terra/alpha-mask-browser-test.ts"></script>
+</body>
+</html>

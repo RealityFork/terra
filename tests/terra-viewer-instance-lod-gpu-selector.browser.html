@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GPU per-instance screen-space LOD selector</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 1040px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.45rem; }
+    p { color: #bcc8d5; }
+    canvas { display: block; width: 100%; height: auto; background: #111923; border: 1px solid #334254; border-radius: 7px; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GPU per-instance screen-space LOD selector</h1>
+    <p>This fixture imports a generated GLB with one mesh instanced at two depths, prepares attribute-aware LOD levels, and dispatches a compute selector. GPU output includes one indirect command per (instance, LOD); exactly one command is active per visible instance, so each command can bind the matching level buffers. The fixture reads back selected levels and indirect counts for a CPU parity check, then rasterizes those commands.</p>
+    <canvas id="canvas" width="320" height="240" aria-label="Indirect raster of two imported GLB mesh instances"></canvas>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: importing GLB, preparing LODs, requesting WebGPU…</pre>
+    <p><strong>Limits:</strong> This is a bounded standalone selector fixture, not viewer integration or a performance benchmark. It tests one static opaque generated GLB, finite affine matrices, forward camera depth along −Z, and perspective selection. No acceleration claim is made.</p>
+  </main>
+  <script type="module">
+    import { runViewerInstanceLodGpuSelectorFixture } from '/tests/terra-viewer-instance-lod-gpu-selector.browser.ts';
+    const result = document.querySelector('#result');
+    const canvas = document.querySelector('#canvas');
+    let device;
+    let validationOpen = false;
+    (async () => {
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        device = await adapter.requestDevice();
+        device.pushErrorScope('validation');
+        validationOpen = true;
+        await runViewerInstanceLodGpuSelectorFixture(device, result);
+        const validationError = await device.popErrorScope();
+        validationOpen = false;
+        if (validationError) throw new Error('WebGPU validation: ' + validationError.message);
+        result.dataset.state = 'pass';
+      } catch (error) {
+        if (validationOpen && device) {
+          try { await device.popErrorScope(); } catch { /* device may already be lost */ }
+          validationOpen = false;
+        }
+        result.dataset.state = 'fail';
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      }
+    })();
+    window.addEventListener('beforeunload', () => device?.destroy());
+  </script>
+</body>
+</html>

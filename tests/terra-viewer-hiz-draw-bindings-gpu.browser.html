@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra Hi-Z draw binding GPU fixture</title>
+  <style>
+    body { margin: 24px; color: #e9edf2; background: #111820; font: 14px/1.5 system-ui, sans-serif; }
+    pre { white-space: pre-wrap; padding: 16px; background: #1c2732; border-radius: 8px; }
+    [data-state="running"] { color: #f2c879; }
+    [data-state="pass"] { color: #8fe0a1; }
+    [data-state="fail"] { color: #ff8989; }
+  </style>
+</head>
+<body>
+  <h1>Hi-Z cluster draw binding GPU fixture</h1>
+  <p>Generated GLB with two instances and two opaque materials. This checks the standalone chain and binding/transaction helpers, not the GLB viewer.</p>
+  <pre id="result" data-state="running">Loading WebGPU fixture…</pre>
+  <script type="module" src="/tests/support/terra/viewer-hiz-draw-bindings-gpu-browser-test.ts"></script>
+</body>
+</html>

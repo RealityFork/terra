@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra TAA Raster History Integration GPU Test</title>
+  <style>
+    body { margin: 2rem; background: #101820; color: #e5edf4; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    #result { padding: 1rem; border: 1px solid #52616d; border-radius: 8px; white-space: pre-wrap; }
+    #result[data-status="pass"] { border-color: #4ac18e; color: #a7f0cc; }
+    #result[data-status="fail"] { border-color: #fa7777; color: #ffb1b1; }
+    #result[data-status="skip"] { border-color: #d7ad55; color: #f3d588; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Static raster → TAA-like history GPU integration</h1>
+    <p>Generated static indexed triangles render production backward motion, fixture linear color and positive view depth. An attachment adapter feeds sequential frames into the ping-pong resolve controller, with camera movement, disocclusion and a history reset.</p>
+    <p>Static geometry only. Skinning, morph targets, viewer integration, temporal quality and performance are not tested or claimed.</p>
+    <pre id="result" data-status="running">RUNNING</pre>
+  </main>
+  <script type="module" src="./terra-taa-raster-history-gpu.browser.ts"></script>
+</body>
+</html>

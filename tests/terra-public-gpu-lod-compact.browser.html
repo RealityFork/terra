@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public compact GPU LOD correctness</title></head>
+<body>
+<h1>Public compact GPU LOD correctness</h1>
+<p>Runs only on click. Two shared-geometry instances have different transforms and opposite winding;
+a near source LOD and a far reduced LOD must both produce nonzero indirect draws.
+Compares actual GPU indirect readback and RGB captures against the ordinary public GPU LOD path.
+Nonzero draw counts do not imply visible pixels; this is a bounded fixture, not a performance or quality benchmark.
+Timeout cannot cancel already-submitted GPU work.</p>
+<button id="run" type="button">Run test</button>
+<div><canvas id="legacy" width="256" height="256" style="width: 256px; height: 256px"></canvas>
+<canvas id="compact" width="256" height="256" style="width: 256px; height: 256px"></canvas></div>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-gpu-lod-compact.browser.ts"></script>
+</body></html>

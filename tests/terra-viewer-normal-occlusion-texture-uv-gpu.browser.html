@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra normal/occlusion UV shader composition probe</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 2rem; background: #111820; color: #e6edf3; }
+    pre { white-space: pre-wrap; padding: 1rem; background: #1b2733; }
+    [data-state="pass"] { color: #7ee787; } [data-state="fail"] { color: #ff7b72; }
+  </style>
+</head>
+<body>
+  <h1>Normal and occlusion UV0 production shader probe</h1>
+  <p>Resolves normal and occlusion transforms from an actual GLB and compiles the composed 224-byte shader variants, including the existing UV1 MR/emissive path.</p>
+  <pre id="status" data-state="running">Compiling production shader variants…</pre>
+  <script type="module" src="/tests/terra-viewer-normal-occlusion-texture-uv-gpu.browser.ts"></script>
+</body>
+</html>

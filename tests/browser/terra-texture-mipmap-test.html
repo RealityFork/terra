@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra mipmap GPU readback</title>
+  <style>
+    body { margin: 2rem; color: #e6edf5; background: #11151b; font: 15px/1.5 system-ui, sans-serif; }
+    #status { padding: 1rem; border: 1px solid #485363; border-radius: 8px; white-space: pre-wrap; }
+    #status[data-state="pass"] { color: #91e5ac; border-color: #417653; }
+    #status[data-state="fail"] { color: #ff9292; border-color: #974c4c; }
+    canvas { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Terra mipmap GPU readback</h1>
+  <p>Uploads a 5×3 NPOT canvas image through uploadImageBitmapWithMipmaps, samples its 1×1 mip in WebGPU, and checks linear versus sRGB values.</p>
+  <canvas id="source" width="5" height="3"></canvas>
+  <pre id="status" data-state="running">Generating mip levels and reading GPU pixels…</pre>
+  <script type="module" src="/tests/support/terra/texture-mipmap-test.ts"></script>
+</body>
+</html>

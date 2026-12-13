@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:14px system-ui,sans-serif;color:#f3ead8;background:#101c23}
+body{margin:0;overflow:hidden}
+#scene,.shade{position:fixed;inset:0}
+canvas{display:block;touch-action:none;width:100%;height:100%}
+.shade{pointer-events:none;background:radial-gradient(ellipse at 57% 46%,transparent 48%,#04090d88 100%),linear-gradient(90deg,#0b161e54,transparent 36%)}
+.masthead,.controls,footer,#restore{position:fixed}
+.masthead{top:clamp(28px,7vh,85px);left:clamp(20px,5vw,86px);pointer-events:none;text-shadow:0 3px 24px #0009}
+.edition,.group>span,footer{font-size:10px;font-weight:650;letter-spacing:.19em}
+.edition{display:flex;align-items:center;gap:10px;color:#f1c390}
+.edition span{width:6px;height:6px;border:1px solid #f1c390;transform:rotate(45deg)}
+.edition i{width:18px;height:1px;background:#f1c39080}
+h1{font:normal clamp(41px,6.5vw,108px)/.88 Georgia,serif;letter-spacing:-.057em;margin:16px 0 14px}
+p{color:#f0d9bb;margin:0;font-size:clamp(11px,1.15vw,16px)}
+.controls{left:clamp(20px,5vw,86px);bottom:57px;display:grid;gap:12px;padding:14px;border:1px solid #f2d5af38;background:#111e27c9;backdrop-filter:blur(9px)}
+.group>span{display:block;color:#e6ba8d;margin-bottom:5px}
+.switches{display:flex;gap:4px}
+button{font:inherit;font-size:12px;cursor:pointer;min-height:32px;padding:4px 10px;border:1px solid #f2d5af2e;background:#111d26a6;color:#f3ead8}
+button:hover,button:focus-visible{border-color:#e5b982}
+button[aria-pressed=true]{background:#e7bd89;color:#211b19;border-color:#e7bd89}
+.actions{justify-content:space-between}
+footer{inset:auto clamp(20px,5vw,86px) 22px;display:flex;justify-content:space-between;gap:8px;color:#ffdfbb;text-shadow:0 2px 9px black;pointer-events:none}
+#restore{display:none;right:16px;bottom:16px}
+body.cinema :is(.masthead,.controls,footer,.shade){display:none}
+body.cinema #restore{display:block}
+@media(max-width:700px){.hint{display:none}.controls{bottom:46px;gap:7px;padding:8px}.group>span{font-size:9px}.masthead{top:25px}h1{margin:10px 0}}

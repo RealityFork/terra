@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra soft particle depth fade GPU fixture</title>
+  <style>
+    body { margin: 1.5rem; color: #dce6f2; background: #111820; font: 14px/1.5 system-ui, sans-serif; }
+    canvas { display: block; width: min(100%, 512px); height: auto; border: 1px solid #536273; image-rendering: pixelated; }
+    pre { white-space: pre-wrap; padding: 1rem; background: #1b2632; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Standalone soft particle depth fade</h1>
+  <p>Opt-in fragment sampling of a single-sample, forward-Z depth view attached read-only. Fade range is normalized clip-depth, not world distance.</p>
+  <p>The fixture checks clear-depth preservation, a shallow depth gap, hard depth rejection, and the unchanged baseline path.</p>
+  <canvas id="view" width="64" height="64"></canvas>
+  <pre id="result">RUNNING</pre>
+  <script type="module" src="./terra-particle-soft-depth.browser.ts"></script>
+</body>
+</html>

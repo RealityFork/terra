@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terra multi punctual lights · WebGPU</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#10151b;color:#e5edf4}*{box-sizing:border-box}body{margin:0;padding:20px}main{max-width:1160px;margin:auto}h1{font-size:1.3rem;margin:0 0 5px}p{color:#aab6c3;margin:4px 0 14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}canvas{width:100%;height:min(68vh,640px);min-height:360px;display:block;background:#0b0e13;border:1px solid #34414e;border-radius:8px}aside{display:grid;align-content:start;gap:12px;padding:14px;background:#19212a;border:1px solid #34414e;border-radius:8px}label{display:flex;gap:8px;align-items:center}fieldset{border:0;border-top:1px solid #34414e;padding:10px 0 0;margin:0;display:grid;gap:8px}legend{padding:0 5px;color:#bac6d2}input[type=range]{width:100%}button{font:inherit;color:inherit;background:#2a3744;border:1px solid #516273;border-radius:5px;padding:7px}.status{color:#96dfb7;min-height:2.8em;overflow-wrap:anywhere}.limits{font-size:.85rem;color:#aab6c3;border-top:1px solid #34414e;padding-top:10px}@media(max-width:800px){.layout{grid-template-columns:1fr}canvas{height:52vh}}
+</style></head>
+<body><main>
+<h1>Several moving punctual lights</h1>
+<p>Four point/spot sources act at once over diffuse spheres. Toggle each source to inspect its contribution.</p>
+<div class="layout">
+<canvas id="surface" aria-label="Multiple moving punctual lights"></canvas>
+<aside>
+<fieldset><legend>Active sources</legend>
+<label><input id="light0" type="checkbox" checked> Point · amber</label>
+<label><input id="light1" type="checkbox" checked> Point · cyan</label>
+<label><input id="light2" type="checkbox" checked> Spot · coral</label>
+<label><input id="light3" type="checkbox" checked> Spot · violet</label>
+</fieldset>
+<label><input id="animate" type="checkbox" checked> Animate all lights</label>
+<label>Intensity scale <output id="intensityOut">1.0×</output></label>
+<input id="intensity" type="range" min="0.25" max="2" step="0.05" value="1">
+<label>Range <output id="rangeOut">7.0</output></label>
+<input id="range" type="range" min="3" max="12" step="0.25" value="7">
+<button id="check" type="button">Run source invariants</button>
+<div id="status" class="status" role="status">Starting WebGPU…</div>
+<div class="limits">Shader sums direct diffuse contributions in linear space using Lambert normals and punctual inverse-square/range/cone terms. There is no ambient fill, GI, BRDF, shadows, or tone mapping. Display output may clamp on the canvas format.</div>
+</aside>
+</div>
+<script type="module" src="./terra-punctual-multilight-demo.ts"></script></body></html>

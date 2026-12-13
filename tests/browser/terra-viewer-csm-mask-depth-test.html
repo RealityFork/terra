@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terra CSM MASK depth encoder test</title>
+    <style>
+      body { margin: 2rem; font: 14px/1.5 system-ui, sans-serif; background: #111; color: #eee; }
+      pre { white-space: pre-wrap; padding: 1rem; border: 1px solid #555; }
+      [data-status="pass"] { color: #9f9; }
+      [data-status="fail"] { color: #f99; }
+    </style>
+  </head>
+  <body>
+    <h1>Terra CSM MASK depth encoder</h1>
+    <p>Exercises the reusable alpha-tested encoder inside a caller-owned depth pass with a supplied cascade matrix bind group.</p>
+    <pre id="result" data-status="running">Running WebGPU test…</pre>
+    <script type="module" src="/tests/support/terra/viewer-csm-mask-depth-browser-test.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>glTF clearcoat texture transform GPU fixture</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>glTF clearcoat texture transform GPU fixture</h1>
+  <p>A self-authored GLB embeds three independent 2×2 linear PNG maps with distinct clearcoat, roughness and clearcoat-normal UV0 transforms. The production UV row helper and clearcoat direct-layer WGSL are composed into a pixel shader; a GPU readback is compared with the CPU clearcoat oracle.</p>
+  <p>This fixture exercises only the bounded direct clearcoat material sample. It does not implement renderer/viewer integration, texture upload policy, tangent-space construction, IBL, shadows, or complete KHR_materials_clearcoat support. WebGPU is required.</p>
+  <pre id="result" data-status="running">Running clearcoat UV transform pixel check…</pre>
+  <script type="module">
+    import { runGltfClearcoatMaterialGpuFixture } from './terra-gltf-clearcoat-material-gpu.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      if (!(result instanceof HTMLElement)) throw new Error('Missing #result status element');
+      try {
+        result.textContent = await runGltfClearcoatMaterialGpuFixture(true);
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

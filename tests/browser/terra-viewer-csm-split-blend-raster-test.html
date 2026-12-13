@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra CSM split blend raster fixture</title>
+  <style>
+    body { margin: 0; padding: 24px; color: #e9edf2; background: #111820; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 980px; margin: auto; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 18px; border: 1px solid #394754; border-radius: 8px; background: #18232d; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CSM split blend raster fixture</h1>
+    <p>Renders the generated receiver plane and box caster through the production viewer CSM/PBR shader. CSM maps come from the real controller; no depth map is manually cleared or populated.</p>
+    <pre id="result">Waiting for WebGPU…</pre>
+  </main>
+  <script type="module" src="/tests/terra-viewer-csm-split-blend-raster.browser.ts"></script>
+</body>
+</html>

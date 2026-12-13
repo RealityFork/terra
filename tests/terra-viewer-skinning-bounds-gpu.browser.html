@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU skinning bounds fixture</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>GPU skinning bounds fixture</h1>
+  <p>This standalone WebGPU test compares conservative bounds from the CPU helper with actual positions read back from the GPU skin deformer. Cases cover small and large geometry, negative/nonuniform scales, small positive weights, and cancellation between large opposite joint translations.</p>
+  <p>GPU readback is used only by this test to validate the bound. The helper itself uses CPU source joint bounds and current matrices without GPU readback. This is not viewer integration and does not measure performance.</p>
+  <pre id="result" data-status="running">Running GPU skinning bounds check…</pre>
+  <script type="module">
+    import { runViewerSkinningBoundsGpuTest } from './terra-viewer-skinning-bounds-gpu.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      if (!(result instanceof HTMLElement)) throw new Error('Missing #result status element');
+      try {
+        result.textContent = await runViewerSkinningBoundsGpuTest();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "@webgpu/types"
+    ],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": [
+    "src",
+    "tests/browser/gi",
+    "tests/support/terra/viewer",
+    "tests/support/terra/host",
+    "tests/support/terra/normal-gpu-test.ts",
+    "tests/support/terra/pbr-browser-test.ts",
+    "tests/support/terra/viewer-diffuse-ibl-gpu-test.ts",
+    "tests/support/terra/viewer-picking-browser-test.ts",
+    "tests/terra-bloom-gpu.browser.ts",
+    "tests/terra-directional-shadow-lifecycle-browser.ts",
+    "tests/terra-instance-position-lod-gpu.browser.ts",
+    "tests/terra-public-hdr-exposure.browser.ts",
+    "tests/terra-public-programmatic-lod.browser.ts",
+    "tests/terra-viewer-instance-lod-gpu-selector.browser.ts"
+  ]
+}

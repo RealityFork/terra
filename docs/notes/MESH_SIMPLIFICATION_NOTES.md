@@ -1,0 +1,15 @@
+# Experimental mesh simplification notes
+
+`simplifyIndexedMesh` is an experimental position-only edge-collapse utility for one indexed triangle primitive. It does not preserve vertex attributes, and it rejects coincident separately indexed positions because they may encode seams. It does not test global self-intersections. It is not integrated with LOD selection and reports no screen-space error bound.
+
+## Object-space surface-distance bound
+
+For nonempty input and output surfaces, the result's `objectSpaceErrorBound` is a conservative symmetric geometric set-distance bound for the input and output triangle surfaces, measured in the coordinate space of the supplied positions. It is unrelated to camera, viewport, projection, or screen pixels. A caller may use it as one input to a later LOD policy, but the bound says nothing about topology, appearance, visibility, or self-intersection. Empty input returns `null`, because the Hausdorff distance between empty surfaces is not a useful finite bound.
+
+For each accepted collapse of an interior edge (u,v), both endpoints map to the rounded Float32 midpoint m. Let d be the maximum Euclidean displacement from either old endpoint to m. Any point on a surviving old face and its corresponding new face has the same barycentric weights; only the endpoint being replaced moves, so the distance is at most d. Conversely, every point on an output face maps to the source face from which that face was updated, again with the same barycentric weights and displacement at most d.
+
+The two faces incident to (u,v) are removed. For an old point with barycentric weights (a,b,c) on a removed face (u,v,w), map it to (a+b)m + c w on the segment [m,w]. The link condition identifies the two opposite vertices, while manifold incidence and fixed boundary vertices ensure that both endpoint-to-opposite edges have surviving adjacent faces. The implementation checks those adjacent faces explicitly; after collapse, [m,w] is therefore an edge of the output surface. The mapped point is at most d away. This covers the otherwise missing reverse correspondence for deleted faces.
+
+Thus one accepted collapse has symmetric surface distance at most d. By the triangle inequality for Hausdorff distance, the sum of per-collapse d values bounds the original/output distance after multiple collapses. The implementation rounds midpoint positions to Float32 before evaluating local faces and accumulates an inflated upper bound using binary64 arithmetic. If that accumulation becomes non-finite, the result reports `null`.
+
+This argument depends on the implemented subset: valid manifold input and vertex fans, consistent winding, an interior two-face edge, the exact local link condition, explicit surviving opposite edges, no zero-area or flipped affected faces, and the actual rounded midpoint used by the output. It does not establish that the output is free from global self-intersections or preserve normals/UVs/material seams because those attributes are not part of the API. Independent sample-based tests exercise both surface directions, but sampling is evidence for the implementation, not the proof.

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra glTF Sheen LUT Direct GPU Parity</title>
+  <style>
+    body { margin: 2rem; font: 16px/1.5 system-ui, sans-serif; background: #111827; color: #e5e7eb; }
+    main { max-width: 64rem; margin: auto; }
+    button { padding: .65rem 1rem; font: inherit; cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #030712; border: 1px solid #374151; }
+    .note { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>glTF sheen LUT → direct helper: GPU parity fixture</h1>
+    <p class="note">Creates the bounded R32Float LUT and axis buffers on one device, runs explicit WGSL bilinear sampling for E(N·V) and E(N·L), then calls the existing glTF sheen direct WGSL helper. One fixture readback is compared with CPU interpolation plus the existing CPU direct helper across several view/light angles and roughnesses. The test validates this data path only; it does not establish source quadrature accuracy or rendered visual quality.</p>
+    <button id="run" type="button">Run GPU fixture</button>
+    <pre id="status">Ready.</pre>
+  </main>
+  <script type="module">
+    (async () => {
+      const button = document.querySelector('#run');
+      const status = document.querySelector('#status');
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        status.textContent = 'Running GPU fixture…';
+        try {
+          const { runTerraGltfSheenLutDirectGpuFixture } = await import('/tests/terra-gltf-sheen-lut-direct-gpu.browser.ts');
+          status.textContent = await runTerraGltfSheenLutDirectGpuFixture();
+        } catch (error) {
+          status.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

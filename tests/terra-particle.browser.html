@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra bounded GPU particles experiment</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Bounded seeded GPU particles</h1>
+  <p>Standalone WebGPU compute experiment for seeded emission, position, velocity, age, lifetime, death and ring-slot reuse. Each dispatch updates a fixed capacity and rejects emission batches larger than capacity.</p>
+  <p>GPU state is read back after each step and compared against an independently implemented CPU oracle. This does not claim sorting, shadows, a production VFX API, viewer integration or FPS results.</p>
+  <pre id="result" data-status="running">Running GPU particle readback…</pre>
+  <script type="module">
+    import { runTerraParticleGpuReadback } from './terra-particle.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        result.textContent = await runTerraParticleGpuReadback();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

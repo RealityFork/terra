@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terra CSM off-camera GLB GPU fixture</title>
+  <style>
+    body { margin: 24px; background: #10151c; color: #e6edf3; font: 14px/1.5 system-ui, sans-serif; }
+    h1 { font-size: 20px; }
+    pre { white-space: pre-wrap; padding: 16px; background: #1b222c; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Generated GLB → off-camera caster → CSM receiver GPU readback</h1>
+  <p>Standalone fixture. It checks the fixed sample camera and two receiver pixels; it does not load the viewer.</p>
+  <pre id="result">Running WebGPU fixture…</pre>
+  <script type="module" src="./terra-viewer-csm-off-camera-gpu.browser.ts"></script>
+</body>
+</html>

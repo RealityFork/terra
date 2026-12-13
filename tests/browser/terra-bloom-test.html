@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terra experimental HDR bloom GPU fixture</title>
+<style>body{max-width:760px;margin:40px auto;padding:0 20px;font:16px/1.5 system-ui}pre{padding:16px;background:#101820;color:#b8f2d1;border-radius:8px;white-space:pre-wrap}</style></head>
+<body><h1>Experimental linear HDR bloom</h1>
+<p>Runs an 8×8 RGBA32F GPU fixture and compares mapped glow and additive composite against a standalone CPU reference. Thresholding occurs before 2×2 downsampling, then a normalized separable Gaussian blur runs on the half-resolution image. Composite is linear and intended to occur before tone mapping.</p>
+<p>Limits: even dimensions from 2 to 4096, radius 0–8, one RGBA32F input and three bounded half-resolution intermediates. This fixture makes no performance claim and does not connect to the viewer or render graph.</p>
+<pre id="result" data-status="running">Running WebGPU HDR bloom readback…</pre>
+<script type="module">
+import { runTerraBloomGpuFixture } from '/tests/terra-bloom.browser.ts';
+const result=document.querySelector('#result');
+runTerraBloomGpuFixture().then((value)=>{result.textContent=value;result.dataset.status='passed';})
+.catch((error)=>{result.textContent='FAIL: '+(error instanceof Error?(error.stack??error.message):String(error));result.dataset.status='failed';console.error(error);});
+</script></body></html>

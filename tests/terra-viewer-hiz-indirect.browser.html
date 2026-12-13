@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra Hi-Z indirect cluster fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 920px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.5rem; }
+    p { color: #bdc8d5; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hi-Z projection → indirect filtering GPU fixture</h1>
+    <p>This synthetic test projects three static cluster AABBs, runs the Hi-Z predicate, converts visibility into indexed indirect commands, and checks both command readback and raster pixels.</p>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+    <p><strong>Scope:</strong> three authored clip-space boxes/triangles and a constant forward-Z depth fixture. One cluster is occluded, one visible, and one has a loose near-plane-crossing bound that must fail open. This does not validate imported clusters, real camera bounds, viewer integration, or performance.</p>
+    <p><strong>Feature:</strong> the optional <code>indirect-first-instance</code> feature is inspected but not required. All commands use <code>firstInstance = 0</code>; devices without the feature follow the same supported fallback.</p>
+  </main>
+  <script type="module">
+    import { runViewerHiZIndirectBrowserFixture } from '/tests/terra-viewer-hiz-indirect.browser.ts';
+    const result = document.querySelector('#result');
+    (async () => {
+      let device;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        const supportsFeature = adapter.features.has('indirect-first-instance');
+        // Do not request the optional feature: the zero-firstInstance path is the fallback being exercised.
+        device = await adapter.requestDevice();
+        await runViewerHiZIndirectBrowserFixture(device, supportsFeature, result);
+      } catch (error) {
+        result.dataset.state = 'fail';
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

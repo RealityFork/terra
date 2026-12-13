@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra attribute-aware per-instance LOD</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 1120px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.5rem; }
+    p { color: #bdc8d5; }
+    .controls { display: grid; grid-template-columns: max-content 1fr max-content; align-items: center; gap: 10px 14px; margin: 18px 0; }
+    input { width: 100%; accent-color: #7ed6bd; }
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; font-weight: 650; }
+    canvas { display: block; width: 100%; height: auto; background: #101923; border: 1px solid #334254; border-radius: 7px; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+    .limitations { font-size: .93rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Attribute-aware LOD per instance</h1>
+    <p>The generated static mesh is prepared once into source and reduced attribute-aware levels. Every level's interleaved POSITION/NORMAL/TEXCOORD_0/COLOR_0 and index buffers is uploaded before drawing. Two instances share these buffers and keep independent selectors. Their camera distances choose a level per draw; moving the near instance through the near plane forces source LOD.</p>
+    <div class="controls">
+      <label for="near-distance">Near instance distance</label>
+      <input id="near-distance" type="range" min="2" max="42" value="18" step="1">
+      <output id="near-value">18</output>
+      <label for="far-distance">Far instance distance</label>
+      <input id="far-distance" type="range" min="14" max="100" value="60" step="1">
+      <output id="far-value">60</output>
+    </div>
+    <div class="panels"><span>Near instance</span><span>Far instance</span></div>
+    <canvas id="canvas" width="1100" height="560"></canvas>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+    <p class="limitations"><strong>Limits:</strong> this is an isolated generated-mesh demo, not viewer integration. LOD bounds are object-space geometry bounds; they do not bound texture, color or shading change. Attributes are preserved by the attribute-aware CPU simplifier. Meshes are static; there is no skinning, morphing, animation, picking, alpha blending, normal mapping, arbitrary glTF material, or global self-intersection test. The browser harness performs real indexed draws but no GPU readback.</p>
+  </main>
+  <script type="module">
+    import { createAttributeAwareInstanceLodGpuDemo } from '/tests/terra-attribute-aware-instance-lod-gpu.browser.ts';
+    const canvas = document.querySelector('#canvas');
+    const status = document.querySelector('#result');
+    const nearControl = document.querySelector('#near-distance');
+    const farControl = document.querySelector('#far-distance');
+    const nearValue = document.querySelector('#near-value');
+    const farValue = document.querySelector('#far-value');
+    (async () => {
+      let controller;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        const device = await adapter.requestDevice();
+        const context = canvas.getContext('webgpu');
+        if (!context) throw new Error('WebGPU canvas context is unavailable');
+        controller = createAttributeAwareInstanceLodGpuDemo(
+          device, context, canvas, status, nearControl, farControl,
+        );
+        const update = () => {
+          try {
+            controller.updateDistances(Number(nearControl.value), Number(farControl.value));
+            nearValue.value = nearControl.value;
+            nearValue.textContent = nearControl.value;
+            farValue.value = farControl.value;
+            farValue.textContent = farControl.value;
+          } catch (error) {
+            status.dataset.state = 'fail';
+            status.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+          }
+        };
+        nearControl.addEventListener('input', update);
+        farControl.addEventListener('input', update);
+        update();
+      } catch (error) {
+        status.dataset.state = 'fail';
+        status.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+        controller?.dispose();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra specular IBL GLB material GPU test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 920px; margin: auto; }
+    pre { min-height: 160px; white-space: pre-wrap; background: #1a222d; padding: 14px; border: 1px solid #394658; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Specular IBL GLB material integration</h1>
+    <p>This browser fixture composes the production viewer WGSL with the opt-in specular IBL helper and loads real metallic/roughness, MASK, and BLEND GLB material descriptors and textures. It renders a 2×2 material probe; it does not render imported GLB geometry or establish visual quality/performance.</p>
+    <pre id="result">Running WebGPU material checks…</pre>
+    <script type="module" src="/tests/terra-specular-ibl-gltf-gpu.browser.ts"></script>
+  </main>
+</body>
+</html>

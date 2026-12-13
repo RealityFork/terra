@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GLB TEXCOORD_1 packed-stream GPU fixture</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 2rem; background: #111820; color: #e6edf3; }
+    pre { white-space: pre-wrap; padding: 1rem; background: #1b2733; }
+    [data-state="pass"] { color: #7ee787; } [data-state="fail"] { color: #ff7b72; }
+  </style>
+</head>
+<body>
+  <h1>Actual GLB TEXCOORD_1 vertex-stream probe</h1>
+  <p>Imports two flat-shaded material primitives. One samples UV0, the other the separately packed UV1 stream.</p>
+  <pre id="status" data-state="running">Running WebGPU test…</pre>
+  <script type="module" src="/tests/terra-viewer-texcoord1-geometry-gpu.browser.ts"></script>
+</body>
+</html>

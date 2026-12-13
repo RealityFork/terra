@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terra SSR actual geometry GPU test</title>
+  <style>
+    body { margin: 24px; color: #ddd; background: #181a1f; font: 14px/1.5 system-ui, sans-serif; }
+    h1 { font-size: 20px; }
+    pre { padding: 16px; border: 1px solid #454b57; border-radius: 6px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Standalone SSR geometry and CPU/GPU fixture</h1>
+  <p>This fixture rasterizes a tilted opaque receiver and a bright HDR panel, then runs the bounded SSR pass. It does not test a full viewer or general reflection quality.</p>
+  <pre id="result">Loading WebGPU fixture…</pre>
+  <script type="module" src="/tests/terra-ssr-gpu.browser.ts"></script>
+</body>
+</html>

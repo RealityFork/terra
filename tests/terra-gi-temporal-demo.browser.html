@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GI + temporal history integration fixture</title>
+  <style>
+    body { max-width: 900px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Patch GI plus GPU-resident temporal history</h1>
+  <p>Uses the same analytic point-light samples, one-bounce GPU patch solver, and ping-pong history as the standalone visual demo. It runs eight deterministic light positions, toggles history ON/OFF/ON, changes blocker state while history is ON, then performs one final setup readback against the CPU reference.</p>
+  <p>Readback occurs only in this explicit integration fixture. This validates a small patch-space example, not screen-space denoising, scene-wide GI quality, or performance.</p>
+  <pre id="gi-history-result" data-status="running">Starting integration fixture…</pre>
+  <script type="module">
+    import { runTerraGiTemporalDemoFixture } from './terra-gi-temporal-demo.browser.ts';
+    const result = document.querySelector('#gi-history-result');
+    let phase = 'starting';
+    let timeoutId;
+    const timeout = new Promise((_, reject) => {
+      timeoutId = window.setTimeout(() => reject(new Error('Timed out after 30s during: ' + phase)), 30000);
+    });
+    const run = runTerraGiTemporalDemoFixture((nextPhase) => {
+      phase = nextPhase;
+      result.textContent = nextPhase;
+    });
+    Promise.race([run, timeout]).then((message) => {
+      window.clearTimeout(timeoutId);
+      result.textContent = message;
+      result.dataset.status = 'passed';
+    }).catch((error) => {
+      window.clearTimeout(timeoutId);
+      result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra specular IBL yaw GPU test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    pre { min-height: 220px; white-space: pre-wrap; background: #1a222d; padding: 12px; border: 1px solid #394658; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Specular IBL yaw direction</h1>
+    <p>This standalone WebGPU regression extracts the specular helper WGSL from the composed Terra viewer shader and evaluates it against a deliberately asymmetric six-face source environment. CPU expectations apply the Radiance-standard RGB to linear-sRGB matrix after the same positive-Y rotation convention as diffuse SH projection; probes cover ±90° yaw, exact tangent NoV=0, and backside NoV&lt;0.</p>
+    <pre id="result">Running specular yaw readback…</pre>
+    <p>Scope: direction/yaw composition only. The test uses an ideal DFG coefficient (A=1, B=0) to isolate cubemap direction selection; it does not test the viewer draw pipeline, material textures, energy conservation, or performance.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/specular-ibl-yaw-browser-test.ts"></script>
+</body>
+</html>

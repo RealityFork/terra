@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public renderer 5.12M triangle-instance LOD benchmark</title></head>
+<body>
+<h1>Public GPU LOD: 5,120,000 triangle-instances</h1>
+<p>5,000 unique triangles shared by 1,024 instances; not 5.12 million unique triangles.
+The test requires nonzero GPU indirect commands for all 1,024 instances; this does not guarantee visible pixels.
+The first indirect readback requires at least 30 LOD frames. Each path reports one warmup and five measured
+wall-latency samples (raw values, median, minimum and maximum), including queue completion;
+these values are not GPU time or a performance guarantee. Separate untimed browser canvas captures report RGB byte differences;
+they are not direct GPU texture readback or a fidelity guarantee. No work starts until Run is pressed. Deadline: 90 seconds;
+the timeout cannot interrupt synchronous CPU work or cancel already-submitted GPU work.
+Legacy and compact are separate runs; their timings are not a statistically rigorous comparison.</p>
+<label for="lod-mode">GPU LOD mode</label>
+<select id="lod-mode"><option value="legacy">Legacy per-instance</option><option value="compact">Compact instancing</option></select>
+<button id="run" type="button">Run benchmark</button>
+<canvas id="canvas" width="256" height="256" style="width: 256px; height: 256px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-gpu-lod-scale.browser.ts"></script>
+</body></html>

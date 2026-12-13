@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "id": "mending-aura",
+  "intent": "A mint-colored seal opens under the healed target. At the confirmed heal cue a brief floor glow feeds a gentle upward sweep with a few floating glints.",
+  "budget": {
+    "simultaneous": 4,
+    "layersPerFrame": 36,
+    "textureBatches": 8
+  },
+  "layers": [
+    {
+      "id": "seal",
+      "block": "arcane-seal",
+      "at": 0,
+      "priority": "cue",
+      "with": {
+        "duration": 0.79,
+        "size": [
+          1.75,
+          1.75,
+          1
+        ],
+        "offset": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tint": [
+          0.23,
+          1,
+          0.57,
+          1
+        ],
+        "mask": {
+          "space": "angular",
+          "end": [
+            [
+              0,
+              0.03
+            ],
+            [
+              0.41,
+              0.74
+            ],
+            [
+              0.65,
+              1.14
+            ],
+            [
+              1,
+              1.24
+            ]
+          ],
+          "feather": 0.14,
+          "irregularity": 0.18
+        }
+      }
+    },
+    {
+      "id": "pulse",
+      "block": "ground-pulse",
+      "at": 0.26,
+      "with": {
+        "frames": [
+          "energy.glow-tight"
+        ],
+        "duration": 0.25,
+        "size": [
+          1.18,
+          1.18,
+          1
+        ],
+        "offset": [
+          0,
+          0.018,
+          0
+        ],
+        "tint": [
+          0.56,
+          1,
+          0.78,
+          0.92
+        ],
+        "opacity": [
+          [
+            0,
+            0.15
+          ],
+          [
+            0.19,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rise",
+      "block": "rising-aura",
+      "at": 0.23,
+      "with": {
+        "duration": 0.69,
+        "size": [
+          0.49,
+          1.65,
+          0.49
+        ],
+        "offset": [
+          0,
+          0.86,
+          0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "tint": [
+          0.24,
+          1,
+          0.58,
+          0.82
+        ],
+        "mask": {
+          "space": "vertical",
+          "start": [
+            [
+              0,
+              0
+            ],
+            [
+              0.3,
+              0
+            ],
+            [
+              0.69,
+              0.42
+            ],
+            [
+              1,
+              1.1
+            ]
+          ],
+          "end": [
+            [
+              0,
+              0.11
+            ],
+            [
+              0.28,
+              0.5
+            ],
+            [
+              0.65,
+              1.08
+            ],
+            [
+              1,
+              1.28
+            ]
+          ],
+          "feather": 0.17
+        }
+      }
+    },
+    {
+      "id": "glints",
+      "block": "spark-crown",
+      "at": 0.33,
+      "lowCount": 1,
+      "with": {
+        "frames": [
+          "energy.glint-four"
+        ],
+        "count": 5,
+        "duration": 0.55,
+        "size": [
+          0.14,
+          0.14,
+          1
+        ],
+        "velocity": [
+          0,
+          1.34,
+          0
+        ],
+        "orbit": {
+          "radius": 0.42,
+          "radiansPerSecond": 0.8
+        },
+        "tint": [
+          0.55,
+          1,
+          0.75,
+          0.8
+        ]
+      }
+    }
+  ]
+}

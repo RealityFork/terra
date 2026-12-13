@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch GI surface interpolation GPU fixture</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #10151e; color: #e9edf4; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; border: 1px solid #354154; border-radius: 8px; background: #161e2b; }
+    [data-state="pass"] { border-color: #3c9d74; }
+    [data-state="fail"] { border-color: #c45151; color: #ffb9b9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Patch GI surface interpolation GPU fixture</h1>
+    <p>Runs a generated emissive GLB through the bounded patch solver and interpolates its result at world-space surface samples. Compares GPU output with an independent call sequence through the CPU patch solver and interpolation reference, then checks exact black with zero outgoing sources. This is a prototype check, not a viewer integration or a visual-quality/performance claim.</p>
+    <pre id="status" data-state="running">Running WebGPU fixture…</pre>
+  </main>
+  <script type="module" src="./terra-patch-diffuse-gi-interpolation-gpu.browser.ts"></script>
+</body>
+</html>

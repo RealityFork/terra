@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Public HDR exposure numeric controls</title></head>
+<body><h1>HDR exposure numeric controls</h1><p>Public HDR renderer tests exposure 0, 0.5, 1, and 2 on emissive [1,2,4]
+and two non-intersecting BLEND layers. An independent oracle applies exposure after linear blending and before Reinhard/sRGB.
+Scene replacement, canvas resize and invalid input preserve exposure; SDR rejects the setter. One synthetic scene and center
+PNG capture on SDR canvas, not HDR-display or general image quality validation.</p>
+<button id="run" type="button">Run exposure check</button><canvas id="canvas" width="256" height="256"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre><script type="module" src="./terra-public-hdr-exposure.browser.ts"></script></body></html>

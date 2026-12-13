@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terra punctual light pipeline variants · GPU fixture</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#10151c;color:#e4eaf2;margin:24px}
+main{max-width:1050px;margin:auto}
+#swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.swatch{min-height:90px;border:1px solid #697787;border-radius:8px;display:flex;align-items:end;padding:8px;color:#fff;text-shadow:0 1px 3px #000}
+pre{padding:14px;background:#1a212a;border:1px solid #35404c;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<h1>Punctual PBR pipeline variants · browser GPU fixture</h1>
+<p>Renders four instances of one packed triangle with the four single/double-sided and normal/mirrored pipeline variants. The double-sided cases use reversed triangles to exercise back-face normal flipping. The same imported GLB also contains mixed OPAQUE material descriptors and front/back directional lights. Separate MASK and BLEND GLB variants must retain the caller-supplied fallback. Standalone test only; it does not modify or exercise viewer integration.</p>
+<div id="swatches"></div>
+<pre id="result">Requesting WebGPU…</pre>
+</main><script type="module" src="./terra-gltf-punctual-light-pipeline-variants.browser.ts"></script></body>
+</html>

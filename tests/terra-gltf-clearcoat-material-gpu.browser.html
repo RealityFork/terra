@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>glTF clearcoat material GPU fixture</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>glTF clearcoat material GPU fixture</h1>
+  <p>A self-authored GLB embeds three 1×1 PNG textures and a KHR_materials_clearcoat material. The test parses the material descriptor, adapts it to named finite GPU inputs, samples R/G/RGB channels in a separate WGSL render pipeline, and compares the readback pixel with the CPU clearcoat oracle.</p>
+  <p>This tests the fixture's factors, texture indices/channels, linear sample values, and clearcoat direct-layer math. The normal texel is decoded in an identity tangent basis. It does not test viewer integration, a general bind-group ABI, tangent-space construction, full PBR layering, IBL, shadows, or complete KHR_materials_clearcoat support. WebGPU is required.</p>
+  <pre id="result" data-status="running">Running GLB clearcoat material pixel check…</pre>
+  <script type="module">
+    import { runGltfClearcoatMaterialGpuFixture } from './terra-gltf-clearcoat-material-gpu.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      if (!(result instanceof HTMLElement)) throw new Error('Missing #result status element');
+      try {
+        result.textContent = await runGltfClearcoatMaterialGpuFixture();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

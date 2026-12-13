@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra glTF Texture Transform GPU Test</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; background: #10141b; color: #e4ebf4; }
+    h1 { font-size: 1.35rem; }
+    #status { white-space: pre-wrap; padding: 1rem; border: 1px solid #425066; border-radius: 8px; }
+    .note { max-width: 74ch; color: #b7c2d1; }
+  </style>
+</head>
+<body>
+  <h1>KHR_texture_transform GPU fixture</h1>
+  <p class="note">Standalone WebGPU test: embedded GLB PNG → production image decoder/upload → parsed offset, rotation, negative scale and TEXCOORD_1 override → WGSL transform → per-pixel sampling. It does not modify or render the viewer.</p>
+  <pre id="status">Running…</pre>
+  <script type="module">
+    void (async () => {
+      const status = document.querySelector('#status');
+      try {
+        const { runGltfTextureTransformGpuFixture } = await import('/tests/terra-gltf-texture-transform-gpu.browser.ts');
+        const result = await runGltfTextureTransformGpuFixture();
+        status.textContent = result;
+        status.dataset.result = 'pass';
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.stack || error.message : String(error);
+        status.dataset.result = 'fail';
+      }
+    })();
+  </script>
+</body>
+</html>

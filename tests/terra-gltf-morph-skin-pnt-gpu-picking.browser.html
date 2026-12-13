@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra morph-skin one-pixel GPU picking fixture</title>
+  <style>
+    body { margin: 2rem; max-width: 72rem; background: #10151d; color: #e7eef8; font: 15px/1.5 system-ui, sans-serif; }
+    h1 { font-size: 1.35rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #1c2532; border-radius: .5rem; }
+  </style>
+</head>
+<body>
+  <h1>Morph + skin one-pixel integer picking</h1>
+  <p>Standalone WebGPU fixture using an animated generated GLB, the production P/N/T deformer and its indirect validity arguments. It issues explicit hit, background-miss and stale-frame requests; each uses a 1×1 R32Uint/depth32float pass and asynchronous 4-byte ID readback. No viewer integration or per-frame readback.</p>
+  <pre id="result">Running on-demand pick checks…</pre>
+  <script type="module" src="./terra-gltf-morph-skin-pnt-gpu-picking.browser.ts"></script>
+</body>
+</html>

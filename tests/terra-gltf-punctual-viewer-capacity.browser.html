@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra punctual light coordinator capacity QA</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e6edf5; }
+    body { margin: 2rem auto; max-width: 960px; padding: 0 1rem; }
+    h1 { font-size: 1.35rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #1b2430; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Imported punctual light coordinator capacity check</h1>
+  <p>Generated GLB scenes exercise zero, one, several, maximum, and over-capacity bindings. GPU readback checks the bounded light-buffer header and records; a moved node checks animated transform upload behavior. This is not a benchmark.</p>
+  <pre id="result">Running WebGPU capacity check…</pre>
+  <script type="module" src="./terra-gltf-punctual-viewer-capacity.browser.ts"></script>
+</body>
+</html>

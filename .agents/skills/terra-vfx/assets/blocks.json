@@ -1,0 +1,561 @@
+{
+  "contact-flash": {
+    "role": "cue",
+    "note": "Sharp contact or activation. Peak early; keep only one dominant flash at a point.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "combat.impact-star"
+      ],
+      "duration": 0.075,
+      "size": [
+        0.7,
+        0.7,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          1
+        ],
+        [
+          0.22,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.65
+        ],
+        [
+          1,
+          1.25
+        ]
+      ]
+    }
+  },
+  "ground-pulse": {
+    "role": "body",
+    "note": "Expanding world-space ring, useful for reach or grounded force.",
+    "layer": {
+      "shape": "ground",
+      "frames": [
+        "energy.ring-thin"
+      ],
+      "duration": 0.48,
+      "size": [
+        1.25,
+        1.25,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.35
+        ],
+        [
+          1,
+          1.8
+        ]
+      ]
+    }
+  },
+  "broken-shockwave": {
+    "role": "body",
+    "note": "Angular shockwave with fragments built into a single sprite.",
+    "layer": {
+      "shape": "ground",
+      "frames": [
+        "combat.ring-fragmented"
+      ],
+      "duration": 0.38,
+      "size": [
+        1.1,
+        1.1,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0.68
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.55
+        ],
+        [
+          1,
+          2.1
+        ]
+      ]
+    }
+  },
+  "rising-aura": {
+    "role": "body",
+    "note": "Hollow cylindrical wrap with vertical strands. Use a short visible window.",
+    "layer": {
+      "shape": "cylinder",
+      "frames": [
+        "upgrade.aura"
+      ],
+      "duration": 0.64,
+      "size": [
+        0.6,
+        1.6,
+        0.6
+      ],
+      "offset": [
+        0,
+        0.55,
+        0
+      ],
+      "velocity": [
+        0,
+        1.1,
+        0
+      ],
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.16,
+          0.4
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "spark-crown": {
+    "role": "accent",
+    "note": "Evenly spaced orbiting points. Use a small count and vary their offset from the main silhouette.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "energy.glint-four"
+      ],
+      "duration": 0.52,
+      "size": [
+        0.19,
+        0.19,
+        1
+      ],
+      "count": 6,
+      "offset": [
+        0,
+        0.1,
+        0
+      ],
+      "velocity": [
+        0,
+        1.7,
+        0
+      ],
+      "orbit": {
+        "radius": 0.46,
+        "radiansPerSecond": 1.4
+      },
+      "scale": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0.6
+        ]
+      ],
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.12,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "charge-core": {
+    "role": "cue",
+    "note": "Small concentrated glow for gathering energy before a release.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "energy.glow-tight"
+      ],
+      "duration": 0.36,
+      "size": [
+        0.62,
+        0.62,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0.24
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.45
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          1.2
+        ]
+      ]
+    }
+  },
+  "afterglow": {
+    "role": "tail",
+    "note": "Low-opacity light residue. Use a tight footprint when effects stack.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "energy.glow-wide"
+      ],
+      "duration": 0.62,
+      "size": [
+        0.8,
+        0.8,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0.32
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.7
+        ],
+        [
+          1,
+          1.2
+        ]
+      ]
+    }
+  },
+  "flame-burst": {
+    "role": "body",
+    "note": "Chronological nine-frame expansion and decay, with a stable centered pivot.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "fireball.impact#0",
+        "fireball.impact#1",
+        "fireball.impact#2",
+        "fireball.impact#3",
+        "fireball.impact#4",
+        "fireball.impact#5",
+        "fireball.impact#6",
+        "fireball.impact#7",
+        "fireball.impact#8"
+      ],
+      "duration": 0.46,
+      "size": [
+        1.35,
+        1.35,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          1
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "slash-arc": {
+    "role": "cue",
+    "note": "Bold cut for a melee cue. Size and position can follow a gameplay swing anchor.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "combat.slash-brush"
+      ],
+      "duration": 0.22,
+      "size": [
+        1.15,
+        0.85,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0.97
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.92
+        ],
+        [
+          1,
+          1.25
+        ]
+      ]
+    }
+  },
+  "arcane-seal": {
+    "role": "cue",
+    "note": "Geometric ground seal for activation, charge-up or an area cue.",
+    "layer": {
+      "shape": "ground",
+      "frames": [
+        "magic.arcane-ring"
+      ],
+      "duration": 0.67,
+      "size": [
+        1.2,
+        1.2,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.12,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.7
+        ],
+        [
+          0.45,
+          1
+        ],
+        [
+          1,
+          1.08
+        ]
+      ]
+    }
+  },
+  "shield-glint": {
+    "role": "cue",
+    "note": "Faceted flash for a hit or ward. Anchor at the actual contact point.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "magic.shield-fractured"
+      ],
+      "duration": 0.33,
+      "size": [
+        0.8,
+        0.8,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.78
+        ],
+        [
+          1,
+          1.2
+        ]
+      ]
+    }
+  },
+  "portal-ripple": {
+    "role": "body",
+    "note": "Oval ripple, useful for open, close or short teleport feedback.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "magic.portal-ripple"
+      ],
+      "duration": 0.63,
+      "size": [
+        1.15,
+        1.15,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.12,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.38
+        ],
+        [
+          0.65,
+          1
+        ],
+        [
+          1,
+          1.24
+        ]
+      ]
+    }
+  },
+  "electric-fork": {
+    "role": "cue",
+    "note": "Thin bright irregular fork for a short voltage beat.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "energy.lightning-branch"
+      ],
+      "duration": 0.12,
+      "size": [
+        1.1,
+        0.74,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          0.95
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "water-crown": {
+    "role": "body",
+    "note": "Tintable splash silhouette. For transparent water use a separate alpha path.",
+    "layer": {
+      "shape": "billboard",
+      "frames": [
+        "elements.water-crown"
+      ],
+      "duration": 0.38,
+      "size": [
+        1.06,
+        1.06,
+        1
+      ],
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.12,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          0.57
+        ],
+        [
+          0.45,
+          1
+        ],
+        [
+          1,
+          1.15
+        ]
+      ]
+    }
+  }
+}

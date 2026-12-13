@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewer LOD scene cache GPU fixture</title>
+  <style>
+    body { margin: 0; padding: 24px; color: #e8f0f7; background: #101820; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1080px; margin: 0 auto; }
+    canvas { display: block; width: 100%; height: auto; border: 1px solid #445564; background: #091018; }
+    #result { white-space: pre-wrap; margin: 16px 0; padding: 14px; background: #182630; border-radius: 8px; }
+    .limits { color: #aebdca; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Viewer attribute-aware LOD scene cache</h1>
+  <p>WebGPU fixture for scene cache allocation, reuse, budgets, release and fixed viewer-layout indexed draws.</p>
+  <div id="result" data-state="running">RUNNING: requesting WebGPU…</div>
+  <canvas id="canvas" width="1000" height="480"></canvas>
+  <p class="limits">Standalone fixture; minimal shader only. It does not validate live viewer materials, shadows, SSAO, picking, or postprocess. Geometry error is the simplifier’s object-space bound.</p>
+</main>
+<script type="module">
+  import { runViewerLodSceneCacheGpuFixture } from './terra-viewer-attribute-aware-lod-scene-cache-gpu.browser.ts';
+
+  const result = document.querySelector('#result');
+  const canvas = document.querySelector('#canvas');
+  let cleanup;
+  window.addEventListener('pagehide', () => cleanup?.(), { once: true });
+  const fail = (error) => {
+    result.dataset.state = 'fail';
+    result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+  };
+  void (async () => {
+    try {
+      if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser.');
+      if (!(canvas instanceof HTMLCanvasElement) || !(result instanceof HTMLElement)) {
+        throw new Error('Fixture result panel or canvas is missing.');
+      }
+      const adapter = await navigator.gpu.requestAdapter();
+      if (!adapter) throw new Error('No WebGPU adapter is available.');
+      const device = await adapter.requestDevice();
+      const context = canvas.getContext('webgpu');
+      if (!context) throw new Error('Could not create a WebGPU canvas context.');
+      cleanup = await runViewerLodSceneCacheGpuFixture(device, context, canvas, result);
+    } catch (error) {
+      fail(error);
+    }
+  })();
+</script>
+</body>
+</html>

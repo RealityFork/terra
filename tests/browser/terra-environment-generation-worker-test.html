@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra unified environment-generation worker test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    pre { min-height: 180px; white-space: pre-wrap; background: #1a222d; padding: 12px; }
+    p { max-width: 780px; color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Unified HDR environment Worker test</h1>
+    <p>This runs the real module Worker for one RGBE decode, paired yawed diffuse SH and Radiance-RGB specular prefilter/LUT generation, bounded result transfer, and stale-generation commit rejection. It does not use WebGPU and is not viewer integration evidence.</p>
+    <pre id="environment-status">Starting Worker checks…</pre>
+  </main>
+  <script type="module" src="/tests/support/terra/environment-generation-browser-test.ts"></script>
+</body>
+</html>

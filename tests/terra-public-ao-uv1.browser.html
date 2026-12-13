@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public AO UV1 GPU check</title></head>
+<body><h1>Public AO UV1 GPU check</h1>
+<p>A synthetic static OPAQUE GLB samples an embedded linear 2×1 AO R texture under an
+analytic constant diffuse SH environment. UV1 + KHR texture transform is compared to
+an equivalent UV0 control, wrong-UV and no-transform negative controls, and a strength-zero
+control. Browser canvas PNG captures follow queue fences; sRGB values are converted back
+to linear for the independent oracle. This tests one scene and does not establish general
+material, transform, GI, animation, LOD or shadow correctness.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="128" height="128" style="width:128px;height:128px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-ao-uv1.browser.ts"></script>
+</body></html>

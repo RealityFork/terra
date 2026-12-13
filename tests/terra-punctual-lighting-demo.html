@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terra punctual lighting · WebGPU demo</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.45 system-ui, sans-serif; background: #11151a; color: #e7edf4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; }
+    main { max-width: 1120px; margin: auto; }
+    h1 { font-size: 1.3rem; margin: 0 0 6px; }
+    p { color: #aab5c1; margin: 4px 0 14px; }
+    .layout { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 16px; }
+    canvas { width: 100%; height: min(68vh, 620px); min-height: 360px; display: block; background: #171e27; border: 1px solid #35404c; border-radius: 8px; }
+    aside { display: grid; align-content: start; gap: 13px; padding: 14px; background: #1a212a; border: 1px solid #303a45; border-radius: 8px; }
+    label { display: grid; gap: 5px; color: #c6d0da; }
+    select, input, button { font: inherit; }
+    select, button { color: inherit; background: #293440; border: 1px solid #465565; border-radius: 5px; padding: 7px; }
+    input[type=range] { width: 100%; }
+    .readout { color: #91d8b4; min-height: 2.8em; overflow-wrap: anywhere; }
+    .limits { font-size: 0.86rem; color: #aab5c1; border-top: 1px solid #35404c; padding-top: 10px; }
+    @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } canvas { height: 55vh; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>WebGPU punctual lighting math</h1>
+  <p>One analytic light on a small set of lit spheres. The light animates around the scene when motion is enabled.</p>
+  <div class="layout">
+    <canvas id="surface" aria-label="WebGPU punctual lighting demo"></canvas>
+    <aside>
+      <label>Light type
+        <select id="kind"><option value="0">Directional</option><option value="1" selected>Point</option><option value="2">Spot</option></select>
+      </label>
+      <label><span>Range <output id="rangeOut"></output></span>
+        <input id="range" type="range" min="2" max="12" step="0.25" value="8">
+      </label>
+      <label><span>Spot outer angle <output id="coneOut"></output></span>
+        <input id="cone" type="range" min="5" max="85" step="1" value="35">
+      </label>
+      <label><span>Intensity <output id="intensityOut"></output></span>
+        <input id="intensity" type="range" min="2" max="30" step="1" value="12">
+      </label>
+      <label><input id="animate" type="checkbox" checked> Animate light</label>
+      <button id="check" type="button">Run math invariants</button>
+      <div id="status" class="readout" role="status">Starting WebGPU…</div>
+      <div class="limits">This is direct diffuse lighting math only: no GI, BRDF, shadows, tone mapping, or viewer integration. Directions use world-space transformed local −Z semantics. Point/spot use inverse-square falloff and an optional range envelope.</div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="./terra-punctual-lighting-demo.ts"></script>
+</body>
+</html>

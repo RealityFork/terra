@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra Hi-Z occlusion predicate GPU QA</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 900px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.5rem; }
+    p { color: #bdc8d5; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Forward-Z Hi-Z occlusion predicate GPU QA</h1>
+    <p>This fixture renders a known depth32float surface, builds the real maximum-reduction pyramid, dispatches the cluster predicate, and reads result flags back against the CPU oracle.</p>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+    <p><strong>Limits:</strong> bounds are supplied as conservative screen-space rectangles and nearest forward-Z depths. Near-plane ambiguity and malformed/out-of-viewport bounds fail open. This does not test projection bounds generation, temporal occlusion, compaction, a real scene, or viewer integration, and it makes no performance claim.</p>
+  </main>
+  <script type="module">
+    import { runViewerHiZOcclusionBrowserFixture } from '/tests/terra-viewer-hiz-occlusion.browser.ts';
+    const result = document.querySelector('#result');
+    (async () => {
+      let device;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        device = await adapter.requestDevice();
+        await runViewerHiZOcclusionBrowserFixture(device, result);
+      } catch (error) {
+        result.dataset.state = 'fail';
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

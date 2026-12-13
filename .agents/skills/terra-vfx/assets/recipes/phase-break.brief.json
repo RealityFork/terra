@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "phase-break",
+  "intent": "At contact, a cold flash spreads along the surface from one point. A broken ring follows across the ground and fades into a few small glints.",
+  "budget": {
+    "simultaneous": 4,
+    "layersPerFrame": 36,
+    "textureBatches": 5
+  },
+  "layers": [
+    {
+      "id": "contact",
+      "block": "ground-pulse",
+      "priority": "cue",
+      "at": 0,
+      "with": {
+        "frames": ["combat.explosion-core"],
+        "duration": 0.24,
+        "tint": [0.46, 0.79, 1, 1],
+        "size": [1.28, 1.28, 1],
+        "offset": [0, 0.02, 0],
+        "opacity": [[0, 0.93], [0.28, 1], [0.56, 0.65], [1, 0]],
+        "scale": [[0, 0.3], [0.24, 0.77], [0.52, 1.14], [1, 1.6]]
+      }
+    },
+    {
+      "id": "shockwave",
+      "block": "broken-shockwave",
+      "at": 0.035,
+      "with": {
+        "duration": 0.45,
+        "offset": [0, 0.02, 0],
+        "tint": [0.28, 0.66, 1, 0.86],
+        "size": [1.28, 1.28, 1],
+        "opacity": [[0, 0.12], [0.22, 0.83], [0.54, 0.58], [1, 0]],
+        "scale": [[0, 0.44], [0.3, 0.96], [0.7, 1.55], [1, 1.88]]
+      }
+    },
+    {
+      "id": "surface-glints",
+      "block": "ground-pulse",
+      "priority": "detail",
+      "at": 0.12,
+      "lowCount": 2,
+      "with": {
+        "frames": ["magic.glass-glint"],
+        "duration": 0.25,
+        "count": 5,
+        "size": [0.18, 0.18, 1],
+        "offset": [0, 0.02, 0],
+        "orbit": { "radius": 0.56, "radiansPerSecond": 0.6 },
+        "tint": [0.42, 0.74, 1, 0.76],
+        "scale": [[0, 0.7], [0.25, 1], [1, 0.52]]
+      }
+    },
+    {
+      "id": "surface-residue",
+      "block": "ground-pulse",
+      "priority": "detail",
+      "at": 0.24,
+      "with": {
+        "frames": ["energy.glow-wide"],
+        "duration": 0.26,
+        "size": [1.2, 1.2, 1],
+        "offset": [0, 0.02, 0],
+        "tint": [0.2, 0.49, 1, 0.49],
+        "opacity": [[0, 0.21], [1, 0]],
+        "scale": [[0, 0.97], [1, 1.34]]
+      }
+    }
+  ]
+}

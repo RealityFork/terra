@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "generator": "ImageGen",
+  "columns": 4,
+  "rows": 4,
+  "tileSize": 256,
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "alpha": "straight",
+  "atlases": {
+    "energy": {
+      "image": "energy.png",
+      "sprites": [
+        "glow-tight",
+        "glow-wide",
+        "glint-four",
+        "glint-eight",
+        "ring-thin",
+        "ring-shockwave",
+        "ring-double",
+        "slash-smooth",
+        "slash-chunky",
+        "speed-wedge",
+        "streak-long",
+        "lightning-branch",
+        "spark-three",
+        "spark-cluster",
+        "heart-glow",
+        "heal-plus"
+      ]
+    },
+    "elements": {
+      "image": "elements.png",
+      "sprites": [
+        "flame-lean",
+        "flame-split",
+        "flame-swirl",
+        "flame-burst",
+        "smoke-dense",
+        "smoke-wisp",
+        "smoke-trail",
+        "dust-puff",
+        "water-drop",
+        "water-crown",
+        "foam-crescent",
+        "bubble-cluster",
+        "ice-shard",
+        "rock-chip",
+        "leaf-cutout",
+        "splat-flat"
+      ]
+    },
+    "magic": {
+      "image": "magic.png",
+      "sprites": [
+        "arcane-ring",
+        "portal-ripple",
+        "vortex",
+        "shield-fractured",
+        "snowflake",
+        "flame-star",
+        "feather-arc",
+        "bolt-staccato",
+        "glass-glint",
+        "diamond-outline",
+        "bolt-emblem",
+        "speed-dashes",
+        "light-ribbon",
+        "comet",
+        "atmosphere-speckle",
+        "slash-broken"
+      ]
+    },
+    "combat": {
+      "image": "combat.png",
+      "sprites": [
+        "muzzle-rays",
+        "muzzle-lobes",
+        "explosion-core",
+        "impact-star",
+        "energy-splash",
+        "stone-chips",
+        "drop-spray",
+        "liquid-splat",
+        "tracer-wispy",
+        "bullet-core",
+        "directional-cone",
+        "impact-glint",
+        "slash-serrated",
+        "slash-brush",
+        "ring-fragmented",
+        "impact-dashes"
+      ]
+    },
+    "nature": {
+      "image": "nature.png",
+      "sprites": [
+        "mist-curl",
+        "fog-puff",
+        "dust-wind",
+        "pollen",
+        "rain",
+        "water-ripples",
+        "foam-patch",
+        "bubble",
+        "snowflake-fine",
+        "snowball",
+        "leaf-fall",
+        "feather-tuft",
+        "ash",
+        "cinder",
+        "stone-split",
+        "ice-tapered"
+      ]
+    },
+    "glyphs": {
+      "image": "glyphs.png",
+      "sprites": [
+        "heart",
+        "heal-plus",
+        "diamond",
+        "star",
+        "upgrade-chevron",
+        "map-marker",
+        "crown",
+        "fist",
+        "skull",
+        "target",
+        "shield",
+        "flame",
+        "face-smile",
+        "face-surprise",
+        "thumb-up",
+        "heart-broken"
+      ]
+    }
+  }
+}

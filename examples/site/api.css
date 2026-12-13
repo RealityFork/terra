@@ -1,0 +1,29 @@
+.api { padding:56px 0 90px; min-height:80vh }
+.api h1 { font-size:clamp(48px,5vw,72px); margin:14px 0 }
+.api a,nav [aria-current],summary,#more { color:var(--lime) }
+form { margin:32px 0; display:flex; gap:12px }
+input,select { background:#151518; border:1px solid #494950; border-radius:9px; padding:13px 15px; min-width:0 }
+input { flex:1 }
+.explorer { display:grid; grid-template-columns:32% 1fr; gap:5%; align-items:start }
+#count { font:14px/1.5 var(--mono); color:var(--muted); margin:0 0 12px }
+#matches { max-height:60vh; overflow:auto }
+#matches button { display:block; width:100%; text-align:left; font:14px/1.5 var(--mono); overflow-wrap:anywhere; padding:12px; border-bottom:1px solid var(--rule) }
+#matches button:hover { background:#1b1b20 }
+#matches [aria-current] { color:var(--lime); background:#1d2416 }
+#matches button:focus-visible { outline-offset:-2px }
+#more { padding:14px }
+article { min-width:0; overflow-wrap:anywhere }
+article h2 { font-size:clamp(26px,2.4vw,36px); margin:14px 0; letter-spacing:-.03em }
+article h3 { font-size:18px; margin:26px 0 10px; font-weight:550 }
+article p { color:var(--muted) }
+article pre:not(.command pre) { background:#18181c; border-radius:9px; padding:16px; max-height:44vh; overflow:auto }
+article pre:empty { display:none }
+#signature { margin-top:16px }
+summary { cursor:pointer; padding:6px 0; font:15px var(--mono) }
+@media(max-width:760px) {
+  .api { padding:36px 0 }
+  form { flex-direction:column; margin:20px 0 }
+  .explorer { grid-template-columns:100%; gap:28px }
+  #matches { max-height:24vh }
+  .command { flex-wrap:wrap }
+}

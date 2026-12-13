@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GLB patch GI controller demo</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.45 system-ui, sans-serif; background:#101720; color:#e9eef5; }
+    body { margin:0; padding:20px; }
+    main { max-width:1120px; margin:auto; }
+    h1 { font-size:21px; margin:0 0 8px; }
+    .lede { color:#aebac8; margin:0 0 14px; max-width:92ch; }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 285px; gap:14px; align-items:start; }
+    canvas { width:100%; height:min(70vh,650px); min-height:360px; display:block; border:1px solid #3a4654; background:#101720; }
+    aside { padding:14px; border:1px solid #3a4654; border-radius:8px; background:#18222e; }
+    label { display:block; margin:12px 0 5px; }
+    input[type=range] { width:100%; }
+    output { color:#b7c4d1; }
+    #status { margin-top:12px; padding:10px; background:#18222e; border-radius:6px; white-space:pre-wrap; }
+    #status[data-state=error] { color:#ff9e9e; }
+    #status[data-state=ready] { color:#9ee5b7; }
+    .note { color:#9eabb9; font-size:12px; margin-top:12px; }
+    @media(max-width:800px) { .layout { grid-template-columns:1fr; } canvas { height:55vh; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Selected GLB · direct light + one diffuse bounce</h1>
+  <p class="lede">This standalone WebGPU page parses a small generated GLB, evaluates a point source on OPAQUE patches, solves one diffuse bounce, filters it, and interpolates the indirect result onto one centroid-offset sample per triangle. Move the point source or the opaque cube to see the snapshot update. The canvas is rendered directly from CPU patch results; there is no per-frame GPU readback.</p>
+  <div class="layout">
+    <canvas id="canvas" aria-label="Flat per-triangle GLB patch contribution view"></canvas>
+    <aside>
+      <label for="light-x">Point source X <output id="light-x-value"></output></label>
+      <input id="light-x" type="range" min="-10" max="24" step="0.25" value="4">
+      <label for="light-y">Point source height Y <output id="light-y-value"></output></label>
+      <input id="light-y" type="range" min="1" max="24" step="0.25" value="12">
+      <label for="light-z">Point source Z <output id="light-z-value"></output></label>
+      <input id="light-z" type="range" min="-12" max="16" step="0.25" value="4">
+      <label for="intensity">Linear point-light intensity <output id="intensity-value"></output></label>
+      <input id="intensity" type="range" min="0" max="700" step="10" value="250">
+      <label for="blocker-x">Opaque cube X offset <output id="blocker-x-value"></output></label>
+      <input id="blocker-x" type="range" min="-4" max="4" step="0.25" value="0">
+      <label for="blocker-z">Opaque cube Z offset <output id="blocker-z-value"></output></label>
+      <input id="blocker-z" type="range" min="-4" max="4" step="0.25" value="0">
+      <label><input id="indirect-only" type="checkbox"> Show indirect-only</label>
+      <p class="note">The normal mode displays per-patch direct/emissive outgoing radiance plus the controller's interpolated one-bounce result. Indirect-only displays the latter alone. With no source, output is exact black; the background is only the canvas clear color and is not an illumination term.</p>
+      <p class="note">Limits: 128 patches/surface samples, 256 opaque blockers, 64 sampled donors per receiver and 8192 sample evaluations (this demo uses the bounded full deterministic CPU solve). Temporal history resets on light or geometry changes; blending a deterministic result does not demonstrate denoising. Colors are flat per GLB triangle, sampled at patch centroids; this does not reconstruct per-fragment material, UVs or PBR. MASK/BLEND, textures, vertex colors, and double-sided OPAQUE materials are unsupported or omitted by the adapter. Missing data and cap errors clear the canvas and report the error instead of adding ambient light. This prototype is not recursive GI, denoising, or a performance claim.</p>
+    </aside>
+  </div>
+  <div id="status" data-state="running">Requesting WebGPU…</div>
+</main>
+<script type="module" src="./terra-patch-gi-glb-controller-demo.browser.ts"></script>
+</body>
+</html>

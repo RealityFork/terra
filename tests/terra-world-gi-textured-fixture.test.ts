@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseStaticSceneGLB} from '../src/terra/gltf/gltf-static-scene.ts';
+import {worldGiTexturedFixture} from './terra-world-gi-textured-fixture.ts';
+import {parseGLB} from '../src/terra/gltf/glb.ts';
+import {resolveGltfMaterialDescriptors} from '../src/terra/gltf/materials/gltf-materials.ts';
+import {worldGiTexturedMaterialEligibility} from '../src/terra/gi/world/world-gi-textured-bounce.ts';
+test('real glTF has separated receiver/donor UV0 and texture transform',()=>{
+ const scene=parseStaticSceneGLB(worldGiTexturedFixture(),undefined,{textureHandling:'external',textureTransformHandling:'external'});
+ assert.equal(scene.primitives.length,2);
+ assert.equal(scene.primitives[0]!.attributes.TEXCOORD_0!.values[0],.125);
+ assert.equal(scene.primitives[1]!.attributes.TEXCOORD_0!.values[0],.375);
+ assert.equal((scene.materials[0]!.textureInfos!.baseColor as any).index,0);
+ const material=resolveGltfMaterialDescriptors(parseGLB(worldGiTexturedFixture()).json,1,{textureTransformHandling:'external'}).materials[0]!;
+ const opts={uv0:true,noVertexColors:true,extensionsSupported:true,oneMaterial:true};
+ assert.equal(worldGiTexturedMaterialEligibility(material,opts).state,'ready');
+ assert.equal(worldGiTexturedMaterialEligibility(material,{...opts,uv0:false}).state,'unavailable');
+ assert.equal(worldGiTexturedMaterialEligibility(material,{...opts,extensionsSupported:false}).state,'unavailable');
+ assert.equal(worldGiTexturedMaterialEligibility({...material,textures:{...material.textures,baseColor:{...material.textures.baseColor!,texCoord:1}}},opts).state,'unavailable');
+});

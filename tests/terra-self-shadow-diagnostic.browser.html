@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Directional self-shadow diagnostic</title></head>
+<body><h1>Directional self-shadow diagnostic</h1>
+<p>One plane, fixed light matrix, production shadow receiver and caster. Compares actual plane depth,
+cleared depth, and public direct rendering; reads nine per-tap depths and comparison results for one pixel.
+This is a diagnostic, not a bias recommendation or general quality claim. A 60 second deadline leaves cleanup pending if GPU work hangs.</p>
+<button id="run" type="button">Run diagnostic</button><canvas id="canvas" width="64" height="64"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre><script type="module" src="./terra-self-shadow-diagnostic.browser.ts"></script></body></html>

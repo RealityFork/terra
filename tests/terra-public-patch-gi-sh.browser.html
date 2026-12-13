@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Public patch GI and diffuse SH</title></head>
+<body><h1>Public patch GI and diffuse SH</h1>
+<p>One synthetic pair of diffuse surfaces. Direct and GI frames use the same point light and environment;
+the difference isolates the approximate bounce. A moved light and SH-only control check source dependence
+and that SH is not itself bounced. Center pixel is browser canvas capture after queue completion.
+This is not a general lighting or image-quality validation.</p>
+<button id="run" type="button">Run GI + SH check</button>
+<canvas id="canvas" width="256" height="256" style="width:256px;height:256px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-patch-gi-sh.browser.ts"></script></body></html>

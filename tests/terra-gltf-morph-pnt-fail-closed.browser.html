@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>glTF Morph P/N/T Fail-Closed GPU Fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #10151d; color: #e7edf6; }
+    body { margin: 2rem auto; max-width: 52rem; padding: 0 1rem; }
+    pre { padding: 1rem; background: #1c2531; border-radius: .5rem; white-space: pre-wrap; }
+    p { color: #b7c5d8; }
+  </style>
+</head>
+<body>
+  <h1>glTF Morph P/N/T fail-closed GPU fixture</h1>
+  <p>Checks POSITION/NORMAL and TANGENT status composition with one same-frame indirect draw. Readback is limited to this validation fixture; the helper's frame path performs no CPU status readback. This is a standalone prototype, not viewer integration.</p>
+  <pre id="result">Running WebGPU checks…</pre>
+  <script type="module" src="./terra-gltf-morph-pnt-fail-closed.browser.ts"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Public directional shadow sidedness</title></head>
+<body><h1>Directional shadow sidedness</h1><p>Tests direct versus source-shadow on one synthetic receiver:
+OPAQUE and MASK, front/back, single/double-sided, positive/mirrored orientation. The 2×1 MASK alpha is 0/255.
+Two exposed receiver regions are compared against an otherwise identical shadow frame with a zero-alpha caster; an outside region checks receiver stability. They must independently match expected shadow and cutout. This is not CSM or a general quality test.</p>
+<button id="run" type="button">Run sidedness check</button><canvas id="canvas" width="256" height="256"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre><script type="module" src="./terra-public-shadow-sidedness.browser.ts"></script></body></html>

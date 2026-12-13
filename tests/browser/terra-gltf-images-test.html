@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terra glTF Image Browser Test</title>
+    <style>
+      body { margin: 2rem; background: #10141d; color: #e7ecf3; font: 15px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 1.25rem; }
+      #status, pre { padding: 1rem; border: 1px solid #394458; border-radius: 8px; background: #171e2b; }
+      #status[data-result="pass"] { border-color: #36865b; color: #9af0bd; }
+      #status[data-result="fail"] { border-color: #a84048; color: #ffb8bf; }
+      pre { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Terra glTF Image Browser Test</h1>
+    <p id="status" data-result="running">Running browser decoder and WebGPU checks…</p>
+    <pre id="details"></pre>
+    <script type="module" src="/tests/support/terra/gltf-images-browser-test.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra diffuse IBL SH GPU test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    canvas { width: min(100%, 640px); aspect-ratio: 4 / 3; background: #05070a; display: block; border: 1px solid #586273; }
+    pre { min-height: 100px; white-space: pre-wrap; background: #1a222d; padding: 12px; }
+    .note { max-width: 760px; color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Diffuse IBL with nine real SH coefficients</h1>
+    <p class="note">This standalone WebGPU experiment projects a procedural linear-HDR equirectangular environment on the CPU, lights a sphere using the shared WGSL evaluator, and compares offscreen GPU readback with CPU predictions.</p>
+    <canvas id="ibl-canvas" width="640" height="480"></canvas>
+    <pre id="ibl-result">Starting WebGPU checks…</pre>
+    <p class="note">Limits: static distant diffuse environment only. No dynamic bounce GI, specular IBL, shadows, or occlusion. Second-order SH is low frequency. Projection uses exact texel solid angles but samples the SH basis at texel centers, so finite-resolution quadrature still has integration error and converges with resolution; high-contrast sources can alias or ring. Raw reconstruction can be negative (the Lambertian shading boundary clamps it to zero). The input API expects linear HDR RGB and does not decode browser-managed images.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/diffuse-ibl-browser-test.ts"></script>
+</body>
+</html>

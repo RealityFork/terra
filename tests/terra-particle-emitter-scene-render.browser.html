@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra multi-emitter particle scene GPU fixture</title>
+<style>
+body{margin:0;background:#10151c;color:#e6edf5;font:14px/1.45 system-ui,sans-serif}
+main{max-width:1024px;margin:24px auto;padding:0 16px}
+canvas{display:block;width:min(100%,800px);height:auto;image-rendering:auto;background:#070a0e;border:1px solid #3c4857}
+pre{white-space:pre-wrap;background:#1a222d;padding:14px;border-radius:6px;min-height:8em}
+small{color:#aebdce}
+</style>
+</head>
+<body><main>
+<h1>Animated GLB scene: independent GPU particle emitters</h1>
+<canvas id="view" width="160" height="100"></canvas>
+<p>Two node-bound emitters are sampled from a generated GLB. Core glTF translation animation updates their node transforms; each emitter runs an independent bounded compute simulation, then draws its state as alpha blended quads with depth testing. The fixture checks a source-over overlap, an opaque depth blocker, aggregate-capacity fallback, and scene replacement.</p>
+<pre id="result">Requesting WebGPU…</pre>
+<small>Experimental renderer fixture. No viewer integration, collision, sorting, shadows, realtime, or performance claim.</small>
+</main><script type="module" src="./terra-particle-emitter-scene-render.browser.ts"></script></body>
+</html>

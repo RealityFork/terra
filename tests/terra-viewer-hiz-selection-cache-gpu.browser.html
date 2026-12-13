@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hi-Z selector cache with moving GLB transforms</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 900px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.45rem; }
+    p { color: #bdc8d5; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GLB → selector cache → current depth → Hi-Z indirect raster</h1>
+    <p>This standalone GPU fixture imports a generated static GLB with three instances sharing a quad. It compares direct occluder selection with the interval-cached selector on two frames. Between frames, the occluder transform changes without changing draw identity or geometry generation; each path must encode fresh depth using the current model matrix.</p>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+    <p><strong>Expected:</strong> frame 1 the red target is hidden and green target remains visible; frame 2 the moved occluder reveals both. Cached and direct indirect arguments and color readback must match byte-for-byte. Scene, device, or geometry-generation replacement must force a cache refresh.</p>
+    <p><strong>Limits:</strong> generated three-instance static GLB, identity clip transform, direct color shader, one browser/device. This does not integrate the viewer, exercise animated/morphed/skinned scenes, or measure performance. GPU result is reported only after this page runs.</p>
+  </main>
+  <script type="module">
+    import { runViewerHiZOccluderCacheBrowserFixture } from '/tests/terra-viewer-hiz-selection-cache-gpu.browser.ts';
+    const result = document.querySelector('#result');
+    (async () => {
+      let device;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        device = await adapter.requestDevice();
+        await runViewerHiZOccluderCacheBrowserFixture(device, result);
+      } catch (error) {
+        result.dataset.state = 'fail';
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

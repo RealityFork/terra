@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra GLB scene viewer</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #11151b; color: #e6edf5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; overflow: hidden; display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); }
+    aside { min-height: 0; padding: 24px; border-right: 1px solid #303a47; overflow-y: auto; }
+    main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+    h1 { font-size: 1.25rem; margin: 0 0 14px; }
+    h2 { font-size: 0.95rem; margin: 24px 0 8px; }
+    p, li { color: #b8c4d1; }
+    ul { padding-left: 20px; }
+    input[type="file"] { width: 100%; margin: 8px 0; }
+    #status { padding: 12px; min-height: 54px; border: 1px solid #485363; border-radius: 7px; color: #f2c66d; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #status[data-state="error"] { color: #ff9292; border-color: #974c4c; }
+    #status[data-state="ready"] { color: #91e5ac; border-color: #417653; }
+    #details, #pick-result { color: #aab9c8; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #pick-result[data-state="hit"] { color: #91e5ac; }
+    #pick-result[data-state="error"] { color: #ff9292; }
+    #viewport { position: relative; flex: 1; min-height: 0; background: radial-gradient(ellipse at 50% 42%, #263241 0, #151b24 58%, #0e1218 100%); }
+    canvas { display: block; width: 100%; height: 100%; }
+    canvas[data-orbit-controls="enabled"] { touch-action: none; cursor: grab; }
+    canvas[data-orbit-dragging="true"] { cursor: grabbing; }
+    #hint { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #a9b6c4; text-align: center; pointer-events: none; }
+    #hint[hidden] { display: none; }
+    .small { font-size: 0.84rem; }
+    @media (max-width: 760px) {
+      body { height: auto; min-height: 100vh; overflow: auto; grid-template-columns: 1fr; }
+      aside { overflow: visible; border-right: 0; border-bottom: 1px solid #303a47; }
+      main { min-height: 55vh; }
+      #viewport { min-height: 55vh; }
+      canvas { min-height: 55vh; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>Terra GLB scene viewer</h1>
+    <p>Choose a self-contained glTF 2.0 binary file (.glb). Geometry is framed automatically.</p>
+    <input id="glb-file" type="file" accept=".glb,model/gltf-binary">
+    <label for="gltf-package-files">Load a local .gltf package (folder selection; no network access)</label>
+    <input id="gltf-package-files" type="file" accept=".gltf,model/gltf+json,.bin,image/*" multiple webkitdirectory>
+    <label for="gltf-package-scene" class="small">Main .gltf file</label>
+    <select id="gltf-package-scene" disabled><option value="">Choose a package folder first</option></select>
+    <button id="load-gltf-package" type="button" disabled>Load selected .gltf package</button>
+    <span id="gltf-package-status" class="small" role="status" aria-live="polite">Choose a folder containing one .gltf and its referenced local files.</span>
+    <p class="small">All external buffers and images must be included in the selected folder. If it contains several .gltf files, choose the main file above. Models can use EXT_meshopt_compression or KHR_draco_mesh_compression. The viewer decodes them locally.</p>
+    <button id="load-sample" type="button">Load generated sample</button>
+    <button id="load-instance-sample" type="button">Load instance sample</button>
+    <button id="load-animation-sample" type="button">Load animation sample</button>
+    <button id="load-punctual-lights-sample" type="button">Load directional / point / spot light sample</button>
+    <button id="load-punctual-light-animation-sample" type="button">Load animated light-node sample</button>
+    <button id="load-animated-texture-sample" type="button">Load animated texture sample</button>
+    <button id="load-animated-texture-cluster-sample" type="button">Load animated texture cluster sample</button>
+    <button id="load-texture-sample" type="button">Load texture sample</button>
+    <button id="load-mipmap-texture-sample" type="button">Load mipmap texture sample</button>
+    <button id="load-texture-transform-sample" type="button">Load base-color texture-transform sample</button>
+    <button id="load-pbr-texture-transform-sample" type="button">Load metallic-roughness/emissive texture-transform sample</button>
+    <button id="load-pbr-uv1-sample" type="button">Load TEXCOORD_1 metallic-roughness sample</button>
+    <label class="small"><input id="texture-transform-toggle" type="checkbox"> Enable experimental KHR_texture_transform for baseColor, metallic-roughness, and emissive textures on TEXCOORD_0 (default off)</label>
+    <label class="small"><input id="pbr-uv1-toggle" type="checkbox" disabled> Enable experimental TEXCOORD_1 sampling for metallic-roughness/emissive on static OPAQUE scenes (default off)</label>
+    <span id="pbr-uv1-status" class="small" role="status" aria-live="polite">Preparing the matching direct PBR pipeline.</span>
+    <p class="small">TEXCOORD_1 is a separate stream. This path is direct-only: it disables shadow, CSM, SSAO, specular IBL, punctual direct-light override, cluster, and Hi-Z modes for the loaded scene. Base-color remains on TEXCOORD_0; normal/occlusion may independently select UV0 or UV1 only when their separate 224-byte option is enabled. Alpha MASK/BLEND, animation, skinning, morphing, unlit materials, and UV sets above 1 are rejected. The default parser behavior still rejects KHR_texture_transform.</p>
+    <button id="load-normal-occlusion-transform-sample" type="button">Load normal / occlusion UV1 transform sample</button>
+    <label class="small"><input id="normal-occlusion-uv-toggle" type="checkbox" disabled> Enable experimental 224-byte normal / occlusion transforms with independent TEXCOORD_0 / TEXCOORD_1 selectors (default off)</label>
+    <span id="normal-occlusion-uv-status" class="small" role="status" aria-live="polite">Preparing the direct OPAQUE pipeline.</span>
+    <p class="small">Normal and occlusion use separate transform rows and can independently select TEXCOORD_0 or TEXCOORD_1, including KHR_texture_transform overrides. TEXCOORD_1 uses a bounded separate vertex stream shared with metallic-roughness/emissive UV1 when both options are enabled. This mode uses the 224-byte material ABI and direct OPAQUE PBR only; it rejects animation, skin/morph deformation, unlit materials, alpha modes, Hi-Z/cluster/LOD and shadow/SSAO/specular/punctual overrides.</p>
+    <button id="load-metalrough-sample" type="button">Load metallic-roughness sample</button>
+    <button id="load-emissive-sample" type="button">Load emissive sample</button>
+    <button id="load-emissive-strength-sample" type="button">Load KHR_materials_emissive_strength sample</button>
+    <button id="load-normal-sample" type="button">Load normal-map sample</button>
+    <button id="load-generated-tangent-sample" type="button">Load generated-tangent sample</button>
+    <button id="load-alpha-mask-sample" type="button">Load alpha MASK sample</button>
+    <button id="load-blend-animation-sample" type="button">Load animated BLEND sample</button>
+    <label class="small"><input id="gpu-skinning-toggle" type="checkbox"> Enable experimental all-or-none GPU skinning for supported OPAQUE GLBs (default off)</label>
+    <span id="gpu-skinning-status" class="small" role="status" aria-live="polite">Disabled · skinned GLBs are rejected.</span>
+    <button id="load-skinning-fixture" type="button">Load generated two-instance shared-skin validation fixture</button>
+    <button id="load-skinning-showcase" type="button">Load separated two-skeleton skinning showcase</button>
+    <button id="load-skinning-color-fixture" type="button">Load skinned COLOR_0 vertex-color fixture</button>
+    <button id="load-skinning-pnt-normal-map-fixture" type="button">Load skinned P/N/T normal-map fixture</button>
+    <button id="load-morph-skin-pnt-fixture" type="button">Load animated morph + skin + normal-map sample</button>
+    <label class="small"><input id="gpu-morph-toggle" type="checkbox"> Enable experimental fail-closed GPU morphing for the supported GLB subset (default off)</label>
+    <span id="gpu-morph-status" class="small" role="status" aria-live="polite">Disabled · morph-target GLBs are rejected.</span>
+    <button id="load-morph-fixture" type="button">Load generated two-target morph animation fixture</button>
+    <button id="load-morph-color-fixture" type="button">Load morph animation with base COLOR_0 fixture</button>
+    <p class="small">GPU morphing supports one visible, unskinned OPAQUE triangle primitive with explicit FLOAT VEC3 POSITION/NORMAL, POSITION/NORMAL morph deltas, optional base COLOR_0 as FLOAT or normalized UNSIGNED_BYTE/UNSIGNED_SHORT VEC3/VEC4 (VEC3 uses alpha one), no textures/TANGENT/other attributes, and at most one animation containing only one weights channel for the selected node. COLOR_0 morph deltas remain unsupported; OPAQUE output remains opaque. It uses an all-or-none validation gate per primitive: any invalid vertex suppresses that whole primitive draw; this does not roll back other scene draws. Every morph draw records and submits its own compute, validation-copy, gate, and render pass before the final post-process submission; no performance claim. SSAO, directional shadows, specular IBL, Cluster/Workgroup compact, LOD and CPU picking are unavailable. Morph+skin and unsupported attributes fail explicitly; the source rigid mesh is never used as fallback. GPU buffer caps are 64 MiB per instance and 128 MiB aggregate by the planner. The adapter also caps decoded and prepared CPU arrays at 16 MiB each per primitive; these are not a scene-wide or total-tab CPU-memory bound. GPU caps exclude textures, other scene resources, JS/driver overhead and do not bound total tab memory. Scene load clears the previous scene first; failure leaves no model.</p>
+    <p class="small">A separate opt-in morph→skin path is available through the generated animated sample button above, or an uploaded GLB when both GPU skinning and GPU morphing are enabled. It accepts exactly one selected skinned mesh instance and one used indexed OPAQUE primitive, with FLOAT POSITION/NORMAL, base FLOAT TANGENT VEC4, POSITION/NORMAL morph deltas, JOINTS_0/WEIGHTS_0, TEXCOORD_0 and a normal texture using UV0 with identity transform. Clip 0 supplies morph weights and core TRS on one shared timeline; morph→skin P/N/T, the all-vertex validation gate and indirect draw are recorded into the viewer's shared frame encoder with no per-frame CPU readback. Any invalid morph or skin vertex suppresses the whole primitive in that frame; no undeformed fallback is drawn. The path rejects morph TANGENT deltas, other attributes/extra influences, non-OPAQUE materials, multiple selected instances/primitives, UV1/texture transforms, negative or mixed parity, LOD, SSAO, specular IBL, cluster/compact draws and CPU picking. Directional shadows and CSM are available only through the separately gated morph+skin shadow path; CSM requires the default box9 filter and hard splits. GPU caps are 64 MiB per combined primitive and 128 MiB estimated scene buffers; CPU payload is capped at 64 MiB with 16 MiB adapter/controller limits. Textures, old/new scene overlap, parser caches, JS/driver overhead and total-tab memory are excluded. No performance claim.</p>
+    <p class="small">GPU skinning is an opt-in experimental path for skinned GLB scenes with OPAQUE materials, FLOAT VEC3 POSITION/NORMAL, JOINTS_0/WEIGHTS_0 and core TRS animation. Each mesh instance has its own joint palette and each instance/primitive pair has an indirect deformer; a same-frame GPU guard suppresses a whole primitive draw if any weighted vertex is invalid. COLOR_0 is supported as a linear vertex-color multiplier, including implicit alpha one for VEC3. MASK/BLEND, extra skin influence sets and unsupported extensions are rejected. Morph targets require the separate limited morph→skin path described above. TANGENT is accepted only through the separate P/N/T normal-map path described below. SSAO, shadows, clustered/compact draws, LOD, specular IBL and CPU picking are unavailable for this path; Bloom remains an independent post-process. The skin pipelines disable face culling because joint deformation can reverse triangle winding; nominally single-sided materials may expose backfaces. Front-facing classification uses raster winding after deformation plus the mesh-instance mirror state, so this does not fully preserve glTF single-sided culling semantics. Unsupported scenes fail explicitly and are never rendered as rigid bind-pose meshes. Conservative caps are 64 MiB CPU payload and 128 MiB GPU buffers for one scene, plus 16 MiB per deformer snapshot; they exclude input/parser caches, JS overhead and driver allocations and are not a total-tab limit. Loading clears the prior scene first, so failure leaves no model. The shared-skin validation fixture has overlapping deformed world-space positions and rest-pose framing bounds; it validates the path, not side-by-side visual comparison. The separate showcase has two spaced meshes with independent skeletons and visible, different animations. No performance claim.</p>
+    <p class="small">The generated P/N/T fixture exercises an embedded tangent-space normal texture in the skinned viewer path. Normal-mapped skin draws use one P/N/T deformer per node-instance/primitive, the existing material texture upload/bind-group path, and a same-frame fail-closed indirect gate in the same command encoder as rendering. Supported subset: OPAQUE material, explicit FLOAT TANGENT VEC4 and TEXCOORD_0, normal texture on TEXCOORD_0, and identity normal-texture transform. This standalone skin path rejects morph+skin; the separate combined path described above is narrower. Transformed normal maps, MASK/BLEND, JOINTS_1/WEIGHTS_1 and unsupported extensions remain rejected. Per-frame GPU readback is not used. Scene estimates are capped at 64 MiB CPU and 128 MiB GPU; per-instance PNT snapshot is capped at 16 MiB. These estimates exclude textures, parser/input caches, other GPU resources, JS/driver overhead and total-tab memory. No performance claim.</p>
+    <label class="small"><input id="diffuse-ibl-toggle" type="checkbox"> Enable diffuse SH environment lighting (experimental, default off)</label>
+    <span id="diffuse-ibl-status" class="small">Disabled · direct lighting only.</span>
+    <label class="small"><input id="punctual-light-toggle" type="checkbox"> Use imported KHR_lights_punctual in the supported direct PBR pass (experimental, default off)</label>
+    <span id="punctual-light-status" class="small" role="status" aria-live="polite">Disabled · existing direct-light path.</span>
+    <p class="small">This path uses selected-scene directional, point and spot nodes with current viewer world transforms. It runs only when every material is OPAQUE with matching sidedness and all visible instances match one raster winding. SSAO, Hi-Z, specular IBL, cluster/compact draws, LOD, skinning and morphing select the existing fallback.</p>
+    <label class="small"><input id="punctual-shadow-toggle" type="checkbox" disabled> Shadow only the selected imported point or spot source (experimental, default off)</label>
+    <label class="small">Shadow source <select id="punctual-shadow-source" disabled><option value="">No point or spot source</option></select></label>
+    <span id="punctual-shadow-status" class="small" role="status" aria-live="polite">Unavailable · load a supported OPAQUE punctual-light scene.</span>
+    <p class="small">One selected point or spot light receives its own bounded depth map; all other imported sources remain unshadowed. Point maps use six faces. The path requires matching source/node transforms and current scene/frame identity; stale or unsupported frames use direct lighting without shadows. It accepts OPAQUE caster subsets only and falls back for MASK/BLEND, directional shadows/CSM, SSAO, Hi-Z, specular IBL, LOD, skinning, morphing, cluster and compact draws. One map is active at a time; replacement temporarily holds old and new maps (24 MiB active, 48 MiB peak). Before scene import, GLB input is capped at 32 MiB and the aggregate bufferView plus estimated decoded accessor working set is capped at 24 MiB; afterward caster scans are capped at 512 draws, 1,000,000 vertices, 3,000,000 indices and 24 MiB source arrays. These local limits do not account for unrelated viewer textures, materials or renderer resources. No point/spot map sorting or performance claim.</p>
+    <label class="small"><input id="ssao-toggle" type="checkbox"> Enable texture-backed SSAO on supported static OPAQUE draws (experimental, default off)</label>
+    <span id="ssao-status" class="small" role="status" aria-live="polite">Disabled · direct and emissive lighting are unchanged.</span>
+    <p class="small">SSAO is an opt-in diffuse-SH visibility approximation. Its visibility multiplies glTF material occlusion. The depth/normal prepass includes static OPAQUE draws without normal maps; MASK and BLEND draws are omitted and do not occlude it. Scenes with animation clips are unsupported. It performs no CPU image readback; direct and emissive light are unaffected.</p>
+    <h2>Directional shadows</h2>
+    <label class="small"><input id="directional-shadow-toggle" type="checkbox" disabled> Enable directional-light shadows (experimental, default off)</label>
+    <span id="directional-shadow-status" class="small" role="status" aria-live="polite">Disabled · current punctual-light shading.</span>
+    <label class="small"><input id="csm-shadow-toggle" type="checkbox" disabled> Use three cascaded maps for supported static OPAQUE draws (experimental, default off)</label>
+    <span id="csm-shadow-status" class="small" role="status" aria-live="polite">Unavailable · load a supported static scene.</span>
+    <label class="small"><input id="csm-pcf-cross5-toggle" type="checkbox" disabled> Use experimental 5-tap cross PCF for CSM (default off)</label>
+    <label class="small"><input id="csm-split-blend-toggle" type="checkbox" disabled> Blend visibility across CSM splits (experimental, 40% overlap)</label>
+    <span id="csm-pcf-status" class="small" role="status" aria-live="polite">3×3 box9 hard-split baseline selected · optional cross5 and split blending are preparing or unavailable.</span>
+    <p class="small">The directional-shadow checkbox switches OPAQUE direct lighting to a separate directional light and shadows that same source. Its default path uses one 1024×1024 map with 3×3 PCF. The optional CSM selector uses three 512×512 depth maps. Its static path uses OPAQUE direct lighting; the limited morph+skin path has separate gates described below. MASK/BLEND keep punctual lighting and are omitted from static caster maps. CSM uses the existing 3×3 box9 receiver filter by default; the opt-in cross5 variant uses the center and four axial depth comparisons. An unavailable cross5 or overlap pipeline falls back to the hard box9/fraction-0 combination. A selected split/filter frame failure uses the single-map path for that frame while asynchronously restoring box9/fraction 0, and CSM submission remains gated until its pipeline and fits agree. Split blending uses a fixed 40% receiver overlap band and interpolates map visibility only; it does not blend depth maps or guarantee a seam-free result. For the static CSM path, SSAO, specular IBL, skinning, morphing, Cluster/Workgroup compact, animation, and attribute-aware LOD are unavailable. The limited animated morph+skin P/N/T path has separate eligibility gates and supports only default box9 filtering with hard splits. For eligible scenes, bounded world-space AABBs are prepared from the selected static OPAQUE scene and used to expand cascade fits when possible. Bounds preparation is capped at 4096 mesh instances, 4096 source primitives, 262144 scanned vertices, and 4096 emitted AABBs. Unsupported input or a Float32-unrepresentable fit falls back to the baseline light-depth padding; that baseline does not guarantee coverage for off-camera casters. The three CSM depth maps are allocated at renderer initialization even while unchecked; depth storage is estimated at 3 MiB, excluding driver overhead. The packed caster path adds up to 12 MB CPU staging and a matching GPU vertex buffer (up to 24 MB payload at upload), excluding source arrays, JS/driver overhead, and other scene resources. No FPS or image-quality claim.</p>
+    <h2>View controls</h2>
+    <label class="small"><input id="orbit-controls-toggle" type="checkbox"> Enable orbit/zoom controls (experimental, default off)</label>
+    <button id="reset-view" type="button">Reset view</button>
+    <span id="orbit-controls-status" class="small" role="status" aria-live="polite">Auto-fit view · controls disabled.</span>
+    <p class="small">When enabled, drag the canvas to orbit and use the wheel to zoom. Camera changes update rendering, SSAO, LOD selection, and CPU picking together. Directional shadows keep their fixed world-space light camera.</p>
+    <h2>Attribute-aware LOD</h2>
+    <label class="small"><input id="attribute-aware-lod-toggle" type="checkbox" disabled> Enable per-instance attribute-aware LOD (experimental, default off)</label>
+    <label class="small"><input id="attribute-aware-lod-hysteresis-toggle" type="checkbox" checked> Delay coarsening until below the screen-error limit by a small margin (hysteresis, default on)</label>
+    <span id="attribute-aware-lod-status" class="small" role="status" aria-live="polite">Disabled · source geometry.</span>
+    <button id="load-attribute-aware-lod-fixture" type="button">Load generated LOD fixture</button>
+    <label class="small" for="attribute-aware-lod-pixel-tolerance">Diagnostic maximum projected geometric surface displacement: <output id="attribute-aware-lod-pixel-tolerance-value">2</output> px</label>
+    <input id="attribute-aware-lod-pixel-tolerance" type="range" min="1" max="2048" step="1" value="2">
+    <p class="small">This is a bound on projected geometric surface displacement, not pixel-wise rendered-image similarity. It does not guarantee silhouette, visibility, occlusion, or coverage preservation, and does not bound texture or shading differences. With hysteresis enabled, coarsening enters only below the limit by up to 8 px; refinement still happens as soon as the selected level would exceed the limit. Larger values permit coarser geometry.</p>
+    <p class="small">LOD is limited to static OPAQUE primitives with supported vertex attributes and runs only in Direct draw mode; it falls back to source geometry while SSAO, directional shadows, cluster or workgroup-compact drawing is enabled. This keeps color and SSAO depth/normal geometry aligned. Shadow maps, accelerated draw buffers and picking still use source geometry; source-BVH hits can differ from a reduced silhouette. The bound covers geometric error only, not texture or shading differences. Reduced buffers are capped at 16 MiB per primitive and 64 MiB per scene; resize reselects levels. No performance claim.</p>
+    <h2>Bloom</h2>
+    <label class="small"><input id="bloom-toggle" type="checkbox"> Enable texture-backed HDR bloom (experimental, default off)</label>
+    <span id="bloom-status" class="small" role="status" aria-live="polite">Disabled · original tone-map path.</span>
+    <p class="small">Opt-in bright-region glow is composited additively in linear rgba16float before the existing tone map. Resources are recreated with the render size. The pass is limited to 4,194,304 pixels and needs rgba16float render-attachment and texture-binding support; at that cap its four bloom targets use about 56 MiB in addition to the scene HDR target. The additive RGB composite clamps to finite rgba16float range (0–65504); source alpha is preserved. Clamp-to-edge blur can change total energy at image boundaries. This experimental pass makes no performance claim.</p>
+    <h2>LDR edge smoothing</h2>
+    <label class="small"><input id="edge-aa-toggle" type="checkbox" disabled> Enable experimental texture-backed edge smoothing (default off)</label>
+    <span id="edge-aa-status" class="small" role="status" aria-live="polite">Starting WebGPU…</span>
+    <p class="small">When enabled, the existing HDR tone map (including Bloom) renders to a same-size LDR texture, then a four-neighbor edge pass writes to the canvas in the same command buffer. During resize the direct tone-map path is used until matching resources are ready; after setup or resize failure, a later resize or re-enable can retry. This pass only smooths local LDR color edges with compatible alpha; it is not MSAA, does not change geometry coverage/depth, and makes no image-quality or performance guarantee. The controller enforces its own dimension and resource peak caps.</p>
+    <h2>Static HDR diffuse environment</h2>
+    <p class="small">Optional local Radiance RGBE (.hdr), equirectangular 2:1. Assumes standard Radiance RGB primaries and square pixels; files carrying PRIMARIES or PIXASPECT metadata are rejected. Diffuse SH remains available independently; opt-in specular IBL uses a bounded Worker to prepare one matching diffuse-SH/cubemap environment. Input stays in this browser tab and is not sent to a server.</p>
+    <input id="diffuse-hdr-file" type="file" accept=".hdr,image/vnd.radiance">
+    <button id="load-diffuse-hdr-fixture" type="button">Load generated HDR fixture</button>
+    <button id="reset-diffuse-hdr" type="button">Revert to procedural environment</button>
+    <label class="small">Yaw (radians) <input id="diffuse-hdr-yaw" type="number" min="-6.283185307" max="6.283185307" step="0.1" value="0.27"></label>
+    <span id="diffuse-hdr-status" class="small" role="status" aria-live="polite">Environment: procedural 128×64.</span>
+    <label class="small"><input id="specular-ibl-toggle" type="checkbox" disabled> Enable split-sum specular IBL (experimental, default off)</label>
+    <span id="specular-ibl-status" class="small" role="status" aria-live="polite">Disabled · load a Radiance HDR environment first.</span>
+    <p class="small">Specular IBL uses a fixed per-generation CPU Worker profile and atomic environment replacement; unsupported Worker/device or upload failures keep the previous complete pair and baseline rendering. Requests serialize and pending input coalesces to the latest request. Work/typed-array and GPU candidate caps apply per generation/replacement; they do not bound total tab memory, which can also include the previously committed environment/HDR, one active request, and the newest queued HDR input. It uses the same environment yaw as diffuse SH, converts raw Radiance RGB to signed linear sRGB in the shader, does not apply material occlusion/SSAO to specular, and is unavailable while directional shadows, SSAO, Cluster or Workgroup compact drawing are active. The prototype direct GGX and split-sum prefilter roughness models differ below perceptual roughness 0.05. No performance or image-quality claim.</p>
+    <label class="small"><input id="experimental-tangent-generation" type="checkbox"> Generate missing tangents (experimental)</label>
+    <p class="small">Generated tangents are area-weighted and are not MikkTSpace. UV/normal seams must already use split vertices; degenerate or conflicting bases are rejected.</p>
+    <label class="small"><input id="hiz-toggle" type="checkbox" disabled> Enable current-frame Hi-Z cluster culling (experimental, default off)</label>
+    <span id="hiz-status" class="small" role="status" aria-live="polite">Unavailable until a static OPAQUE clustered scene is loaded.</span>
+    <p class="small">This path builds fresh depth, a max-reduced depth pyramid and indirect cluster commands in the same command buffer as color rendering. It is limited to static OPAQUE scenes in Direct mode, with SSAO and shadows off; resize rebuilds bounded resources. Setup/recording failures keep the regular direct renderer. With attribute-aware LOD enabled, the GPU selects levels. Audited static OPAQUE PBR draws may use the selected levels as depth occluders when the depth and color matrices match; other draws fail open without occluders. The combined path additionally requires Bloom, edge smoothing, specular IBL, and punctual lights to be off. Its level and triangle counts are asynchronous samples. The extra prepass and pyramid add work; no acceleration is claimed or guaranteed.</p>
+    <div id="draw-mode-controls" hidden>
+      <button id="draw-mode-toggle" type="button" disabled>Draw mode: Direct</button>
+      <span id="draw-mode-status" class="small">Cluster culling is not prepared.</span>
+      <p class="small">Cluster mode submits one drawIndexedIndirect call per cluster. Optional Workgroup compact is restricted to one static OPAQUE primitive/material/instance with explicit FLOAT VEC3 NORMAL; it runs two GPU compute passes, then the CPU submits one drawIndexedIndirect call. Atomic compaction order is unspecified.</p>
+    </div>
+    <div id="animation-controls" hidden>
+      <button id="animation-toggle" type="button" disabled>Play animation</button>
+      <button id="animation-reset" type="button" disabled>Reset animation</button>
+      <span id="animation-status" class="small">Static scene</span>
+      <label class="small"><input id="morph-skin-crossfade-toggle" type="checkbox" disabled> Enable 0.5 s morph+skin clip cross-fade (opt-in)</label>
+      <label class="small">Target clip <select id="morph-skin-crossfade-clip" disabled><option value="">Unavailable</option></select></label>
+      <span id="morph-skin-crossfade-status" class="small" role="status" aria-live="polite">Unavailable · load a compatible combined morph+skin scene with multiple clips.</span>
+      <p class="small">Cross-fade is opt-in and limited to clips that animate morph weights and skin-joint TRS only. Every candidate is sampled at its terminal pose before it is offered. Non-joint transforms and unsupported endpoints are excluded; a later invalid blended frame suppresses the draw instead of showing bind pose. The prototype uses a 0.5 s fade, bounded per-controller animation decode (16 MiB) and pose snapshots (2 MiB); clips clamp at their terminal keys. Reset returns to the transition target and clears its blend state; loading another scene disposes all per-instance controllers.</p>
+    </div>
+    <div id="status" role="status" aria-live="polite" data-state="loading">Starting WebGPU…</div>
+    <pre id="details" class="small"></pre>
+    <h2>CPU picking</h2>
+    <p class="small">Click or tap a surface (movement over 5 CSS pixels is treated as a drag) to report node, mesh, primitive, world point, and distance. Picking lazily builds and reuses a BVH per shared primitive; large scenes that exceed aggregate caps report unsupported. Pointer/touch events are not canceled or stopped by picking.</p>
+    <label class="small"><input id="alpha-aware-picking-toggle" type="checkbox" disabled> Use alpha-aware CPU picking (experimental, default off)</label>
+    <button id="load-alpha-picking-fixture" type="button">Load overlapping MASK/OPAQUE alpha-picking sample</button>
+    <p class="small">When enabled, MASK uses bounded embedded PNG/JPEG CPU pixels and supported non-mip samplers. BLEND, unavailable/unsupported pixels or geometry, animated scenes, and deformed skin/morph scenes report unsupported; they never silently fall back to a geometric hit. Animation is disabled for this opt-in so the captured camera and node transforms describe the same pick. This does not perform GPU readback.</p>
+    <label class="small"><input id="mesh-hover-toggle" type="checkbox"> Geometric mesh hover</label>
+    <output id="mesh-hover-status" class="small" aria-live="off"></output>
+    <pre id="pick-result" class="small" aria-live="polite" data-state="idle">Choose a .glb file, then click or tap the canvas to pick a surface.</pre>
+    <h2>Supported subset</h2>
+    <ul class="small">
+      <li>GLB 2.0 with its geometry in the internal BIN chunk.</li>
+      <li>Static mesh-local triangle primitives with FLOAT VEC3 POSITION, optional FLOAT VEC3 NORMAL, and COLOR_0 as FLOAT VEC3/VEC4 or normalized UNSIGNED_BYTE/UNSIGNED_SHORT VEC3/VEC4.</li>
+      <li>Indexed or sequential triangles. Missing normals are generated per face by expanding indexed vertices.</li>
+      <li>OPAQUE, MASK, and straight-alpha BLEND materials. MASK discards when baseColorFactor.a × baseColorTexture.a × COLOR_0.a is below alphaCutoff (glTF default 0.5), before color and depth writes. BLEND composites in linear HDR before one final tone-map pass.</li>
+      <li>Material base color, metallic and roughness factors, emissive factor, and double-sided state. KHR_materials_emissive_strength multiplies emissiveFactor × sRGB-decoded emissiveTexture RGB in linear HDR; the strength must fit finite Float32 and output is clamped only at the existing HDR target limit before tone mapping.</li>
+      <li>Embedded PNG/JPEG baseColorTexture on TEXCOORD_0; sRGB sampling is multiplied by the base color factor and linear COLOR_0 RGB in linear space. COLOR_0 VEC3 defaults alpha to one; absent COLOR_0 defaults to white.</li>
+      <li>Embedded metallicRoughnessTexture uses linear G for roughness and B for metallic, multiplied by their material factors.</li>
+      <li>Embedded emissiveTexture is sRGB decoded, then multiplied by emissiveFactor and KHR_materials_emissive_strength in linear space. Strength must fit finite Float32; HDR is clamped to the rgba16float range at the existing output boundary before tone mapping. The extension is unavailable for skinned or morph-deformed scenes and cannot combine with KHR_materials_unlit.</li>
+      <li>Embedded occlusionTexture samples linear R and applies glTF strength only to diffuse SH environment lighting; it leaves direct lighting and emissive unchanged.</li>
+      <li>Embedded normalTexture is sampled as linear XYZ, scaled on tangent-space X/Y, and transformed through NORMAL/TANGENT data. Optional experimental mode can generate missing tangents.</li>
+      <li>Node hierarchy and static TRS/matrix transforms. The viewer uses the default scene, or the only scene when no default is set.</li>
+      <li>Meshes can be instanced by multiple nodes without duplicating geometry buffers.</li>
+      <li>Optional Direct/Cluster/Workgroup compact A/B/C draw mode. Cluster culling keeps opaque/masked draws indirect; transparent primitives use a sorted direct fallback. Workgroup compact is an opt-in experimental path for exactly one static OPAQUE primitive/material/instance with explicit FLOAT VEC3 NORMAL; unavailable scenes keep their existing Direct/Cluster modes and show the reason.</li>
+      <li>TRS animation channels; the first clip starts automatically and can be paused or reset alongside supported texture maps. Picking uses the current node world matrices after each animation update.</li>
+      <li>Experimental opt-in GPU skinning for OPAQUE skinned scenes with POSITION/NORMAL VEC3, JOINTS_0/WEIGHTS_0 and core TRS animation, subject to the limited subset described above.</li>
+      <li>CPU ray picking uses imported mesh-local POSITION and triangle indices, including sequential indices for source primitives without indices; negative-scale front-face handling matches the viewer's rasterizer mode.</li>
+      <li>Camera framing uses transformed bounds from the initial pose and stays fixed during playback.</li>
+      <li>Other extra vertex attributes and color sets beyond COLOR_0 are ignored. Camera framing includes transformed bounds for visible mesh instances.</li>
+    </ul>
+    <h2>Not supported</h2>
+    <ul class="small">
+      <li>External buffers/images, unsupported texture/material extensions, LINES/POINTS primitive modes, and order-independent transparency. TRIANGLES, TRIANGLE_STRIP, and TRIANGLE_FAN are supported; strips and fans are converted to triangle lists. KHR_texture_transform is opt-in and limited to baseColorTexture, metallicRoughnessTexture, and emissiveTexture on TEXCOORD_0 as described above. KHR_materials_emissive_strength is accepted by the static shader path; malformed/unrepresentable values and unsupported required extensions are rejected.</li>
+      <li>Morph targets are rejected by default; the experimental opt-in GPU morph path accepts only the narrow POSITION/NORMAL OPAQUE subset described above. Morph+skin is supported only through the separate experimental single-primitive path described below; other unsupported required extensions and skin configurations are rejected. Workgroup compact is unavailable for any animated scene, transparency, multiple primitives/materials/instances, or missing explicit FLOAT VEC3 NORMAL.</li>
+      <li>Generated tangents are not MikkTSpace and require UV/normal seams to be split in the source mesh; degenerate or inconsistent data is rejected. glTF mipmap minification modes generate a complete GPU mip chain; automatic/omitted filtering uses linear filtering without mipmaps. Mip generation does not preserve alpha-test coverage.</li>
+      <li>Optional diffuse SH IBL uses a static procedural or locally selected Radiance RGBE equirectangular HDR environment. Occlusion maps modulate only that low-frequency diffuse term; it has no visibility solution and is not dynamic GI. Experimental split-sum specular IBL is separate and opt-in; roughness affects only that specular term. Experimental texture-backed bloom is opt-in and has a 4,194,304-pixel cap. Emissive maps brighten only their own material and do not light other objects.</li>
+      <li>Morph deformation is supported only through the experimental fail-closed subset above; CPU picking remains unavailable for deformed morph and skin geometry. With alpha-aware picking off, MASK/BLEND hits are geometric. The opt-in alpha-aware picker handles MASK only for bounded embedded PNG/JPEG pixels with supported non-mip samplers; BLEND, unsupported pixels/geometry, and aggregate BVH budget failures report unsupported without a geometric fallback. The geometric picker retains its bounded brute-force fallback for geometry above the BVH build cap.</li>
+      <li>Singular animated transforms are skipped for that frame and reported.</li>
+    </ul>
+    <p class="small">Transparent sort uses each transformed primitive bounds center and updates during animation. Intersecting or large meshes can sort incorrectly; double-sided transparent geometry can overdraw. There is no OIT. MASK remains a depth-writing binary alpha test.</p>
+  </aside>
+  <main>
+    <div id="viewport">
+      <canvas id="canvas" aria-label="WebGPU model viewport"></canvas>
+      <div id="hint">Choose a .glb file to display its scene and mesh instances.</div>
+    </div>
+  </main>
+  <script type="module" src="/tests/support/terra/viewer/glb-viewer.ts"></script>
+</body>
+</html>

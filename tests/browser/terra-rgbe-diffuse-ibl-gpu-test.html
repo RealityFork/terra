@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra Radiance RGBE diffuse IBL GPU test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    pre { min-height: 180px; white-space: pre-wrap; background: #1a222d; padding: 14px; border: 1px solid #394658; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Radiance RGBE → linear sRGB diffuse SH GPU check</h1>
+    <p>This fixture generates tiny Radiance RGBE files in memory, decodes them through the production API, projects and converts SH coefficients, packs the result, evaluates them through Terra's shared diffuse IBL WGSL shader, and compares RGBA16F readback with the CPU reference. It checks one known constant color and a directional source at two yaw angles.</p>
+    <pre id="result" data-state="loading">Running RGBE → SH → GPU readback checks…</pre>
+    <p>The color conversion preserves XYZ without chromatic adaptation and does not clamp out-of-gamut or HDR values. This page does not load or modify the viewer. Open it from the Vite dev server in a WebGPU-enabled browser; the GPU checks run in that browser.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/rgbe-diffuse-ibl-gpu-test.ts"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Terra 1080p LOD long-run benchmark</title>
+<style>body{font:16px/1.5 system-ui}canvas{width:480px;height:270px;max-width:100%}pre{white-space:pre-wrap}</style>
+</head><body><h1>Opt-in 1080p public GPU LOD benchmark</h1>
+<p>Two renderer contexts share one adapter, device and queue. Fixed 1920×1080 backing stores;
+10 warmups and 100 measured frames per mode, ABBA order. Results are wall latency through
+queue completion, not GPU time or FPS. GPU pass timestamps are unavailable through the current API.
+One hundred samples do not guarantee statistical significance; repeat independent runs.</p>
+<p>Scene: 5,000 unique triangles × 1,024 instances. Indirect command counts are not visible pixels.
+The run can take up to five minutes; timeout cannot cancel submitted GPU work. Keep this page
+visible. Separate untimed browser canvas captures report RGB differences, not a fidelity guarantee.</p>
+<button id="run" type="button">Run long benchmark</button>
+<a id="download" download="terra-lod-1080p-report.json" hidden>Download JSON report</a>
+<div><canvas id="legacy" width="1920" height="1080"></canvas>
+<canvas id="compact" width="1920" height="1080"></canvas></div>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-gpu-lod-1080p.browser.ts"></script>
+</body></html>

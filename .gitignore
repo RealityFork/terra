@@ -1,0 +1,19 @@
+node_modules/
+dist/
+artifacts/
+.terra-generated-dist.json
+.vite/
+__pycache__/
+*.tsbuildinfo
+*.log
+*.tgz
+.env
+.env.*
+!.env.example
+
+# Compatibility with local output from earlier versions.
+/captures/
+/demo-video/
+/screenshots/
+/terra-test-tmp/
+/.chrome-sponza-gi-qa/

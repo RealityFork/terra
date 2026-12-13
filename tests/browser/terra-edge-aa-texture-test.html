@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra texture-backed edge AA GPU fixture</title>
+  <style>
+    body { max-width: 940px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; background: #11151b; color: #e6edf5; }
+    .views { display: flex; gap: 24px; flex-wrap: wrap; }
+    canvas { width: 340px; height: 180px; image-rendering: pixelated; border: 1px solid #6b7788; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Texture-backed edge AA GPU fixture</h1>
+  <p>Compares the reusable render pass with the CPU reference for small linear and sRGB tone-mapped LDR textures, including an odd-sized edge, an alpha cutout, and a flat field. The pass reads a sampled texture and writes a caller-owned render attachment directly; the test alone copies GPU output back for comparison. It is an FXAA-like experiment, not the FXAA algorithm or a quality/performance claim.</p>
+  <div class="views">
+    <section><h2>Input</h2><canvas id="edge-aa-texture-source"></canvas></section>
+    <section><h2>Output</h2><canvas id="edge-aa-texture-output"></canvas></section>
+  </div>
+  <pre id="edge-aa-texture-result">Waiting for WebGPU…</pre>
+  <script type="module">
+    import { runEdgeAaTextureBrowserFixture } from '/tests/support/terra/edge-aa-texture-browser-test.ts';
+    (async () => {
+      const status = document.querySelector('#edge-aa-texture-result');
+      try {
+        status.textContent = await runEdgeAaTextureBrowserFixture();
+        status.dataset.state = 'pass';
+      } catch (error) {
+        status.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        status.dataset.state = 'fail';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="./mark.svg"><title>Terra Examples</title>
+  <link rel="stylesheet" href="./labs/stage.css">
+  <link rel="stylesheet" href="./exhibit-shell.css">
+  <script type="module" src="./exhibit-shell.ts"></script>
+</head>
+<body>
+<main class="page">
+  <header class="mast">
+    <a id="back-collection" href="./"><img src="./mark.svg" width="26" alt=""> Terra <span> / Gallery</span></a>
+    <nav><a id="read-source" target="_blank" rel="noopener" hidden>View code ↗</a>
+      <button id="expand" type="button" aria-pressed="false" title="Expand scene (F)">Expand</button>
+    </nav>
+  </header>
+  <div id="category"></div>
+  <header class="title"><h1 id="title"></h1><p id="summary"></p></header>
+  <div class="layout">
+    <figure class="viewport">
+      <div class="stage">
+        <canvas aria-label="Interactive Terra scene" tabindex="0"></canvas>
+        <div id="overlay" aria-hidden="true"></div>
+        <img class="stage-poster" id="stage-poster" alt="" hidden>
+        <output role="status" id="status" data-state="loading">Preparing the scene…</output>
+        <div id="stage-progress" class="stage-progress" hidden>
+          <label for="loading-progress">Preparing the scene</label>
+          <progress id="loading-progress" max="1"></progress>
+        </div>
+      </div>
+      <figcaption id="hint"></figcaption>
+    </figure>
+    <aside class="desk" id="desk" aria-label="Scene controls"></aside>
+  </div>
+  <details class="lesson" id="fox-lesson" hidden>
+    <summary>How it works · Timing a crossing</summary>
+    <p>The signal predicts where the wagon will be while the next fox occupies the track. A tap starts the run animation. The signal and collision response use the same first-contact time, even when a frame arrives late.</p>
+    <p><a href="./stage.html?demo=herd">Inspect the fox’s authored animation clips ↗</a></p>
+  </details>
+  <details class="lesson" id="parcel-lesson" hidden>
+    <summary>How it works · Locking a route</summary>
+    <p>A tap on a dock casts a ray against the same geometry used to draw it. A tap on the belt flips the switch. When the parcel reaches the junction, it copies the selected direction into its own route. You can immediately switch the next parcel while the first one finishes its delivery.</p>
+    <pre><code>else route = direction;</code></pre>
+    <p>Try changing the second feeder threshold in <code>mountParcelSwitch</code> from two deliveries to four. Update its arrival message to match.</p>
+    <p><a href="./stage.html?demo=instance-picking">Measure the same picking technique on a larger grid ↗</a></p>
+  </details>
+</main>
+<script type="module" src="./labs/start.ts"></script>
+</body>
+</html>

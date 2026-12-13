@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Receiver-plane PCF controls</title></head>
+<body><h1>Receiver-plane PCF controls</h1><p>Source directional shadows on a synthetic receiver: legacy versus receiver-plane PCF,
+two map sizes and oblique light angles, OPAQUE/MASK, mirrored caster and near-contact blocker. A compact LOD source-shadow case checks actual indirect counts, and a separate fragment probe exercises near-singular fallback with explicit derivative inputs. Tests acne and separately retained shadows.
+This is not universal shadow quality or a bias recommendation.</p>
+<button id="run" type="button">Run PCF check</button><canvas id="canvas" width="256" height="256"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre><script type="module" src="./terra-receiver-plane-pcf.browser.ts"></script></body></html>

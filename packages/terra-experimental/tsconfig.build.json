@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "../../src",
+    "outDir": "./dist",
+    "declaration": true,
+    "declarationMap": false,
+    "sourceMap": false,
+    "rewriteRelativeImportExtensions": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [
+      "@webgpu/types"
+    ],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "newLine": "lf"
+  },
+  "files": [
+    "../../src/raw.d.ts",
+    "../../src/terra/gpu/webgl2-mesh.ts",
+    "../../src/terra/gpu/browser-graphics.ts",
+    "../../src/terra/index.ts",
+    "../../src/terra/performance.ts",
+    "../../src/terra/modules/ecs.ts",
+    "../../src/terra/vfx/index.ts",
+    "../../src/terra/viewer/geometry/viewer-attribute-aware-lod-worker-entry.ts",
+    "../../src/terra/gi/world/geometry/world-gi-bvh-packed-worker-entry.ts",
+    "../../src/terra/gi/world/geometry/world-gi-bvh-worker-entry.ts",
+    "../../src/terra/gi/world/geometry/world-gi-original-uv-worker-entry.ts"
+  ],
+  "include": []
+}

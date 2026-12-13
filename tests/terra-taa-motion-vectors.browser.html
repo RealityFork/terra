@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra standalone TAA motion projection GPU fixture</title>
+  <style>
+    body { margin: 2rem; background: #111827; color: #e5e7eb; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 58rem; margin: auto; }
+    #result { padding: 1rem; border: 1px solid #475569; border-radius: .5rem; white-space: pre-wrap; }
+    #result[data-status="pass"] { border-color: #34d399; }
+    #result[data-status="fail"] { border-color: #fb7185; }
+    #result[data-status="skip"] { border-color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Standalone TAA static motion projection</h1>
+    <p>Compute/readback checks CPU and WGSL projection for static geometry points. This does not integrate a viewer, rasterize interpolated vectors, or implement skinned/morph motion.</p>
+    <pre id="result" data-status="running">RUNNING: requesting WebGPU…</pre>
+  </main>
+  <script type="module" src="./terra-taa-motion-vectors.browser.ts"></script>
+</body>
+</html>

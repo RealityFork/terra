@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "id": "ember-flight",
+  "intent": "A compact warm core bound to the authoritative projectile position throughout its flight. The halo eases in before settling into the moving core.",
+  "budget": {
+    "simultaneous": 6,
+    "layersPerFrame": 18,
+    "textureBatches": 8
+  },
+  "layers": [
+    {
+      "id": "core",
+      "block": "charge-core",
+      "at": 0,
+      "with": {
+        "frames": [
+          "energy.glow-tight"
+        ],
+        "duration": 0.8,
+        "size": [
+          0.42,
+          0.42,
+          1
+        ],
+        "scale": [
+          [
+            0,
+            0.69
+          ],
+          [
+            0.09,
+            1
+          ],
+          [
+            0.26,
+            0.86
+          ],
+          [
+            1,
+            0.86
+          ]
+        ],
+        "opacity": [
+          [
+            0,
+            0.86
+          ],
+          [
+            0.09,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tint": [
+          1,
+          0.59,
+          0.18,
+          1
+        ]
+      }
+    },
+    {
+      "id": "mantle",
+      "block": "afterglow",
+      "at": 0.018,
+      "priority": "detail",
+      "with": {
+        "frames": [
+          "combat.explosion-core"
+        ],
+        "duration": 0.782,
+        "size": [
+          0.52,
+          0.52,
+          1
+        ],
+        "scale": [
+          [
+            0,
+            0.72
+          ],
+          [
+            0.17,
+            1
+          ],
+          [
+            1,
+            0.92
+          ]
+        ],
+        "opacity": [
+          [
+            0,
+            0.08
+          ],
+          [
+            0.16,
+            0.42
+          ],
+          [
+            0.65,
+            0.29
+          ],
+          [
+            1,
+            0.23
+          ]
+        ],
+        "tint": [
+          1,
+          0.33,
+          0.08,
+          1
+        ]
+      }
+    }
+  ]
+}

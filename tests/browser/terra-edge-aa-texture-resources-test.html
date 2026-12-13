@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra texture edge AA resource resize GPU fixture</title>
+  <style>
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; font: 16px/1.5 system-ui, sans-serif; background: #11151b; color: #e6edf5; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; }
+    [data-state="fail"] { color: #ff9292; }
+    [data-state="pass"] { color: #91e5ac; }
+  </style>
+</head>
+<body>
+  <h1>Texture edge AA resource resize fixture</h1>
+  <p>Creates a reusable LDR intermediate plus edge-AA pass, runs a small caller-encoded tone-map source, resizes the resource pair, and checks output readback. The helper owns the intermediate and pass parameter buffer; this fixture owns temporary output/readback resources. It tests allocation and resize, not visual quality or performance.</p>
+  <pre id="result" data-state="running">Waiting for WebGPU…</pre>
+  <script type="module">
+    import { runEdgeAaTextureResourcesBrowserFixture } from '/tests/support/terra/edge-aa-texture-resources-browser-test.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        result.textContent = await runEdgeAaTextureResourcesBrowserFixture();
+        result.dataset.state = 'pass';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.state = 'fail';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

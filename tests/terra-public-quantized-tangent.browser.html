@@ -1,0 +1,6 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Quantized tangent GPU parity</title></head>
+<body><button id="run">Run quantized tangent test</button><pre id="result" data-state="idle">Ready</pre>
+<canvas id="canvas" width="256" height="256" style="width:256px;height:256px"></canvas>
+<p>Compares BYTE and SHORT tangent normal mapping to FLOAT, with a flat-normal control. Timeout does not cancel submitted GPU work.</p>
+<script type="module" src="./terra-public-quantized-tangent.browser.ts"></script></body></html>

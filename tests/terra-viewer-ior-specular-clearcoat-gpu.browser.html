@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra standalone 208-byte IOR/specular/clearcoat GPU fixture</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Standalone 208-byte IOR + specular + clearcoat pipeline</h1>
+  <p>Imports a self-authored required-extension GLB, decodes its selected geometry and three factor-only materials, packs the experimental 208-byte rows, and renders the composed production WGSL direct-light path to a half-float pixel target.</p>
+  <p>The readback is compared with an independently written scalar GGX reference for dielectric F0/F90, metallic mixing, and clearcoat energy layering. This fixture does not integrate the public static renderer, textures/maps, IBL, shadows, deformation, alpha modes, or a full glTF renderer contract. WebGPU is required; the pixel comparison has a numeric tolerance for f32 and half-float output.</p>
+  <pre id="result" data-status="running">Compiling standalone 208-byte material pipeline…</pre>
+  <script type="module">
+    import { runTerraIorSpecularClearcoatGpuFixture } from './terra-viewer-ior-specular-clearcoat-gpu.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      if (!(result instanceof HTMLElement)) throw new Error('Missing #result status element');
+      try {
+        result.textContent = await runTerraIorSpecularClearcoatGpuFixture();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra experimental GPU morph readback check</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Experimental POSITION/NORMAL GPU morph</h1>
+  <p>Dispatches GPU compute for packed xyz base attributes and ordered target deltas, maps outputs back for verification, and compares valid poses with a CPU oracle. Negative/zero weights and the empty-target path are included. A generated GLB exercises adapter → weights-channel sampling → GPU morph output at two times; this checks sampled positions/normals, not continuous viewer playback.</p>
+  <p>Also checks explicit GPU status and safe zero outputs for a canceled normal and Float32 overflow. This prototype does not provide fail-closed draw suppression or integrate with the glTF viewer.</p>
+  <pre id="result" data-status="running">Running WebGPU morph readback checks…</pre>
+  <script type="module">
+    import { runGpuMorphReadbackTest } from './terra-gltf-morph-gpu.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        result.textContent = await runGpuMorphReadbackTest();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

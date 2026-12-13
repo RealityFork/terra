@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra quantized rotation animation GPU regression</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Quantized rotation animation GPU regression</h1>
+  <p>Builds normalized-integer rotation animation fixtures, samples them through Terra's glTF animation path, composes scene-graph world transforms, and compares real WGSL point transforms with the CPU result.</p>
+  <p>Cases: signed-byte LINEAR antipodal quaternions and signed-short CUBICSPLINE with nonzero tangents. This is a browser GPU regression fixture, not a viewer or per-frame readback path.</p>
+  <pre id="result" data-status="running">Running WebGPU quantized rotation regression…</pre>
+  <script type="module">
+    import { runQuantizedRotationGpuBrowserTest } from './terra-gltf-animation-rotation-gpu.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        result.textContent = await runQuantizedRotationGpuBrowserTest();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c23">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./labs/black-fairway/three/style.css">
+  <link rel="stylesheet" href="./labs/black-fairway/engine-switch.css">
+  <title>Black Fairway · Three.js</title>
+</head>
+<body>
+  <main id="scene" aria-label="A pirate galleon sailing through an animated ocean"></main>
+  <div class="shade" aria-hidden="true"></div>
+  <header class="masthead">
+    <a data-standalone class="gallery-link" href="./#card-black-fairway" target="_parent">← Demo gallery</a>
+    <h1>Black<br>Fairway</h1>
+    <p>A galleon at sea</p>
+  </header>
+  <nav class="engine-switch" aria-label="Rendering engine">
+    <a href="./black-fairway.html">Terra</a>
+    <a href="./black-fairway-three.html" aria-current="page">Three.js</a>
+  </nav>
+  <aside class="controls" aria-label="Scene controls">
+    <div class="group"><span>Sea state</span><div class="switches">
+      <button type="button" data-sea="0" aria-pressed="false">Calm</button>
+      <button type="button" data-sea="1" aria-pressed="true">Swell</button>
+      <button type="button" data-sea="2" aria-pressed="false">Storm</button>
+    </div></div>
+    <div class="group"><span>Camera</span><div class="switches">
+      <button type="button" data-view="0" aria-pressed="true">Broadside</button>
+      <button type="button" data-view="1" aria-pressed="false">Bow</button>
+      <button type="button" data-view="2" aria-pressed="false">Stern</button>
+    </div></div>
+    <div class="switches actions">
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+      <button type="button" id="cinema">Clean view</button>
+    </div>
+  </aside>
+  <footer>
+    <div id="status" role="status">Loading the galleon…</div>
+    <div class="hint">Drag to orbit · Scroll to zoom</div>
+  </footer>
+  <button type="button" id="restore">Show controls</button>
+  <script type="module" src="./labs/black-fairway/three/main.js"></script>
+</body>
+</html>

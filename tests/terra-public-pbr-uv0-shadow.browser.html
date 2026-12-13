@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public PBR UV0 directional shadow check</title></head>
+<body><h1>Public PBR UV0 directional shadow GPU check</h1>
+<p>A synthetic OPAQUE receiver and raised caster use normal/AO UV0 texture transforms and diffuse SH.
+A directional-shadow frame is compared to direct lighting with the same direction; an exposed receiver
+region must darken. Separate normal-transform, AO-transform and AO-strength negative controls must differ.
+Browser canvas PNG captures follow queue fences; this one scene does not prove general shadow,
+material, UV1, alpha or IBL correctness.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="256" height="256" style="width:256px;height:256px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-pbr-uv0-shadow.browser.ts"></script>
+</body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra WebGPU position-only LOD draw</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 1040px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.45rem; }
+    p { color: #bcc8d5; }
+    .controls { display: flex; align-items: center; gap: 14px; margin: 18px 0; }
+    input { flex: 1; accent-color: #efb86f; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+    canvas { display: block; width: 100%; height: auto; background: #111923; border: 1px solid #334254; border-radius: 7px; }
+    .limitations { font-size: .93rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>WebGPU position-only LOD draw</h1>
+    <p>Generated static POSITION-only terrain is prepared by <code>prepareViewerPositionOnlyLods</code>. All levels are uploaded once. Moving the camera distance slider selects a prepared level and issues a real indexed WebGPU draw. Startup checks that near and far camera distances select different triangle counts. No geometry buffer is allocated per update and no GPU data is read back.</p>
+    <div class="controls">
+      <label for="distance">Camera distance</label>
+      <input id="distance" type="range" min="10" max="180" value="12" step="1">
+      <output id="distance-value">12</output>
+    </div>
+    <canvas id="canvas" width="960" height="600"></canvas>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+    <p class="limitations"><strong>Limits:</strong> generated untextured static mesh only; no GLB viewer integration, normals, UVs, tangents, skinning, morph targets, alpha, animation, picking, or material preservation. LOD preparation uses experimental object-space geometry bounds; the simplifier does not check global self-intersections. The camera visualization is a small demo, not a production renderer.</p>
+  </main>
+  <script type="module">
+    import { createPositionOnlyLodGpuDemo, createPositionOnlyLodFixture, selectFixtureLevel } from '/tests/terra-viewer-position-lod-gpu.browser.ts';
+    const canvas = document.querySelector('#canvas');
+    const status = document.querySelector('#result');
+    const distance = document.querySelector('#distance');
+    const value = document.querySelector('#distance-value');
+    (async () => {
+      let controller;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        const device = await adapter.requestDevice();
+        const fixture = createPositionOnlyLodFixture();
+        if (fixture.preparation.status !== 'prepared') throw new Error('generated fixture did not prepare a reduced LOD: ' + fixture.preparation.detail);
+        const nearCoarse = selectFixtureLevel(fixture, 12, 1e9, canvas.height);
+        const farCoarse = selectFixtureLevel(fixture, 180, 1e9, canvas.height);
+        const nearError = nearCoarse.screenError;
+        const farError = farCoarse.screenError;
+        if (!(nearError > farError && farError > 0)) throw new Error('distance fixture did not produce a usable error interval');
+        const tolerance = Math.sqrt(nearError * farError);
+        const near = selectFixtureLevel(fixture, 12, tolerance, canvas.height);
+        const far = selectFixtureLevel(fixture, 180, tolerance, canvas.height);
+        if (near.triangleCount <= far.triangleCount) throw new Error('distance fixture did not select fewer triangles when far away');
+        const gpuContext = canvas.getContext('webgpu');
+        if (!gpuContext) throw new Error('WebGPU canvas context is unavailable');
+        controller = createPositionOnlyLodGpuDemo(device, gpuContext, canvas, status, distance, tolerance, fixture);
+        distance.addEventListener('input', () => { value.value = distance.value; value.textContent = distance.value; });
+        status.dataset.nearTriangles = String(near.triangleCount);
+        status.dataset.farTriangles = String(far.triangleCount);
+        status.dataset.state = 'pass';
+        value.value = distance.value;
+      } catch (error) {
+        status.dataset.state = 'fail';
+        status.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+        controller?.dispose();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra Mixed PBR and Unlit Material Pipeline Probe</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; background: #10141b; color: #e4ebf4; }
+    h1 { font-size: 1.35rem; }
+    #status { white-space: pre-wrap; padding: 1rem; border: 1px solid #425066; border-radius: 8px; }
+    .note { max-width: 78ch; color: #b7c2d1; }
+  </style>
+</head>
+<body>
+  <h1>Mixed glTF material pipeline probe</h1>
+  <p class="note">A generated embedded GLB contains KHR_materials_unlit and ordinary PBR materials. The test routes mixed draws in one render pass using the production viewer layouts, uniform ABI and shader variants. Missing material pipelines fail closed instead of changing shading models.</p>
+  <pre id="status">Running…</pre>
+  <script type="module">
+    void (async () => {
+      const status = document.querySelector('#status');
+      try {
+        const { runGltfMixedMaterialPipelineGpuFixture } = await import('/tests/terra-gltf-mixed-material-pipeline-gpu.browser.ts');
+        const result = await runGltfMixedMaterialPipelineGpuFixture();
+        status.textContent = result;
+        status.dataset.result = 'pass';
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.stack || error.message : String(error);
+        status.dataset.result = 'fail';
+      }
+    })();
+  </script>
+</body>
+</html>

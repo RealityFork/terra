@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra imported triangle strip/fan GPU check</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 2rem; background: #111820; color: #e6edf3; }
+    pre { white-space: pre-wrap; padding: 1rem; background: #1b2733; }
+    [data-state="pass"] { color: #7ee787; } [data-state="fail"] { color: #ff7b72; }
+    canvas { display: block; width: 320px; height: 160px; image-rendering: pixelated; border: 1px solid #64748b; }
+  </style>
+</head>
+<body>
+  <h1>Imported TRIANGLE_STRIP / TRIANGLE_FAN GPU check</h1>
+  <p>The fixture parses a generated GLB, uses the production static geometry packer, and compares culling readbacks.</p>
+  <canvas id="target" width="32" height="16"></canvas>
+  <pre id="status" data-state="running">Running WebGPU check…</pre>
+  <script type="module" src="/tests/support/terra/viewer-triangle-modes-gpu-browser-test.ts"></script>
+</body>
+</html>

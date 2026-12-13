@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Public HDR, LOD and shadow controls</title></head>
+<body><h1>Public HDR, LOD and shadow controls</h1>
+<p>One synthetic static OPAQUE LOD scene, HDR Reinhard versus actual SDR, legacy and compact indirect rendering.
+Zero-light numeric control uses linear emissive RGB [1,2,4] and an independent Reinhard/sRGB oracle.
+Front/back caster shadow comparison uses previously checked sidedness, same source geometry and fit;
+source-shadow fallback is checked separately. HDR display, GI, BLEND and general quality are not tested.</p>
+<button id="run" type="button">Run HDR LOD shadow check</button><canvas id="canvas" width="256" height="256"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre><script type="module" src="./terra-public-hdr-lod-shadow.browser.ts"></script></body></html>

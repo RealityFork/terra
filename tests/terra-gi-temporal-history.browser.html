@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GPU-resident temporal history</title>
+  <style>
+    body { max-width: 900px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>GPU-resident temporal history fixture</h1>
+  <p>Runs multiple queue-ordered frames with GPU ping-pong history, resets once, then compares one final output readback against the CPU reference. It also recreates history resources on resize.</p>
+  <p>Readback is limited to this explicit setup fixture. Runtime temporal history is not uploaded from or read back to the CPU. This fixture does not establish denoiser quality or performance.</p>
+  <pre id="temporal-history-result" data-status="running">Starting WebGPU history checks…</pre>
+  <script type="module">
+    import { runTerraTemporalHistoryBrowserFixture } from './terra-gi-temporal-history.browser.ts';
+    const result = document.querySelector('#temporal-history-result');
+    let phase = 'starting';
+    let timeoutId;
+    const timeout = new Promise((_, reject) => {
+      timeoutId = window.setTimeout(() => reject(new Error('Timed out after 30s during: ' + phase)), 30000);
+    });
+    const run = runTerraTemporalHistoryBrowserFixture((nextPhase) => {
+      phase = nextPhase;
+      result.textContent = nextPhase;
+    });
+    Promise.race([run, timeout]).then((message) => {
+      window.clearTimeout(timeoutId);
+      result.textContent = message;
+      result.dataset.status = 'passed';
+    }).catch((error) => {
+      window.clearTimeout(timeoutId);
+      result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

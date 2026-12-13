@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLB to patch GI GPU integration fixture</title>
+<style>body{max-width:900px;margin:32px auto;padding:0 18px;background:#10151d;color:#e7edf5;font:15px/1.5 system-ui,sans-serif}#status{white-space:pre-wrap;padding:14px;border:1px solid #435064;border-radius:8px}[data-state=pass]{color:#9be5b5}[data-state=fail]{color:#ff9b9b}p{color:#bdc9d7}</style></head>
+<body>
+<h1>Generated GLB → world-space patch GI</h1>
+<p>Checks the generated OPAQUE dielectric GLB through the static parser, world-space extractor, direct point-light source radiance, and reusable GPU one-bounce pass. Three fixture-only readbacks compare two light positions and an explicit triangle blocker against the CPU solver. This is not a viewer integration.</p>
+<pre id="status" role="status" aria-live="polite" data-state="running">Running GPU integration fixture…</pre>
+<script type="module" src="/tests/support/terra/gltf-patch-gi-gpu-integration-browser-test.ts"></script>
+</body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra morph-skin directional shadow multi-caster GPU fixture</title>
+  <style>
+    body { margin: 2rem; max-width: 72rem; background: #10151d; color: #e7eef8; font: 15px/1.5 system-ui, sans-serif; }
+    h1 { font-size: 1.35rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #1c2532; border-radius: .5rem; }
+  </style>
+</head>
+<body>
+  <h1>Morph + skin directional shadow: multiple casters</h1>
+  <p>Standalone WebGPU fixture. Two instances of a generated OPAQUE GLB use different model transforms and independent per-caster, per-cascade shadow uniforms plus per-caster color uniforms. One shared encoder produces each current pose once, draws both casters into two cascade maps, then draws both color casters. Setup-only readbacks verify both transformed locations in both cascades and per-instance fail-closed behavior.</p>
+  <pre id="result">Running multi-caster checks…</pre>
+  <script type="module" src="./terra-gltf-morph-skin-pnt-directional-shadow-multicaster.browser.ts"></script>
+</body>
+</html>

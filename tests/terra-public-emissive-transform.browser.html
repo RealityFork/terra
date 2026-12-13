@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public emissive UV transform GPU check</title></head>
+<body><h1>Public emissive UV0 transform GPU check</h1>
+<p>A small OPAQUE GLB with an embedded sRGB PNG is rendered without direct lights.
+Compares a material UV transform with an independently shifted UV0 stream and a no-transform negative control.
+Captures are browser canvas PNGs after queue fences, not direct GPU texture readback.
+One synthetic texture and camera do not validate alpha modes, UV1, GI, other transforms or sRGB transfer accuracy.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="128" height="128" style="width:128px;height:128px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-emissive-transform.browser.ts"></script>
+</body></html>

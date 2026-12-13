@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>glTF Morph P/N/T Instance GPU Fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #10151d; color: #e7edf6; }
+    body { margin: 2rem auto; max-width: 52rem; padding: 0 1rem; }
+    pre { padding: 1rem; background: #1c2531; border-radius: .5rem; white-space: pre-wrap; }
+    p { color: #b7c5d8; }
+  </style>
+</head>
+<body>
+  <h1>glTF Morph P/N/T per-instance GPU fixture</h1>
+  <p>Uses one shared weight vector for POSITION, NORMAL, and TANGENT, submits a fail-closed indirect draw, and compares output buffers at two poses with CPU expectations. Readbacks occur only in this test fixture. This prototype is not connected to the viewer and does not support skinning or tangent-frame re-orthogonalization.</p>
+  <pre id="result">Running WebGPU checks…</pre>
+  <script type="module" src="./terra-gltf-morph-pnt-instance.browser.ts"></script>
+</body>
+</html>

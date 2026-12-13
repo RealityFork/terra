@@ -1,0 +1,5 @@
+# These bytes are verified against SHA-256 manifests, including JSON and glTF text.
+assets/** -text
+media/** -text
+assets/manifest.json text eol=lf
+media/manifest.json text eol=lf

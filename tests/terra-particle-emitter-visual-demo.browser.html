@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GPU emitter → simulation → indirect draw</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 15px/1.5 system-ui, sans-serif;
+      background: #080e18;
+      color: #e7eff9;
+    }
+    body { max-width: 1080px; margin: 26px auto; padding: 0 20px 24px; }
+    h1 { margin: 0 0 8px; font-size: 25px; }
+    p { color: #aebfd3; }
+    .controls { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin: 18px 0 12px; }
+    button, select { border: 1px solid #39516b; border-radius: 7px; padding: 8px 13px; background: #142235; color: #e7eff9; font: inherit; }
+    button { cursor: pointer; }
+    button:hover { background: #203650; }
+    label { color: #afc1d6; }
+    #status { white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; padding: 12px 14px; border: 1px solid #30445d; border-radius: 8px; background: #101a28; }
+    canvas { display: block; width: 100%; height: min(62vh, 620px); min-height: 360px; border: 1px solid #253a53; border-radius: 10px; background: #060b13; }
+    .note { color: #e5c782; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>GPU emitter → simulation → compaction → drawIndirect</h1>
+  <p>Switch between deterministic point, sphere, and cone emitters. Each fixed update generates a bounded sample batch on the GPU, maps it into the ring particle state, compacts active slots, then renders them through indirect drawing.</p>
+  <div class="controls">
+    <label for="emitter">Emitter</label>
+    <select id="emitter">
+      <option value="point">Point</option>
+      <option value="sphere">Sphere volume</option>
+      <option value="cone">Cone</option>
+    </select>
+    <button id="play" type="button">Play</button>
+    <button id="pause" type="button">Pause</button>
+    <button id="reset" type="button">Reset emitter</button>
+  </div>
+  <pre id="status">Requesting WebGPU…</pre>
+  <canvas id="view" aria-label="GPU rendered particle emitter preview"></canvas>
+  <p class="note">No CPU readback occurs during frames. Emitter changes build a replacement scene, drain queued GPU work, then swap resources. This isolated demo does not modify or integrate into the main viewer. Sorting, shadows, and a VFX editor are outside its scope.</p>
+  <script type="module">
+    import { createTerraParticleEmitterVisualDemo } from './terra-particle-emitter-visual-demo.browser.ts';
+
+    (async () => {
+      const status = document.querySelector('#status');
+      const canvas = document.querySelector('#view');
+      const emitter = document.querySelector('#emitter');
+      const play = document.querySelector('#play');
+      const pause = document.querySelector('#pause');
+      const reset = document.querySelector('#reset');
+      let device;
+      let demo;
+      try {
+        if (!navigator.gpu) {
+          status.textContent = 'SKIP: WebGPU is unavailable.';
+          return;
+        }
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) {
+          status.textContent = 'SKIP: no WebGPU adapter is available.';
+          return;
+        }
+        device = await adapter.requestDevice();
+        demo = await createTerraParticleEmitterVisualDemo(
+          device,
+          canvas,
+          navigator.gpu.getPreferredCanvasFormat(),
+          (message) => { status.textContent = message; },
+        );
+
+        let selectionRequest = 0;
+        emitter.addEventListener('change', async () => {
+          const request = ++selectionRequest;
+          await demo.setEmitter(emitter.value);
+          if (request === selectionRequest) emitter.value = demo.emitterShape;
+        });
+        play.addEventListener('click', () => demo.play());
+        pause.addEventListener('click', () => demo.pause());
+        reset.addEventListener('click', async () => {
+          const request = ++selectionRequest;
+          await demo.reset();
+          if (request === selectionRequest) emitter.value = demo.emitterShape;
+        });
+      } catch (error) {
+        status.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        console.error(error);
+      }
+
+      window.addEventListener('pagehide', () => {
+        void demo?.dispose()
+          .catch((error) => console.error('GPU demo disposal failed', error))
+          .finally(() => device?.destroy());
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>glTF P/N/T GLB adapter GPU fixture</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 840px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>glTF P/N/T GLB adapter GPU fixture</h1>
+  <p>A generated indexed GLB is parsed through the adapter, then its joint-bound mesh is skinned on GPU under a positive nonuniform transform. The fixture compares position/normal/tangent buffers against the CPU oracle, checks re-orthogonalization and preserved handedness in a rendered pixel, verifies indirect draw arguments, and rejects a negative-parity pose.</p>
+  <p>Readbacks are setup-only. This is an isolated prototype, not viewer integration. Morph+skin, additional influence sets, mixed/negative parity, singular transforms, materials, and animation policy are unsupported.</p>
+  <pre id="result" data-status="running">Running GLB P/N/T GPU check…</pre>
+  <script type="module">
+    import { runGltfSkinningPntGlbGpuTest } from './terra-gltf-skinning-pnt-glb.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      if (!(result instanceof HTMLElement)) throw new Error('Missing status node');
+      try {
+        result.textContent = await runGltfSkinningPntGlbGpuTest();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

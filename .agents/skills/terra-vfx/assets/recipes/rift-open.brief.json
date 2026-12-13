@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "id": "rift-open",
+  "intent": "An indigo teleport marker opens on the floor. A flare at the center signals activation and a thin violet spiral lifts through the opening before falling away.",
+  "budget": {
+    "simultaneous": 4,
+    "layersPerFrame": 24,
+    "textureBatches": 8
+  },
+  "layers": [
+    {
+      "id": "boundary",
+      "block": "ground-pulse",
+      "at": 0,
+      "priority": "cue",
+      "with": {
+        "frames": [
+          "magic.arcane-ring"
+        ],
+        "duration": 0.94,
+        "size": [
+          2.09,
+          2.09,
+          1
+        ],
+        "offset": [
+          0,
+          0.02,
+          0
+        ],
+        "scale": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tint": [
+          0.33,
+          0.3,
+          1,
+          1
+        ],
+        "mask": {
+          "space": "angular",
+          "end": [
+            [
+              0,
+              0.02
+            ],
+            [
+              0.34,
+              0.75
+            ],
+            [
+              0.56,
+              1.09
+            ],
+            [
+              1,
+              1.2
+            ]
+          ],
+          "feather": 0.12,
+          "irregularity": 0.21
+        }
+      }
+    },
+    {
+      "id": "opening",
+      "block": "ground-pulse",
+      "at": 0.22,
+      "with": {
+        "frames": [
+          "magic.vortex"
+        ],
+        "duration": 0.67,
+        "size": [
+          1.38,
+          1.38,
+          1
+        ],
+        "offset": [
+          0,
+          0.021,
+          0
+        ],
+        "tint": [
+          0.47,
+          0.32,
+          1,
+          0.94
+        ],
+        "mask": {
+          "space": "radial",
+          "end": [
+            [
+              0,
+              0.03
+            ],
+            [
+              0.2,
+              0.46
+            ],
+            [
+              0.48,
+              1
+            ],
+            [
+              1,
+              1.22
+            ]
+          ],
+          "feather": 0.21,
+          "irregularity": 0.35
+        }
+      }
+    },
+    {
+      "id": "flare",
+      "block": "ground-pulse",
+      "at": 0.39,
+      "priority": "cue",
+      "with": {
+        "frames": [
+          "energy.glow-tight"
+        ],
+        "duration": 0.2,
+        "size": [
+          0.78,
+          0.78,
+          1
+        ],
+        "offset": [
+          0,
+          0.022,
+          0
+        ],
+        "tint": [
+          0.67,
+          0.55,
+          1,
+          0.9
+        ],
+        "opacity": [
+          [
+            0,
+            0.23
+          ],
+          [
+            0.18,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "spiral",
+      "block": "rising-aura",
+      "at": 0.38,
+      "priority": "detail",
+      "with": {
+        "frames": [
+          "aoe.spiral-wrap"
+        ],
+        "duration": 0.58,
+        "size": [
+          0.36,
+          1.63,
+          0.36
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "offset": [
+          0,
+          0.85,
+          0
+        ],
+        "tint": [
+          0.47,
+          0.4,
+          1,
+          0.83
+        ],
+        "mask": {
+          "space": "vertical",
+          "start": [
+            [
+              0,
+              0
+            ],
+            [
+              0.28,
+              0
+            ],
+            [
+              0.66,
+              0.49
+            ],
+            [
+              1,
+              1.04
+            ]
+          ],
+          "end": [
+            [
+              0,
+              0.11
+            ],
+            [
+              0.32,
+              0.55
+            ],
+            [
+              0.61,
+              1.04
+            ],
+            [
+              1,
+              1.22
+            ]
+          ],
+          "feather": 0.18
+        }
+      }
+    }
+  ],
+  "customTextures": {
+    "aoe.spiral-wrap": "../aoe/spiral-wrap.png"
+  }
+}

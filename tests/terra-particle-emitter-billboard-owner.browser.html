@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra two-emitter particle demo</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui,sans-serif;background:#10151c;color:#e6edf5}
+body{margin:0}
+main{max-width:980px;margin:24px auto;padding:0 18px 32px}
+h1{font-size:1.65rem;margin-bottom:.35rem}
+p{max-width:78ch;color:#bac7d5}
+canvas{display:block;width:min(100%,720px);height:auto;background:#070a0e;border:1px solid #3c4857;border-radius:5px}
+.controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:14px 0}
+label{display:flex;align-items:center;gap:8px}
+input{accent-color:#5ca6ff}
+output,pre{font-family:ui-monospace,Consolas,monospace}
+pre{white-space:pre-wrap;background:#1a222d;padding:12px;border-radius:6px;min-height:2.5em}
+small{display:block;max-width:92ch;color:#aebdce;margin-top:12px}
+</style>
+</head>
+<body><main>
+<h1>Two animated GLB particle emitters</h1>
+<p>A small standalone scene driven by the bounded particle scene owner. The left emitter uses source-over alpha; the right uses additive blending. Both follow their animated GLB nodes and draw into the same color and depth targets.</p>
+<canvas id="view" width="256" height="192" aria-label="Two emitter particle scene"></canvas>
+<div class="controls">
+  <label><input id="soft-fade" type="checkbox"> Soft depth fade</label>
+  <output id="observed-rate">Waiting for WebGPU…</output>
+</div>
+<p>Soft fade samples a fixed forward-Z scene depth plane at 0.505; adjust the checkbox to compare it with the hard depth-tested baseline.</p>
+<pre id="result">Requesting WebGPU and checking the two-emitter scene…</pre>
+<small>Observed requestAnimationFrame callbacks per second are a browser scheduling readout, not GPU timing or a benchmark. Capacity is limited to two emitters and 4096 aggregate particle slots. Alpha particles are not sorted, so source-over overlap order is approximate within and between emitters. Additive blending is order independent, subject to depth testing. This example has no collision, shadows, viewer integration, or production VFX API.</small>
+</main><script type="module" src="./terra-particle-emitter-billboard-owner.browser.ts"></script></body>
+</html>

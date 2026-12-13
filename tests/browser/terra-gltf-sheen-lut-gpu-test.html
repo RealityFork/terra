@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra glTF Sheen LUT GPU Parity</title>
+  <style>
+    body { margin: 2rem; font: 16px/1.5 system-ui, sans-serif; background: #111827; color: #e5e7eb; }
+    main { max-width: 62rem; margin: auto; }
+    button { padding: .65rem 1rem; font: inherit; cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #030712; border: 1px solid #374151; }
+    .note { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>glTF sheen directional-albedo LUT: GPU parity fixture</h1>
+    <p class="note">Uploads the bounded R32Float LUT and checks WGSL textureLoad plus explicit bilinear interpolation against the CPU lookup at every node, every cell center, and domain edges. This checks upload/layout/interpolation parity only. It does not establish sheen visual quality; the source quadrature has documented ultra-grazing aliasing.</p>
+    <button id="run" type="button">Run GPU fixture</button>
+    <pre id="status">Ready.</pre>
+  </main>
+  <script type="module">
+    (async () => {
+      const button = document.querySelector('#run');
+      const status = document.querySelector('#status');
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        status.textContent = 'Running GPU fixture…';
+        try {
+          const { runTerraGltfSheenLutGpuFixture } = await import('/tests/terra-gltf-sheen-lut-gpu.browser.ts');
+          status.textContent = await runTerraGltfSheenLutGpuFixture();
+        } catch (error) {
+          status.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

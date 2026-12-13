@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": false,
+    "noEmit": true,
+    "types": [
+      "@webgpu/types"
+    ],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ]
+  },
+  "files": [
+    "./consumer-smoke/index.ts",
+    "./consumer-smoke/fixtures/two-static-scenes.ts",
+    "./consumer-smoke/fixtures/two-dynamic-patch-gi-lights.ts",
+    "./consumer-smoke/fixtures/gpu-lod-camera.ts",
+    "./consumer-smoke/fixtures/local-rgbe-diffuse.ts"
+  ],
+  "include": []
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra real-time skinning GPU readback test</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #0a1019; color: #dbe8f6; }
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 18px; border: 1px solid #243348; border-radius: 9px; background: #111b29; white-space: pre-wrap; }
+    canvas { width: 1px; height: 1px; position: absolute; left: -100px; }
+  </style>
+</head>
+<body>
+  <h1>GPU/CPU reference comparison</h1>
+  <p>This one-time browser check dispatches compute, reads back the outputs, and compares positions and normals against Terra's CPU reference. It is separate from the real-time animation loop.</p>
+  <pre id="result" data-status="running">Running WebGPU readback comparison…</pre>
+  <canvas id="test-target" width="1" height="1"></canvas>
+  <script type="module">
+    import { runRealtimeSkinningReadbackTest } from './terra-gltf-realtime-skinning.browser.ts';
+    (async () => {
+    const result = document.querySelector('#result');
+    try {
+      result.textContent = await runRealtimeSkinningReadbackTest(document.querySelector('#test-target'));
+      result.dataset.status = 'passed';
+    } catch (error) {
+      result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    }
+    })();
+  </script>
+</body>
+</html>

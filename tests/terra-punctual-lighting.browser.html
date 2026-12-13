@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punctual lighting GPU math fixture</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 820px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>glTF punctual lighting math fixture</h1>
+  <p>Compares standalone WGSL directional, point, and spot incident factors against an independent CPU oracle. Cases cover inverse-square attenuation, finite and infinite range, cone core, transition, and cutoff.</p>
+  <p>Light directions are pretransformed world-space emission directions (local -Z convention). This is a math fixture only; it does not integrate PBR, surface normals, shadows, or the viewer.</p>
+  <pre id="result" data-status="running">Running GPU readback comparison…</pre>
+  <script type="module">
+    import { runPunctualLightingGpuTest } from './terra-punctual-lighting.browser.ts';
+    const result = document.querySelector('#result');
+    (async () => {
+    try {
+      result.textContent = await runPunctualLightingGpuTest();
+      result.dataset.status = 'passed';
+    } catch (error) {
+      result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    }
+    })();
+  </script>
+</body>
+</html>

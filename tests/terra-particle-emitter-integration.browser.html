@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GPU emitter → particle simulation integration fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #090f19; color: #e2ebf6; }
+    body { max-width: 940px; margin: 32px auto; padding: 0 22px; }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    p { color: #adbed3; }
+    #status { white-space: pre-wrap; font: 13px/1.6 ui-monospace, monospace; padding: 16px; border: 1px solid #30445d; border-radius: 9px; background: #111b29; }
+    code { color: #d4c5ff; }
+    .note { color: #edc980; }
+  </style>
+</head>
+<body>
+  <h1>GPU emitter → ring-buffer particle simulation</h1>
+  <p>This standalone fixture records each emitter compute pass followed by exactly one simulation consumer pass in the same command buffer. Three bounded batches (3, 1, 2) wrap a five-slot ring; the consumer maps the 48-byte emitter sample into the 48-byte particle state explicitly.</p>
+  <pre id="status">Requesting WebGPU…</pre>
+  <p class="note">The CPU does not read samples between batches. One final setup-only state copy/readback checks ring assignment, emission IDs, sample-to-state field mapping, and retained-particle movement. The runtime performs no per-frame readback and is not integrated into the main viewer.</p>
+  <script type="module">
+    import { runTerraParticleEmitterIntegrationBrowserTest } from './terra-particle-emitter-integration.browser.ts';
+
+    (async () => {
+      const status = document.querySelector('#status');
+      let device;
+      try {
+        if (!navigator.gpu) {
+          status.textContent = 'SKIP: WebGPU is unavailable.';
+          return;
+        }
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) {
+          status.textContent = 'SKIP: no WebGPU adapter is available.';
+          return;
+        }
+        device = await adapter.requestDevice();
+        const report = await runTerraParticleEmitterIntegrationBrowserTest(device);
+        status.textContent = 'GPU INTEGRATION FIXTURE: PASS'
+          + '\ncapacity: ' + report.capacity
+          + '\nbatches: ' + report.batches.join(', ')
+          + '\nfinal emission IDs by ring slot: ' + report.expectedEmissionIds.join(', ')
+          + '\nqueue submits before final readback: ' + report.queueSubmitsBeforeFinalReadback
+          + '\nsetup-only readbacks: ' + report.setupReadbacks
+          + '\nruntime readbacks: ' + report.runtimeReadbacks;
+      } catch (error) {
+        status.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        console.error(error);
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terra punctual selected shadow path fixture</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;background:#10151c;color:#e4eaf2;margin:24px}main{max-width:1000px;margin:auto}pre{padding:14px;background:#1a212a;border:1px solid #35404c;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body><main><h1>Selected glTF punctual shadow path fixture</h1>
+<p>Builds the generated multi-light GLB, selects a point or spot source, composes the production PBR shadow variant, and asks WebGPU for WGSL compilation diagnostics. Node tests compare the shared CPU direct-sum selector against independent PBR evaluation and assert distinct point/spot map bindings, stale-source fail-open, and resource caps. Separate point and spot numerical fixtures cover their depth-map math. This fixture does not run a raster shadow comparison or claim viewer integration/performance.</p>
+<pre id="result">Requesting WebGPU…</pre>
+</main><script type="module" src="./terra-gltf-punctual-shadow-selector.browser.ts"></script></body></html>

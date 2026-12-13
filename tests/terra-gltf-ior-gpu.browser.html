@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra glTF IOR GPU Test</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; background: #10141b; color: #e4ebf4; }
+    h1 { font-size: 1.35rem; }
+    #status { white-space: pre-wrap; padding: 1rem; border: 1px solid #425066; border-radius: 8px; }
+    .note { max-width: 74ch; color: #b7c2d1; }
+  </style>
+</head>
+<body>
+  <h1>KHR_materials_ior GPU fixture</h1>
+  <p class="note">Small WebGPU compute/readback from parsed real GLB IOR descriptors. Checks dielectric F0 for IOR 0 compatibility, 1, 1.5, 2.42 and the largest finite Float32 IOR against an analytic CPU oracle. This tests only F0 conversion, not transmission or refraction.</p>
+  <pre id="status">Running…</pre>
+  <script type="module">
+    void (async () => {
+      const status = document.querySelector('#status');
+      try {
+        const { runGltfIorGpuFixture } = await import('/tests/terra-gltf-ior-gpu.browser.ts');
+        const result = await runGltfIorGpuFixture();
+        status.textContent = result;
+        status.dataset.result = 'pass';
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.stack || error.message : String(error);
+        status.dataset.result = 'fail';
+      }
+    })();
+  </script>
+</body>
+</html>

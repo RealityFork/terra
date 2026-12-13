@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra morph instance GPU fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #0a1019; color: #dbe8f6; }
+    * { box-sizing: border-box; }
+    body { max-width: 900px; margin: 28px auto; padding: 0 22px 36px; }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    p { color: #a6b6ca; margin: 8px 0; }
+    .panel { padding: 14px 16px; border: 1px solid #243348; border-radius: 10px; background: #111b29; margin-top: 14px; }
+    #status { color: #8ee5bd; font: 13px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #status[data-state="fail"] { color: #ff9c9c; }
+    #status[data-state="skip"] { color: #f0c888; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #c6d6e8; }
+    code { color: #d4c5ff; }
+  </style>
+</head>
+<body>
+  <h1>Experimental morph instance GPU fixture</h1>
+  <p>Exercises the standalone per-instance morph helper with a generated GLB, two weight sets, real WebGPU compute, ordered output copies, and CPU/GPU numeric comparison. This is a prototype fixture, not viewer integration.</p>
+  <section class="panel">
+    <strong>Result</strong>
+    <p id="status">Requesting WebGPU adapter…</p>
+    <pre id="result"></pre>
+  </section>
+  <section class="panel">
+    <strong>Fixture boundaries</strong>
+    <p>Two frames are submitted through the helper. Each frame copies morphed POSITION/NORMAL output to dedicated staging buffers inside its own command submission; readback is setup-only and occurs after both submissions. The helper output buffers are reused. No runtime frame loop or per-frame readback is exercised. Dispose is checked by rejecting later submissions. WebGPU absence is reported as SKIP.</p>
+  </section>
+  <script type="module">
+    import { runGltfMorphInstanceGpuBrowserTest } from '/tests/support/terra/gltf-morph-instance-browser-test.ts';
+    void runGltfMorphInstanceGpuBrowserTest();
+  </script>
+</body>
+</html>

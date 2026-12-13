@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra CPU/GPU particle emitter sampling fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #090f19; color: #e2ebf6; }
+    body { max-width: 940px; margin: 32px auto; padding: 0 22px; }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    p { color: #adbed3; }
+    #status { white-space: pre-wrap; font: 13px/1.6 ui-monospace, monospace; padding: 16px; border: 1px solid #30445d; border-radius: 9px; background: #111b29; }
+    code { color: #d4c5ff; }
+    .note { color: #edc980; }
+  </style>
+</head>
+<body>
+  <h1>Deterministic CPU ↔ GPU particle emitter samples</h1>
+  <p>This standalone fixture compares the CPU emitter sampler with a WGSL compute prototype for point, sphere-volume, and cone sampling. It checks position, velocity, speed, lifetime, and wrapped unsigned emission IDs using bounded, seed-driven batches.</p>
+  <pre id="status">Requesting WebGPU…</pre>
+  <p class="note">Readback is used only by these explicit validation fixtures. The sampler dispatch itself performs no readback and is not connected to the particle runtime. Float results use a relative/absolute tolerance of 5e-4 to allow CPU double-precision versus GPU f32 math. This is a correctness prototype; no performance claim is made.</p>
+  <script type="module">
+    import { runTerraParticleEmitterGpuBrowserTest } from './terra-particle-emitter-gpu.browser.ts';
+
+    (async () => {
+      const status = document.querySelector('#status');
+      let device;
+      try {
+        if (!navigator.gpu) {
+          status.textContent = 'SKIP: WebGPU is unavailable.';
+          return;
+        }
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) {
+          status.textContent = 'SKIP: no WebGPU adapter is available.';
+          return;
+        }
+        device = await adapter.requestDevice();
+        const report = await runTerraParticleEmitterGpuBrowserTest(device);
+        status.textContent = 'GPU FIXTURES: PASS'
+          + '\nfixtures: ' + report.fixtures.length
+          + '\n' + report.fixtures.map((fixture) =>
+            fixture.name + ' — ' + fixture.count + ' samples, max abs error ' + fixture.maxAbsoluteError
+          ).join('\n')
+          + '\nsetup-only readbacks: ' + report.setupReadbacks
+          + '\nruntime readbacks: ' + report.runtimeReadbacks
+          + '\nrelative/absolute tolerance: ' + report.tolerance;
+      } catch (error) {
+        status.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        console.error(error);
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

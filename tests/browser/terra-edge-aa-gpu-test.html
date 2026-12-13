@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra edge AA GPU helper fixture</title>
+  <style>
+    body { max-width: 900px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; }
+    .views { display: flex; gap: 24px; flex-wrap: wrap; }
+    canvas { width: 256px; height: 256px; image-rendering: pixelated; border: 1px solid #888; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Reusable edge AA GPU pass</h1>
+  <p>Runs repeated compute/readback fixtures through one helper instance. The helper owns GPU buffers, requires an explicit color-space declaration, validates uploaded LDR values, records the pass only when encodeAfterToneMap is called, and never reads output back. Readback below belongs only to this test fixture.</p>
+  <div class="views"><section><h2>Input</h2><canvas id="edge-aa-gpu-source"></canvas></section><section><h2>GPU output</h2><canvas id="edge-aa-gpu-output"></canvas></section></div>
+  <pre id="edge-aa-gpu-result" data-status="running">Running reusable GPU edge AA checks…</pre>
+  <script type="module">
+    import { runEdgeAaGpuReusableFixture } from '/tests/support/terra/edge-aa-gpu-browser-test.ts';
+    (async () => {
+      const result = document.querySelector('#edge-aa-gpu-result');
+      try {
+        result.textContent = await runEdgeAaGpuReusableFixture();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

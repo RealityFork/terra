@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "ward-hit",
+  "intent": "At the point where an attack meets a ward, a violet fracture appears for an instant, spreads into a thin ripple and releases a few bright chips.",
+  "budget": {
+    "simultaneous": 5,
+    "layersPerFrame": 30,
+    "textureBatches": 8
+  },
+  "layers": [
+    {
+      "id": "facet",
+      "block": "shield-glint",
+      "at": 0,
+      "with": {
+        "duration": 0.31,
+        "size": [
+          0.74,
+          0.74,
+          1
+        ],
+        "scale": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "tint": [
+          0.54,
+          0.35,
+          1,
+          1
+        ],
+        "mask": {
+          "space": "radial",
+          "end": [
+            [
+              0,
+              0.19
+            ],
+            [
+              0.24,
+              0.57
+            ],
+            [
+              0.55,
+              1.02
+            ],
+            [
+              1,
+              1.4
+            ]
+          ],
+          "feather": 0.15,
+          "irregularity": 0.33
+        }
+      }
+    },
+    {
+      "id": "ripples",
+      "block": "afterglow",
+      "at": 0.04,
+      "priority": "essential",
+      "with": {
+        "frames": [
+          "magic.portal-ripple"
+        ],
+        "duration": 0.34,
+        "size": [
+          0.95,
+          0.95,
+          1
+        ],
+        "tint": [
+          0.43,
+          0.33,
+          1,
+          0.84
+        ],
+        "opacity": [
+          [
+            0,
+            0.13
+          ],
+          [
+            0.26,
+            0.63
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "facets",
+      "block": "spark-crown",
+      "at": 0.08,
+      "lowCount": 1,
+      "with": {
+        "frames": [
+          "magic.glass-glint"
+        ],
+        "count": 4,
+        "duration": 0.27,
+        "size": [
+          0.13,
+          0.13,
+          1
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "velocity": [
+          0,
+          0.52,
+          0
+        ],
+        "orbit": {
+          "radius": 0.37,
+          "radiansPerSecond": 0.8
+        },
+        "tint": [
+          0.61,
+          0.53,
+          1,
+          0.89
+        ]
+      }
+    }
+  ]
+}

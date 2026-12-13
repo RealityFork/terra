@@ -1,0 +1,154 @@
+{
+  "previews/fox-crossing.webp": {
+    "bytes": 60552,
+    "sha256": "2e1b036d40c317980eac09398c83e18a2355dbde2889a67897f0312fc27a4837"
+  },
+  "previews/parcel-switch.webp": {
+    "bytes": 5348,
+    "sha256": "2452b44be28e3a5679dcc4e9f9bb613c2c8bdd827ef40b6e0e897e1af53d207f"
+  },
+  "previews/cloudlift.webp": {
+    "bytes": 54872,
+    "sha256": "77be425ee60c0ddd2ffe293e81cbe12bbce17377b69740863d922a74dd341fce"
+  },
+  "previews/frostgarden.webp": {
+    "bytes": 81176,
+    "sha256": "ac1407f0b4c46e265edcebb80862c54b783ba57bf503b2244af74311d2da2de5"
+  },
+  "previews/canopy-atlas.webp": {
+    "bytes": 68792,
+    "sha256": "22895aa4512f2e419e504de9c1ff2ec42442716b71dab999271750195728cb5a"
+  },
+  "previews/kinetic-foundry.webp": {
+    "bytes": 74410,
+    "sha256": "3283154c04e9d9d5e76e3eeed1fed17f67fadc7fa7d271242d9b51041087731d"
+  },
+  "previews/chromatic-ribbons.webp": {
+    "bytes": 11040,
+    "sha256": "170d6a528359d703343685d08219ded8bd7576ead533908b51807849d300662e"
+  },
+  "previews/tidal-cell.webp": {
+    "bytes": 73782,
+    "sha256": "70fbbf962b91fff570b8ff2d37371463e68c13be78a5dcf6eef032381de2c710"
+  },
+  "previews/skin.webp": {
+    "bytes": 6938,
+    "sha256": "e59a786382282f3464f323bb2e1d80994de95914118728b912c399f9e6d1fbe1"
+  },
+  "previews/herd.webp": {
+    "bytes": 25068,
+    "sha256": "dc4fe28e867e3fecef860f459df51619092f03eaf8e0b52f5ce3440c36272b5d"
+  },
+  "previews/terrain.webp": {
+    "bytes": 5112,
+    "sha256": "9ab70e71d36c6cbe9f92ee0b20506f1e93fe0986e2e40dc8bc16f206e5d7efb5"
+  },
+  "previews/terrain-raycast.webp": {
+    "bytes": 9068,
+    "sha256": "b34a6040561eb055b43270b263232511aaef6f1b3c02da94c549f3150bb2e72d"
+  },
+  "previews/reflections.webp": {
+    "bytes": 14002,
+    "sha256": "e9a86bb81ff1640b9e7fb6d9e8d50c072ebd2d6c5a59ddfaa584bb4621099cb3"
+  },
+  "previews/physical-lights.webp": {
+    "bytes": 17114,
+    "sha256": "65c65f472993b95c1b5baa69cab8540dce6df84e84c24204154ee57dd47ac4a0"
+  },
+  "previews/spotlight.webp": {
+    "bytes": 29514,
+    "sha256": "872cb220183544962a0d437505467a9901d737a53fd67f56e04359dc1cf051bf"
+  },
+  "previews/lens-flare.webp": {
+    "bytes": 6564,
+    "sha256": "af630f3ed8ceefa13149829dc22bd677a60f269de4375cd8e26f9bb3871db3a0"
+  },
+  "previews/instancing.webp": {
+    "bytes": 21842,
+    "sha256": "d48781cfa9f3371690a53f39e9d153404aac1ad31d8d0dd970b1aa31e9114704"
+  },
+  "previews/instance-picking.webp": {
+    "bytes": 12560,
+    "sha256": "6d330a351197261fc838d758be2d6287e983752188699cc2bc17ecb8f6ad12df"
+  },
+  "previews/camera.webp": {
+    "bytes": 17824,
+    "sha256": "7ab7dbd80dfc76fb626c30351d02a6a0e8e7c6bfbd4e74792cecc0b106604a94"
+  },
+  "previews/camera-array.webp": {
+    "bytes": 28356,
+    "sha256": "75c032d1219799da9ab5532a7e7e802c1ee088b53292921abcdaf9b94ca31808"
+  },
+  "exhibits/alpine-elevation.png": {
+    "bytes": 3056613,
+    "sha256": "046582e9a686a996e18266f8b78ab1904e26d3e10f35eb01650877bd0e0832ea"
+  },
+  "exhibits/canyon-elevation.png": {
+    "bytes": 134920,
+    "sha256": "8da6671918846890d92a976ceda0e9f4e9f4e66378bb6256057027632e931d48"
+  },
+  "exhibits/fox.glb": {
+    "bytes": 187356,
+    "sha256": "2513b4e7abdf54a02995fb57139b863a3852ea0028401d77d786b118d5028c31"
+  },
+  "exhibits/lion_head.glb": {
+    "bytes": 3199440,
+    "sha256": "80f096bf910ca16d0d90fc7c21e65bc38465a1518e29af2fae4ad79335d73e45"
+  },
+  "exhibits/marble_bust_01.glb": {
+    "bytes": 897260,
+    "sha256": "77f1ecf2a3d3e4ed31b0a9c9c07c31d02093f735ced6216b64369fadb8ad478d"
+  },
+  "exhibits/meadow-base.jpg": {
+    "bytes": 1195394,
+    "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
+  },
+  "exhibits/meadow-normal.jpg": {
+    "bytes": 1466049,
+    "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6"
+  },
+  "exhibits/rock_moss_set_01.glb": {
+    "bytes": 1933008,
+    "sha256": "451599a92e375059fda4c11fc9265e35dde547df6dbc65a6f0572b4d72ae9e88"
+  },
+  "exhibits/stone-base.jpg": {
+    "bytes": 481633,
+    "sha256": "57e2ccbca6afbd468a217f2413d37d08ce953b2ff696b891cc2866027c5701e7"
+  },
+  "exhibits/stone-normal.jpg": {
+    "bytes": 513459,
+    "sha256": "4531f2ec41e6aeef89e534b18d45994eacf88a8f658b4f9b7970cd57509a4f61"
+  },
+  "previews/light.webp": {
+    "bytes": 34770,
+    "sha256": "2c0da22946d5ea0c80ac467f80cd30522d06a44492d1833efd70cd03fb7be1c6"
+  },
+  "previews/black-fairway.webp": {
+    "bytes": 84416,
+    "sha256": "e71deb5f23dca17a0738559b008f56cbb6ae2bc4dbcc57a5c5f50a8871742593"
+  },
+  "previews/gatebreaker.webp": {
+    "bytes": 29464,
+    "sha256": "4b933beb8e2741d3631a2d06ee2d3588ad0d0fc7b20e8b02ecb3f2346960b71a"
+  },
+  "previews/crowd-clash.webp": {
+    "bytes": 79588,
+    "sha256": "ebe4761cc178fee62be86b65786a72432a925234e27210d51a68d66ef7b37898"
+  },
+  "previews/lookout.webp": {
+    "bytes": 20972,
+    "sha256": "6f0385ed1591c1aff62eadd4df0c1d420d722f1678151f3b08d6f7805bd5d602"
+  },
+  "previews/keyframes.webp": {
+    "bytes": 26728,
+    "sha256": "d90eb0707f2c09e9531f37298bb75e0cf681b58614dcf9147facf0cb70f08753"
+  },
+  "previews/gi.webp": {
+    "bytes": 31982,
+    "sha256": "250a42b769fa69b1fe134b180d62d3fd9c3c922fe20f31bddbee9a1fcd67e647"
+  },
+  "previews/city.webp": {
+    "bytes": 51828,
+    "sha256": "08863b86d16c24142ec462ec0cf4d770a12c5c919e73f84fa2112147ae710598"
+  }
+}

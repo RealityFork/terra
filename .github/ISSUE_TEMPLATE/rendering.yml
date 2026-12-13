@@ -1,0 +1,40 @@
+name: Rendering problem
+description: Report a visual error, performance regression or WebGPU failure.
+body:
+  - type: markdown
+    attributes:
+      value: "Remove keys, personal details and workstation paths. For a security concern follow SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Terra version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Graphics environment
+      description: "Include OS, browser version, GPU, backend and whether the adapter is software."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: "Specify the scene, steps, viewport, rendering options and relevant public APIs."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected frame
+      description: "What should appear?"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed frame
+      description: "Include sanitized diagnostics or an image you can share."
+    validations:
+      required: true

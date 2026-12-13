@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public combined LOD and directional shadow</title></head>
+<body><h1>Public combined LOD and directional shadow GPU check</h1>
+<p>One static OPAQUE scene uses a reducible planar receiver, raised caster, mirrored instance,
+PBR UV0 normal/AO transforms and diffuse SH. It requires legacy and compact indirect color
+counts containing source and reduced levels, matching RGB captures, and an exposed receiver
+region darkened relative to direct light. The shadow map uses source geometry while the color
+pass can use simplified geometry. Hi-Z occlusion is disabled. PNG canvas captures follow queue
+fences; this does not prove general visual quality, performance, or behavior on other scenes.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="256" height="256" style="width:256px;height:256px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-lod-shadow.browser.ts"></script>
+</body></html>

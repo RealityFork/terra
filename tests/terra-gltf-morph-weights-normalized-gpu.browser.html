@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra normalized morph weights GPU regression</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Normalized integer morph weights</h1>
+  <p>Builds glTF accessors for BYTE, UNSIGNED_BYTE, SHORT, and UNSIGNED_SHORT weight outputs. Production animation sampling feeds the production GPU morph deformer; each GPU POSITION/NORMAL readback is compared with the production CPU morph oracle for STEP, LINEAR, and CUBICSPLINE samples.</p>
+  <pre id="result" data-status="running">Running WebGPU normalized morph weights regression…</pre>
+  <script type="module">
+    import { runNormalizedMorphWeightsGpuRegression } from './terra-gltf-morph-weights-normalized-gpu.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        result.textContent = await runNormalizedMorphWeightsGpuRegression();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

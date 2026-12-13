@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra morph-skin shadow caster GPU fixture</title>
+  <style>
+    body { margin: 2rem; max-width: 72rem; background: #10151d; color: #e7eef8; font: 15px/1.5 system-ui, sans-serif; }
+    h1 { font-size: 1.35rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border-radius: .5rem; background: #1c2633; }
+    p { color: #b7c5d7; }
+  </style>
+</head>
+<body>
+  <h1>Standalone morph → skin shadow caster GPU fixture</h1>
+  <p>A generated OPAQUE animated GLB is deformed through the existing morph→skin P/N/T pipeline. One token records exactly one depth-only shadow pass and one color pass, both using the same deformation outputs and indirect validity arguments in a caller-owned encoder. Setup-only readback checks both targets and indirect arguments for valid, invalid, and recovered poses. No viewer integration, frame-loop readback, alpha-tested casters, or shadow-map receiver path is included.</p>
+  <pre id="result">Running morph-skin shadow caster GPU checks…</pre>
+  <script type="module" src="./terra-gltf-morph-skin-pnt-shadow-caster.browser.ts"></script>
+</body>
+</html>

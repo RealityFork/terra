@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra viewer diffuse IBL GPU checks</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 920px; margin: auto; }
+    pre { min-height: 220px; white-space: pre-wrap; background: #1a222d; padding: 14px; border: 1px solid #394658; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Diffuse SH IBL in the Terra viewer shader</h1>
+    <p>This numeric WebGPU harness renders a 1×1 pixel through the exact <code>terraViewerShader</code> used by the GLB viewer. Its equirectangular input is procedurally generated linear HDR radiance; no browser image decoding or color management is involved for that environment. A generated embedded GLB additionally exercises glTF material/image resolution, real browser ImageBitmap decode, linear texture upload, and occlusion R sampling through the same shader. The test exercises the viewer's scene binding 1, material bindings, and Direct/Cluster/Workgroup indirect draw submission.</p>
+    <pre id="result" data-state="loading">Running WebGPU checks…</pre>
+    <p>Limits: this is static diffuse environment lighting only. A glTF occlusion map can modulate this indirect diffuse term; there is no dynamic visibility, screen-space occlusion, shadows, specular IBL, bloom, or global illumination. Roughness has no effect on this diffuse term. Finite-resolution SH and rgba16float readback use numerical tolerances.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/viewer-diffuse-ibl-gpu-test.ts"></script>
+</body>
+</html>

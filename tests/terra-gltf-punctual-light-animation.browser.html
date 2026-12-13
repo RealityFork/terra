@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Animated punctual lights · controller GPU fixture</title>
+  <style>
+    body{font:16px/1.5 system-ui,sans-serif;background:#11151a;color:#e7edf4;margin:24px}
+    main{max-width:960px;margin:auto}
+    pre{padding:14px;background:#1a212a;border:1px solid #35404c;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Animated GLB lights · scene controller · PBR GPU check</h1>
+    <p>Runs the generated core TRS animation for point and spot light parent nodes through the scene-light controller, uploads only changed world transforms, and draws an indexed static GLB surface through the existing punctual PBR renderer pipeline. Checks an unchanged repeated frame and a direct-light mode fallback/recovery. The fixture is standalone: no viewer integration, shadows, or performance claim.</p>
+    <pre id="result">Requesting WebGPU…</pre>
+  </main>
+  <script type="module" src="./terra-gltf-punctual-light-animation.browser.ts"></script>
+</body>
+</html>

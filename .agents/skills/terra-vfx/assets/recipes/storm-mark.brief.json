@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "id": "storm-mark",
+  "intent": "A brief blue crack jumps across the floor of a marked area. A broken surface ring and small residual glow reveal the strike footprint.",
+  "budget": {
+    "simultaneous": 4,
+    "layersPerFrame": 12,
+    "textureBatches": 4
+  },
+  "layers": [
+    {
+      "id": "crack",
+      "block": "ground-pulse",
+      "priority": "cue",
+      "at": 0,
+      "with": {
+        "frames": [
+          "energy.lightning-branch"
+        ],
+        "duration": 0.15,
+        "size": [
+          1.58,
+          0.74,
+          1
+        ],
+        "offset": [
+          0,
+          0.021,
+          0
+        ],
+        "tint": [
+          0.38,
+          0.67,
+          1,
+          1
+        ],
+        "opacity": [
+          [
+            0,
+            1
+          ],
+          [
+            0.18,
+            0.4
+          ],
+          [
+            0.33,
+            0.83
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "scale": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "mask": {
+          "space": "radial",
+          "end": [
+            [
+              0,
+              0.23
+            ],
+            [
+              0.16,
+              0.65
+            ],
+            [
+              0.39,
+              1.1
+            ],
+            [
+              1,
+              1.25
+            ]
+          ],
+          "feather": 0.16,
+          "irregularity": 0.42
+        }
+      }
+    },
+    {
+      "id": "footprint",
+      "block": "broken-shockwave",
+      "at": 0.045,
+      "with": {
+        "duration": 0.35,
+        "size": [
+          1.26,
+          1.26,
+          1
+        ],
+        "offset": [
+          0,
+          0.02,
+          0
+        ],
+        "tint": [
+          0.23,
+          0.53,
+          1,
+          0.82
+        ]
+      }
+    },
+    {
+      "id": "lingering",
+      "block": "ground-pulse",
+      "priority": "detail",
+      "at": 0.18,
+      "with": {
+        "frames": [
+          "energy.glow-wide"
+        ],
+        "duration": 0.25,
+        "size": [
+          0.86,
+          0.86,
+          1
+        ],
+        "offset": [
+          0,
+          0.019,
+          0
+        ],
+        "tint": [
+          0.29,
+          0.56,
+          1,
+          0.36
+        ]
+      }
+    }
+  ]
+}

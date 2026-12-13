@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra texture bloom GPU fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #11151b; color: #e6edf5; }
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    #status { padding: 14px; border: 1px solid #485363; border-radius: 7px; color: #f2c66d; white-space: pre-wrap; }
+    #status[data-state="pass"] { color: #91e5ac; border-color: #417653; }
+    #status[data-state="fail"] { color: #ff9292; border-color: #974c4c; }
+    pre { padding: 12px; background: #1b222c; overflow: auto; }
+    p { color: #b8c4d1; }
+  </style>
+</head>
+<body>
+  <h1>Terra texture-backed bloom fixture</h1>
+  <p>Runs small rgba16float GPU fixtures for zero intensity, a bright impulse, an odd-sized edge impulse, near-maximum HDR saturation, and the maximum supported soft knee (65504). The knee option is limited to [0, 65504] so extraction intermediates stay finite in rgba16float. Composite RGB is clamped to finite rgba16float range (0–65504) while alpha is preserved. Clamp-to-edge blur can change total energy at image boundaries. This page reads GPU output back only to compare against the CPU reference; the GLB viewer has no per-frame CPU readback.</p>
+  <div id="status" data-state="running">Waiting for WebGPU…</div>
+  <pre id="results"></pre>
+  <script type="module" src="/tests/support/terra/bloom-texture-browser-test.ts"></script>
+</body>
+</html>

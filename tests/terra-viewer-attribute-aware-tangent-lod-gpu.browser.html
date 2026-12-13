@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attribute-aware normal-map LOD GPU fixture</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; max-width: 900px; color: #17202a; }
+    .note { color: #4b5563; max-width: 780px; }
+    #status { padding: 12px; border-radius: 6px; background: #eef2f7; }
+    #status[data-result="pass"] { background: #d8f3dc; }
+    #status[data-result="fail"] { background: #ffe0e0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Normal-map attribute-aware LOD GPU fixture</h1>
+  <p class="note">Imports a self-authored GLB with explicit UV0, normals, tangent vectors and opposite tangent handedness across a mirrored seam. It prepares and selects source/reduced indexed levels, repacks the selected vertices into the viewer's 64-byte layout, and renders both through the production PBR viewer shader with the embedded +X normal map. This checks shader-path wiring, indices and tangent-frame response only; it is not a visual-quality, viewer-integration, or performance claim.</p>
+  <p id="status" data-result="running">Waiting for WebGPU fixture…</p>
+  <pre id="details"></pre>
+  <script type="module" src="/tests/terra-viewer-attribute-aware-tangent-lod-gpu.browser.ts"></script>
+</body>
+</html>

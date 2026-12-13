@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra morph → skin animation demo</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #0d1219; color: #e8eef7; }
+    body { margin: 0 auto; padding: 1.5rem; max-width: 76rem; }
+    h1 { margin: 0 0 .5rem; font-size: 1.45rem; }
+    p { color: #b8c5d6; max-width: 72rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1rem 0; }
+    button, select { border: 1px solid #52667d; border-radius: .45rem; padding: .55rem .8rem; color: inherit; background: #1a2635; font: inherit; }
+    button:disabled, select:disabled { opacity: .55; }
+    canvas { display: block; width: min(100%, 720px); height: min(65vh, 520px); min-height: 280px; border: 1px solid #38495d; border-radius: .65rem; background: #090d13; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border-radius: .5rem; background: #182331; color: #d6e5f6; }
+    .note { font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <h1>Standalone morph → skin animation</h1>
+  <p>Generated GLB, sampled by one shared timeline: morph weights and joint TRS are evaluated together, validated, then submitted to the GPU morph→skin pipeline. The render loop performs no CPU readback.</p>
+  <div class="controls">
+    <button id="play" type="button" disabled>Play</button>
+    <button id="reset" type="button" disabled>Reset</button>
+    <label for="clip">Clip</label>
+    <select id="clip" disabled></select>
+  </div>
+  <canvas id="demo" aria-label="Animated morph and skinned triangle"></canvas>
+  <pre id="status">Initializing WebGPU demo…</pre>
+  <p class="note">Prototype limits: generated OPAQUE indexed triangle, POSITION/NORMAL morph targets, base TANGENT, one skin with joint TRS animation. GLB input ≤64 MiB; ≤4096 nodes, ≤64 clips, ≤256 channels per clip; sampler decode ≤64 MiB; pose-validator workspace ≤128 MiB; GPU instance has its own bounded buffer budget. The singular clip is intentionally rejected during playback. This is not viewer integration and has no texture/material workflow.</p>
+  <script type="module" src="./terra-gltf-morph-skin-pnt-demo.browser.ts"></script>
+</body>
+</html>

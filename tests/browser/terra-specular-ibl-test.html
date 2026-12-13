@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra split-sum specular IBL prototype</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    canvas { width: min(100%, 720px); aspect-ratio: 4 / 3; background: #05070a; display: block; border: 1px solid #586273; }
+    pre { min-height: 150px; white-space: pre-wrap; background: #1a222d; padding: 12px; }
+    .note { max-width: 760px; color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Specular IBL split-sum prototype</h1>
+    <p class="note">A standalone CPU precompute builds a positive-weight GGX roughness prefilter and DFG BRDF LUT. WebGPU samples both for a procedural roughness-aware HDR sphere; a constant environment is read back for nine roughness/NoV/F0 combinations, including low and endpoint roughness plus NoV endpoints, and checked against a higher-sample CPU LUT reference. A nonuniform environment is also sampled at the same +Z reflection direction with roughness 0 and 0.8. An independent full-hemisphere BRDF oracle runs in the Node tests.</p>
+    <canvas id="specular-canvas" width="720" height="540"></canvas>
+    <pre id="specular-status">Starting WebGPU checks…</pre>
+    <p class="note">Prototype limits: this is not connected to the viewer. The prefilter uses the n=v split-sum approximation and currently reads the source environment without PDF-based source-mip selection, so small bright emitters may alias. It has no specular occlusion, shadows, or dynamic bounce GI. The test uses linear HDR input and rgba16float upload targets; input radiance above 65504 is rejected.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/specular-ibl-browser-test.ts"></script>
+</body>
+</html>

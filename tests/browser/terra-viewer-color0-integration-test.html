@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COLOR_0 normalized GLB GPU integration check</title>
+<style>body{margin:2rem;font:16px/1.5 system-ui,sans-serif;background:#11151b;color:#e6edf5}#status{white-space:pre-wrap;padding:1rem;border:1px solid #667;border-radius:6px}[data-state="pass"]{color:#91e5ac}[data-state="fail"]{color:#ff9292}</style></head>
+<body><h1>COLOR_0 normalized accessor GPU integration check</h1>
+<p>Builds a GLB in memory with normalized U8/U16 vertex colors and an indexed triangle without NORMAL. Readback checks interpolated color and alpha MASK/BLEND behavior against a CPU barycentric oracle. The fixture exercises the production GLB decoder and COLOR_0 writer; viewer-private geometry packing and full PBR bind groups are outside its seam.</p>
+<pre id="status" role="status" aria-live="polite"></pre>
+<script type="module" src="/tests/support/terra/viewer-color0-integration-browser-test.ts"></script></body></html>

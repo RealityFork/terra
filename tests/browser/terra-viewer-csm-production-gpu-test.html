@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terra production viewer CSM boundary GPU fixture</title>
+</head>
+<body>
+  <h1>Terra production viewer CSM boundary GPU fixture</h1>
+  <p>Runs known receiver/caster samples around cascade splits through the production viewer shader and reads back one HDR pixel. It checks lit/shadow selection and continuity when neighboring maps have equal visibility. Numerical fixture only; no performance claim.</p>
+  <pre id="result">Starting…</pre>
+  <script type="module" src="/tests/terra-viewer-csm-production-gpu.browser.ts"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Primitive-wide PNT parity gate GPU test</title>
+    <style>
+      body { background: #111827; color: #e5e7eb; font: 14px system-ui, sans-serif; margin: 2rem; }
+      main { max-width: 56rem; }
+      #status { padding: 1rem; background: #1f2937; border-radius: .5rem; white-space: pre-wrap; }
+      p { line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Primitive-wide PNT parity gate GPU test</h1>
+      <p>The GPU reducer scans one parity/status record per vertex, then writes two indexed-indirect commands. Uniform positive parity enables the CCW command; uniform negative parity enables the CW command. Mixed parity, singular/invalid vertices, and unknown parity suppress both commands.</p>
+      <p>The renderer must bind matching front-face pipelines for the CCW and CW commands. This gate is standalone and does not change production skinning or viewer behavior. It uses setup-only readback of indirect arguments and does not verify a complete raster pipeline.</p>
+      <div id="status">Loading…</div>
+      <script type="module" src="/tests/terra-gltf-skinning-pnt-primitive-parity.browser.ts"></script>
+    </main>
+  </body>
+</html>

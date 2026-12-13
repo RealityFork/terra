@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terra GLB one-bounce GI GPU fixture</title>
+    <style>
+      body { margin: 0; padding: 24px; color: #e8edf4; background: #111821; font: 14px/1.5 system-ui, sans-serif; }
+      main { max-width: 900px; margin: 0 auto; }
+      h1 { font-size: 20px; }
+      p { color: #b8c2ce; }
+      pre { padding: 16px; border-radius: 8px; background: #1d2834; white-space: pre-wrap; overflow-wrap: anywhere; }
+      [data-state="pass"] { color: #82e6ac; }
+      [data-state="fail"] { color: #ff9d9d; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>GLB → patch adapter → one-bounce GPU solver</h1>
+      <p>Runs generated static GLBs through the adapter and production bounded GPU solver. CPU output is the numeric oracle. Cases include parsed KHR emissive strength with zero direct intensity and an opaque wall moved into/out of the emissive bounce path. This tests one diffuse bounce only; it is not viewer integration or a full GI system.</p>
+      <pre id="status" data-state="running">Running WebGPU fixture…</pre>
+    </main>
+    <script type="module" src="./terra-viewer-patch-gi-glb-gpu.browser.ts"></script>
+  </body>
+</html>

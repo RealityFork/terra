@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra viewer CPU picking check</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    canvas { display: block; width: min(100%, 420px); height: 300px; border: 1px solid #637184; background: #18212d; }
+    pre { min-height: 170px; padding: 12px; background: #1a222d; border: 1px solid #394658; white-space: pre-wrap; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GLB viewer ray-picking browser test</h1>
+    <p>This numerical fixture uses one CPU triangle shared by two transformed instances (one mirrored, one farther away), WebGPU-ZO perspective inversion, click/tap versus drag discrimination, and a raster culling check through the exact Terra viewer WGSL shader.</p>
+    <canvas id="pick-canvas" width="420" height="300" aria-label="Synthetic picking test viewport"></canvas>
+    <pre id="pick-status" data-state="running">Running CPU and GPU checks…</pre>
+    <p>Limits checked by this fixture: MASK/BLEND intersections are geometric and ignore alpha; skins and morph targets are not supported; there is no BVH, so picking is O(V + T) on CPU.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/viewer-picking-browser-test.ts"></script>
+</body>
+</html>

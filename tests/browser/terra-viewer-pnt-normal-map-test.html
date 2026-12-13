@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra viewer PNT normal-map GPU check</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #11151b; color: #e6edf5; }
+    body { max-width: 900px; margin: 36px auto; padding: 0 20px; }
+    #status { padding: 12px; border: 1px solid #485363; border-radius: 7px; color: #f2c66d; white-space: pre-wrap; }
+    #status[data-result="pass"] { color: #91e5ac; border-color: #417653; }
+    #status[data-result="fail"] { color: #ff9292; border-color: #974c4c; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #b8c4d1; }
+  </style>
+</head>
+<body>
+  <h1>Production viewer P/N/T normal-map check</h1>
+  <p>This setup-only GPU fixture parses an animated skinned GLB with an embedded tangent-space normal image, samples two joint poses through the viewer skin-pose helper and P/N/T shared-encoder deformer, compares GPU positions with the CPU oracle, checks pixel motion and the production Terra viewer shader's response to the embedded normal map, then verifies that a negative-parity endpoint is rejected before submit. It is not a full viewer screenshot or a performance test; readbacks occur only in this fixture.</p>
+  <div id="status">Starting WebGPU check…</div>
+  <pre id="details"></pre>
+  <script type="module" src="/tests/terra-viewer-pnt-normal-map.browser.ts"></script>
+</body>
+</html>

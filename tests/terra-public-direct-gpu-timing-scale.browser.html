@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Terra bounded direct GPU timing</title>
+<style>canvas { width: 256px; height: 256px; } pre { white-space: pre-wrap; }</style></head>
+<body data-workload="scale"><h1>Bounded direct color-pass GPU timestamp</h1>
+<p>Manual workload: 5,000 triangles × 1,024 instances per frame, 2 warmups and up to 8 measured frames;
+at most 51.2 million triangle-instances summed across the 10 frames. Two query/readback slots,
+queue fence per frame and 45-second deadline. Timeout cannot cancel submitted GPU work.
+A zero delta can be caused by timestamp precision. This measures one color pass, not FPS,
+whole-frame GPU time or presentation.</p>
+<button id="run" type="button">Run bounded GPU timing</button>
+<canvas id="main" width="256" height="256"></canvas>
+<canvas id="injected" width="256" height="256"></canvas>
+<pre id="result" data-state="idle">IDLE</pre>
+<script type="module" src="./terra-public-direct-gpu-timing.browser.ts"></script></body></html>

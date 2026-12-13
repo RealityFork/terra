@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public GPU LOD pass timestamps</title></head>
+<body><h1>Public GPU LOD pass timestamps</h1>
+<p>Click to run a bounded real renderer/worker/GPU fixture. It validates matching frame and scene IDs
+and nonnegative selector, depth, pyramid, occlusion, indirect, composer, optional compaction and color pass timestamps; zero is valid at available clock precision.
+Timing frameId matches lastFrameDiagnostics; the separately sampled LOD diagnostics uses its own frame counter
+and is compared only for sceneGeneration.
+It does not measure total GPU frame time; passes are measured individually and occlusion is currently disabled.
+The selector queue span includes gaps between selector passes; selectorDuration sums only the passes.
+A device without timestamp-query is reported as unavailable. Timeout does not cancel submitted GPU work.</p>
+<label><input id="compact" type="checkbox"> Use compact GPU LOD</label>
+<button id="run" type="button">Run timing check</button>
+<canvas id="canvas" width="256" height="256" style="width:256px;height:256px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-gpu-lod-timing.browser.ts"></script>
+</body></html>

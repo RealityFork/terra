@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terra animated glTF cluster culling test</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; margin: 2rem; background: #111820; color: #e7eef5; }
+      pre { white-space: pre-wrap; padding: 1rem; background: #1b2833; border-radius: 8px; }
+      .pass { color: #86efac; } .fail { color: #fca5a5; }
+    </style>
+  </head>
+  <body>
+    <h1>Animated glTF cluster to GPU culling</h1>
+    <p>This fixture builds a small GLB in memory, imports two instances of one triangle, moves one node with a real glTF animation, and verifies GPU indirect command readback at three times.</p>
+    <pre id="result">Running…</pre>
+    <script type="module" src="/tests/support/terra/gltf-cluster-cull-browser-test.ts"></script>
+  </body>
+</html>

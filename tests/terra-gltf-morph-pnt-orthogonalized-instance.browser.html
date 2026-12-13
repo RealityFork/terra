@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P/N/T morph + tangent-frame GPU check</title>
+  <style>
+    body { margin: 2rem; font: 14px/1.5 system-ui, sans-serif; background: #10151b; color: #e6edf3; }
+    #result { white-space: pre-wrap; padding: 1rem; border: 1px solid #43505e; border-radius: 8px; }
+    .pass { color: #7ee787; } .fail { color: #ff7b72; } .skip { color: #d29922; }
+  </style>
+</head>
+<body>
+  <h1>P/N/T morph + re-orthogonalization</h1>
+  <p>Standalone prototype. Setup-only readback validates one corrected frame, one degenerate fail-closed frame and recovery. Not viewer integration.</p>
+  <pre id="result">Running WebGPU combined-frame checks…</pre>
+  <script type="module" src="./terra-gltf-morph-pnt-orthogonalized-instance.browser.ts"></script>
+</body>
+</html>

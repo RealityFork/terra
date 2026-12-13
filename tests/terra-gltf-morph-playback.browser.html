@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra glTF morph playback browser test</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #0a1019; color: #dbe8f6; }
+    * { box-sizing: border-box; }
+    body { max-width: 1000px; margin: 26px auto; padding: 0 22px 36px; }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    p { color: #afbed1; }
+    canvas { width: 100%; height: 440px; display: block; border: 1px solid #29394e; border-radius: 10px; background: #09111c; }
+    pre { padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #29394e; border-radius: 10px; background: #111b29; color: #a8e7c5; }
+    [data-status="failed"] { color: #ff9b9b; }
+  </style>
+</head>
+<body>
+  <h1>Automated glTF morph playback and GPU/CPU verification</h1>
+  <p>Creates the existing generated GLB morph demo, validates its setup GPU/CPU/pixel checks, drives repeated Play/Pause/Reset through deterministic browser animation frames, and checks seven sampled weight poses against the CPU oracle. Output-buffer readback is limited to this setup verification; playback frames perform zero CPU readbacks.</p>
+  <canvas id="view" aria-label="Morphed indexed GLB grid"></canvas>
+  <pre id="result" data-status="running">Running morph playback GPU checks…</pre>
+  <script type="module">
+    import { runMorphPlaybackBrowserTest } from './terra-gltf-morph-playback.browser.ts';
+    void (async () => {
+      const result = document.querySelector('#result');
+      try {
+        const report = await runMorphPlaybackBrowserTest(
+          document.querySelector('#view'),
+          (message) => { result.textContent = message; },
+        );
+        result.textContent = 'PASS: deterministic morph playback controls and GPU/CPU setup checks'
+          + '\ncontrolled frames: ' + report.controlledFrames
+          + ' · sampled poses: ' + report.verifiedPoses
+          + '\nmaximum POSITION/NORMAL error: ' + report.maxPositionError.toExponential(2) + ' / ' + report.maxNormalError.toExponential(2)
+          + '\nplayback output readbacks: ' + report.playbackOutputReadbacks;
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

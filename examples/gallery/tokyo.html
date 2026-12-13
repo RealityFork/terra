@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1ecdf">
+  <title>Littlest Tokyo · Terra Demos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./labs/tokyo/style.css">
+</head>
+<body>
+  <main class="edition">
+    <div class="masthead" data-standalone>
+      <b>Terra</b>
+      <span><a data-gallery-return href="./#card-keyframes" target="_parent">Demo gallery</a> / <a target="_blank" rel="noopener" href="./?source=keyframes">View source</a></span>
+    </div>
+    <header class="notes">
+      <h1>Littlest <span>Tokyo</span></h1>
+      <p class="subject">An animated glTF diorama</p>
+      <div class="credits">
+        <a class="creator" target="_blank" rel="noopener" href="https://glenatron.artstation.com/projects/AJGbV">Model by Glen Fox</a>
+        <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a class="changes" href="./credits.html#tokyo" target="_blank" rel="noopener">Credits and changes</a>
+      </div>
+    </header>
+    <figure class="plate">
+      <div class="stage">
+        <canvas aria-label="Interactive Littlest Tokyo diorama. Use the arrow keys to orbit." tabindex="0"></canvas>
+        <output id="status" role="status">Loading the scene…</output>
+      </div>
+      <figcaption class="caption">
+        <p>Drag to orbit.<span class="wheel-hint"> Scroll to zoom.</span></p>
+        <span>WebGPU</span>
+      </figcaption>
+      <section id="controls" class="transport" aria-label="Animation controls" hidden>
+        <button id="play" type="button">Pause</button>
+        <div class="timeline">
+          <input id="time" type="range" min="0" max="1" value="0" step="0.001" aria-label="Animation time">
+          <div class="timecodes" aria-hidden="true">
+            <span>00.0</span>
+            <output id="timestamp" for="time"></output>
+            <span id="duration"></span>
+          </div>
+        </div>
+      </section>
+    </figure>
+  </main>
+  <script type="module" src="./labs/tokyo/main.ts"></script>
+</body>
+</html>

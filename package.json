@@ -1,0 +1,48 @@
+{
+  "name": "terra-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build:site": "tsc -p config/tsconfig.gallery.json && node scripts/build-site.mjs",
+    "demo:site": "npm run build --prefix packages/terra-experimental && tsc -p config/tsconfig.gallery.json && node scripts/build-site.mjs --serve",
+    "test:site": "node scripts/check-site.mjs",
+    "demo:gallery": "npm run build --prefix packages/terra-experimental && vite --config config/vite.gallery.config.ts",
+    "demo:collection": "npm run build --prefix packages/terra-experimental && node scripts/serve-gallery-collection.mjs",
+    "build:gallery": "tsc -p config/tsconfig.gallery.json && vite build --config config/vite.gallery.config.ts",
+    "test:gallery": "node scripts/check-gallery.mjs",
+    "test:gallery:labs": "node --import tsx scripts/check-gallery-labs.mjs",
+    "previews:gallery:labs": "node --import tsx scripts/check-gallery-labs.mjs --capture",
+    "test:renderer": "node scripts/check-renderer.mjs",
+    "test:checkout": "node scripts/check-checkout.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "check:release:artifacts": "node scripts/check-release.mjs --artifacts",
+    "check:release:history": "node scripts/check-release.mjs --history",
+    "previews:gallery": "node scripts/check-gallery.mjs --capture",
+    "demo:first-frame": "node packages/terra-experimental/consumer-smoke/archive-consumer.mjs --demo",
+    "test:release-browser": "node packages/terra-experimental/consumer-smoke/archive-consumer.mjs --browser",
+    "test:release-soak": "node packages/terra-experimental/consumer-smoke/archive-consumer.mjs --browser --soak",
+    "test:release-browser:software": "node packages/terra-experimental/consumer-smoke/archive-consumer.mjs --browser --software",
+    "build": "tsc --noEmit && npm run build --prefix packages/terra-experimental",
+    "build:checks": "vite build",
+    "build:baked-gi-checks": "vite build --config config/vite.baked-gi-test.config.ts",
+    "test:files": "node --import tsx --import ./config/register-wgsl.mjs --test",
+    "test": "npm run test:files -- \"tests/**/*.test.ts\" \"scripts/**/*.test.ts\" \"packages/*/consumer-smoke/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "watlas": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.186.0",
+    "@webgpu/types": "^0.1.64",
+    "draco3dgltf": "1.5.7",
+    "meshoptimizer": "1.1.1",
+    "playwright-core": "1.65.2",
+    "three": "^0.186.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch GI GPU frame coordinator fixture</title>
+  <style>
+    body { margin:0; padding:24px; background:#10151e; color:#e9edf4; font:14px/1.5 system-ui,sans-serif; }
+    main { max-width:960px; margin:auto; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; border:1px solid #354154; border-radius:8px; background:#161e2b; }
+    [data-state="pass"] { border-color:#3c9d74; }
+    [data-state="fail"] { border-color:#c45151; color:#ffb9b9; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Patch GI frame coordinator · GPU fixture</h1>
+  <p>This deterministic fixture sends a small parsed GLB through one-bounce solve, temporal accumulation, blocker-aware spatial filtering, and surface interpolation in one command encoder and one queue submit per frame. A small explicit readback compares against the independent CPU orchestration. It also checks stable history, moving-source invalidation, and exact black after source removal. If the adapter exposes timestamp-query, it opts in and reports asynchronous timings for the four compute passes using a two-slot fixed readback ring; otherwise it reports unavailable. The fixture waits for GPU work only after its frame checks.</p>
+  <pre id="status" data-state="running">Running WebGPU fixture…</pre>
+</main>
+<script type="module" src="./terra-patch-gi-glb-gpu-frame-coordinator.browser.ts"></script>
+</body>
+</html>

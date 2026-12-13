@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PNT parity gate raster test</title>
+    <style>
+      body { background: #111827; color: #e5e7eb; font: 14px system-ui, sans-serif; margin: 2rem; }
+      main { max-width: 56rem; }
+      #status { padding: 1rem; background: #1f2937; border-radius: .5rem; white-space: pre-wrap; }
+      p { line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PNT parity gate raster test</h1>
+      <p>Renders an ordinary CCW triangle and its X-mirrored CW counterpart with backface culling. The GPU primitive gate selects the CCW or CW indexed-indirect command. Mixed-parity and singular-status inputs must leave the target clear and both commands disabled.</p>
+      <p>This is a standalone raster fixture. It does not integrate the parity gate into the viewer or production PNT skinning. Readback is test-only.</p>
+      <div id="status">Loading…</div>
+      <script type="module" src="/tests/terra-gltf-skinning-pnt-parity-raster.browser.ts"></script>
+    </main>
+  </body>
+</html>

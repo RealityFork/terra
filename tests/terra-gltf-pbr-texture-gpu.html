@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra glTF PBR texture adapter GPU fixture</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; margin: 2rem; background: #111827; color: #e5e7eb; }
+      main { max-width: 56rem; margin: auto; }
+      pre { white-space: pre-wrap; padding: 1rem; border-radius: .5rem; background: #1f2937; }
+      [data-state="pass"] { color: #86efac; }
+      [data-state="fail"] { color: #fca5a5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Standalone glTF PBR data texture adapter</h1>
+      <p>Loads an authored GLB, resolves three embedded PNG maps, uploads linear textures with independent glTF samplers, samples them in WGSL, and compares the result with a CPU oracle.</p>
+      <pre id="result" data-state="running">RUNNING</pre>
+    </main>
+    <script type="module" src="./terra-gltf-pbr-texture-gpu.browser.ts"></script>
+  </body>
+</html>

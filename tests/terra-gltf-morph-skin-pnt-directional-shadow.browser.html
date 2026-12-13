@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra morph-skin directional shadow opt-in GPU fixture</title>
+  <style>
+    body { margin: 2rem; max-width: 72rem; background: #10151d; color: #e7eef8; font: 15px/1.5 system-ui, sans-serif; }
+    h1 { font-size: 1.35rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border-radius: .5rem; background: #1c2633; }
+    p { color: #b7c5d7; }
+  </style>
+</head>
+<body>
+  <h1>Standalone morph → skin directional shadow opt-in fixture</h1>
+  <p>A generated animated OPAQUE GLB uses one current-frame morph→skin pose, one PNT validity gate and one model transform for both the existing directional depth map and a color pass in a shared encoder. An invalid morph suppresses both draws and leaves depth clear. GPU readbacks are setup-only. This is a planner/bridge fixture, not viewer integration; unsupported dynamic or non-OPAQUE casters explicitly disable the opt-in plan instead of using stale shadow geometry.</p>
+  <pre id="result">Running morph-skin directional shadow checks…</pre>
+  <script type="module" src="./terra-gltf-morph-skin-pnt-directional-shadow.browser.ts"></script>
+</body>
+</html>

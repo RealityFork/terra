@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GPU particle compaction prototype</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #090f19; color: #e2ebf6; }
+    body { max-width: 900px; margin: 32px auto; padding: 0 22px; }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    p { color: #adbed3; }
+    #status { white-space: pre-wrap; font: 13px/1.6 ui-monospace, monospace; padding: 16px; border: 1px solid #30445d; border-radius: 9px; background: #111b29; }
+    code { color: #d4c5ff; }
+    .note { color: #edc980; }
+  </style>
+</head>
+<body>
+  <h1>GPU active-slot compaction → indirect draw args</h1>
+  <p>This isolated harness compacts the <code>isActive</code> flag from each 48-byte particle record into a bounded array of slot indices. A final compute dispatch writes non-indexed quad arguments (<code>vertexCount = 6</code>, <code>instanceCount = active count</code>).</p>
+  <pre id="status">Requesting WebGPU…</pre>
+  <p class="note">Four setup-only fixtures read back the compacted index list and indirect arguments: empty, partial, full, then empty again to verify counter reset. The compactor has no CPU readback in its runtime API. Atomic append ordering is unspecified. This prototype makes no performance claim and is not integrated into the viewer.</p>
+  <script type="module">
+    import { runTerraParticleCompactionBrowserTest } from './terra-particle-compaction.browser.ts';
+
+    (async () => {
+      const status = document.querySelector('#status');
+      let device;
+      try {
+        if (!navigator.gpu) {
+          status.textContent = 'SKIP: WebGPU is unavailable.';
+          return;
+        }
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) {
+          status.textContent = 'SKIP: no WebGPU adapter is available.';
+          return;
+        }
+        device = await adapter.requestDevice();
+        const report = await runTerraParticleCompactionBrowserTest(device);
+        status.textContent = 'GPU FIXTURES: PASS'
+          + '\ncapacity: ' + report.capacity
+          + '\nactive counts: ' + report.fixtureCounts.join(', ')
+          + '\nsetup-only readbacks: ' + report.setupReadbacks
+          + '\nruntime readbacks: ' + report.runtimeReadbacks
+          + '\nindirect args reset, compacted slot membership and instance count verified';
+      } catch (error) {
+        status.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        console.error(error);
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

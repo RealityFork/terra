@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selected GLB patch GI controller GPU fixture</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #10151e; color: #e9edf4; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; border: 1px solid #354154; border-radius: 8px; background: #161e2b; }
+    [data-state="pass"] { border-color: #3c9d74; }
+    [data-state="fail"] { border-color: #c45151; color: #ffb9b9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Selected GLB patch GI controller GPU fixture</h1>
+    <p>Runs one bounded selected-scene snapshot through GPU one-bounce solve, temporal accumulation, blocker-aware spatial filtering, and world-space surface interpolation. Checks CPU parity and a second source-free frame that must remain exact black. GPU execution is pending in environments without an available WebGPU adapter. This is a data-path fixture, not a viewer integration or a quality/performance claim.</p>
+    <pre id="status" data-state="running">Running WebGPU fixture…</pre>
+  </main>
+  <script type="module" src="./terra-patch-gi-glb-controller-gpu.browser.ts"></script>
+</body>
+</html>

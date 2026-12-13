@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hi-Z indirect GPU diagnostics fixture</title>
+  <style>
+    body { max-width: 850px; margin: 28px auto; padding: 0 18px; color: #e6edf3; background: #10151c; font: 15px/1.5 system-ui, sans-serif; }
+    pre { padding: 16px; background: #1b222c; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Hi-Z indirect GPU diagnostics fixture</h1>
+  <p>This fixture runs the production Hi-Z indirect filter, records three actual indexed-indirect draws, and asynchronously reads back the generated arguments. Expected diagnostics: 2 visible clusters, 1 culled cluster, 5 submitted triangles.</p>
+  <pre id="result">Starting GPU fixture…</pre>
+  <script type="module" src="./terra-viewer-hiz-gpu-diagnostics.browser.ts"></script>
+</body>
+</html>

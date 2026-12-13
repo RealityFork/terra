@@ -1,0 +1,40 @@
+name: Agent instructions or API lookup
+description: Report a failing prompt, recipe, skill or API example.
+body:
+  - type: markdown
+    attributes:
+      value: "Remove keys, personal details and workstation paths. For a security concern follow SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Terra version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Minimal prompt
+      description: "Remove private context and project details."
+    validations:
+      required: true
+  - type: textarea
+    id: guide
+    attributes:
+      label: Instructions and API
+      description: "Which skill, recipe or API did the agent use? Mention whether it ran in a checkout or an installed app."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: "What task should succeed?"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed behavior
+      description: "What did the agent do? Include a short sanitized error if helpful."
+    validations:
+      required: true

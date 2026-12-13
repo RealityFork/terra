@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "layers": [
+    {
+      "shape": "ground",
+      "frames": [
+        "energy.ring-thin"
+      ],
+      "duration": 0.8,
+      "size": [
+        1.6,
+        1.6,
+        1
+      ],
+      "offset": [
+        0,
+        0.1,
+        0
+      ],
+      "velocity": [
+        0,
+        1.8,
+        0
+      ],
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.08,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1.44
+        ]
+      ]
+    },
+    {
+      "shape": "ground",
+      "frames": [
+        "energy.ring-thin"
+      ],
+      "duration": 0.7,
+      "delay": 0.1,
+      "size": [
+        1.6,
+        1.6,
+        1
+      ],
+      "offset": [
+        0,
+        0.1,
+        0
+      ],
+      "velocity": [
+        0,
+        1.8,
+        0
+      ],
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.08,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1.44
+        ]
+      ],
+      "tint": [
+        1,
+        1,
+        1,
+        0.72
+      ]
+    },
+    {
+      "shape": "cylinder",
+      "frames": [
+        "upgrade.aura"
+      ],
+      "duration": 0.8,
+      "size": [
+        0.94,
+        1.8,
+        0.94
+      ],
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "velocity": [
+        0,
+        1.42,
+        0
+      ],
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.08,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tint": [
+        1,
+        1,
+        1,
+        0.24
+      ]
+    },
+    {
+      "shape": "billboard",
+      "frames": [
+        "energy.glint-four"
+      ],
+      "duration": 0.8,
+      "size": [
+        0.35,
+        0.35,
+        1
+      ],
+      "count": 4,
+      "offset": [
+        0,
+        0.28,
+        0
+      ],
+      "velocity": [
+        0,
+        3.45,
+        0
+      ],
+      "orbit": {
+        "radius": 0.8,
+        "radiansPerSecond": 1
+      },
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.08,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "tint": [
+        1,
+        1,
+        1,
+        0.85
+      ]
+    },
+    {
+      "shape": "billboard",
+      "frames": [
+        "energy.glow-tight"
+      ],
+      "duration": 0.8,
+      "size": [
+        0.21,
+        0.21,
+        1
+      ],
+      "count": 8,
+      "offset": [
+        0,
+        0.46,
+        0
+      ],
+      "velocity": [
+        0,
+        3.45,
+        0
+      ],
+      "orbit": {
+        "radius": 0.87,
+        "radiansPerSecond": 1.1
+      },
+      "opacity": [
+        [
+          0,
+          0
+        ],
+        [
+          0.08,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "scale": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "tint": [
+        1,
+        1,
+        1,
+        0.85
+      ]
+    }
+  ]
+}

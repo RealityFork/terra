@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terra SSAO GPU test</title>
+  <style>
+    body { margin: 24px; color: #dbe5ef; background: #111923; font: 14px system-ui, sans-serif; }
+    canvas { width: 320px; height: 240px; image-rendering: pixelated; border: 1px solid #526274; }
+    pre { white-space: pre-wrap; background: #1a2633; padding: 14px; max-width: 760px; }
+  </style>
+</head>
+<body>
+  <h1>Terra SSAO compute/readback fixture</h1>
+  <p>Numeric GPU/CPU check on a deterministic synthetic depth/normal buffer. This is a screen-space AO prototype, not GI.</p>
+  <canvas id="ssao-canvas" width="32" height="24"></canvas>
+  <pre id="ssao-result">Running WebGPU SSAO fixture…</pre>
+  <script type="module" src="/tests/support/terra/ssao-browser-test.ts"></script>
+</body>
+</html>

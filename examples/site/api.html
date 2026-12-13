@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="../gallery/mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./api.css">
+  <title>Terra · API index</title>
+  <meta name="description" content="Search the same Terra TypeScript API index used by coding agents. Find public imports, signatures, declaration locations and examples.">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./" aria-label="Terra home"><img src="../gallery/mark.svg" alt="" width="34" height="30">Terra</a>
+    <nav aria-label="Main">
+      <a href="./#start">Quickstart</a>
+      <a href="./gallery/">Gallery</a>
+      <a href="./api.html" aria-current="page">API index</a>
+      <a class="github" href="__GITHUB__">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="wrap api">
+    <p class="eyebrow">Agent kit / __VERSION__</p>
+    <h1>API index</h1>
+    <p class="muted">Search the same index your agent uses. <a id="raw" download="api.json">Download JSON ↓</a></p>
+    <form role="search">
+      <input type="search" autocomplete="off" id="query" placeholder="Search a type, function or member" aria-label="Search a type, function or member">
+      <select id="entry" aria-label="Public entry point"><option value="">All entry points</option></select>
+    </form>
+    <div class="explorer">
+      <section aria-label="API matches">
+        <p id="count" aria-live="polite">Loading index…</p>
+        <div id="matches"></div>
+        <button id="more" hidden>Show more ↓</button>
+      </section>
+      <article id="details" hidden>
+        <span class="eyebrow" id="kind"></span>
+        <h2 id="symbol"></h2>
+        <p id="summary"></p>
+        <pre id="signature"></pre>
+        <h3>Public imports</h3>
+        <pre id="imports"></pre>
+        <h3>Declaration in the package</h3>
+        <code id="file"></code>
+        <div id="examples"></div>
+        <h3>Look up in the Terra checkout</h3>
+        <div class="command"><pre id="lookup"></pre><button class="copy" data-copy="lookup">Copy</button></div>
+      </article>
+    </div>
+    <noscript>Enable JavaScript to search, or open dist/agent-kit/api.json in the built Terra package.</noscript>
+  </main>
+  <footer class="wrap">
+    <a href="./">Terra</a><span>__VERSION__</span>
+    <a href="./gallery/credits.html">Demo credits</a>
+    <a href="__GITHUB__">GitHub ↗</a>
+  </footer>
+  <script type="module" src="./api.ts"></script>
+</body>
+</html>

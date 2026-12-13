@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewer skinning vertex layout GPU regression</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 820px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Viewer skinned vertex layout GPU regression</h1>
+  <p>This fixture runs the generated skinned GLB through the indirect position/normal deformation buffers, packs distinct fixture-only TANGENT and COLOR_0 channels with the production geometry packer, then renders with the production skinned vertex-layout and primitive-state helpers plus the production viewer vertex shader. It reads back the expected COLOR_0 pixel and then applies a valid negative-determinant joint pose; the reflected quad must retain valid indirect arguments and rasterize with the production no-cull skin policy.</p>
+  <p>The current skinned GLB importer rejects source COLOR_0 and TANGENT, so this is a raster layout regression with fixture-only attribute injection, not importer coverage or full viewer integration. Browser WebGPU support is required.</p>
+  <pre id="result" data-status="running">Running viewer skinning vertex layout check…</pre>
+  <script type="module">
+    import { runViewerSkinningVertexLayoutBrowserTest } from './terra-viewer-skinning-vertex-layout.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      if (!(result instanceof HTMLElement)) throw new Error('Missing #result status element');
+      try {
+        result.textContent = await runViewerSkinningVertexLayoutBrowserTest();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

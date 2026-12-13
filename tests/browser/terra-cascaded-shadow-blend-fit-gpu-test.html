@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra fitted CSM blend GPU fixture</title>
+</head>
+<body>
+  <h1>Terra fitted CSM blend GPU fixture</h1>
+  <p>This numerical fixture uses overlap-expanded receiver slices from the CPU fitter, renders actual caster geometry into real CSM depth maps using those matrices, and derives receiver clip positions from world-space probes through the same fits. Both maps must cover each probe across the transition band; readback checks the generated blend shader against the expected shadow-to-lit progression. It does not modify the viewer and makes no performance or visual-quality claim.</p>
+  <pre id="result">Starting…</pre>
+  <script type="module" src="/tests/terra-cascaded-shadow-blend-fit-gpu.browser.ts"></script>
+</body>
+</html>

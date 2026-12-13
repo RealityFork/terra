@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terra GLB mixed PBR/unlit weighted OIT demo</title>
+  <style>
+    body { margin: 1.5rem; color: #e8edf2; background: #10151b; font: 15px system-ui, sans-serif; }
+    canvas { width: min(70vh, 640px); height: min(70vh, 640px); image-rendering: pixelated; border: 1px solid #52606d; }
+    pre { max-width: 1000px; overflow: auto; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Generated GLB · mixed PBR and unlit · weighted blended OIT</h1>
+  <p>An embedded GLB is parsed into one OPAQUE backdrop, one KHR_materials_unlit BLEND primitive, and one PBR BLEND primitive. Both transparent paths combine baseColorFactor, embedded sRGB texture RGBA, and normalized COLOR_0. The fixture checks reversed draw order and independent response to opposite light directions. WBOIT is approximate; this demonstrates routing and alpha inputs, not physical accuracy or performance.</p>
+  <canvas id="output" width="96" height="96"></canvas>
+  <pre id="result">Starting WebGPU render…</pre>
+  <script type="module" src="./terra-weighted-blended-oit-gltf.browser.ts"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terra directional shadow demo</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.4 system-ui, sans-serif; background: #0b1019; color: #e8edf5; }
+    body { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 290px; min-height: 100vh; }
+    canvas { width: 100%; height: 100vh; display: block; background: #111b2b; }
+    aside { padding: 22px; display: grid; align-content: start; gap: 18px; background: #121a27; }
+    h1 { font-size: 20px; margin: 0; }
+    label { display: grid; gap: 6px; }
+    input { width: 100%; }
+    output, #status { color: #a8bdd7; }
+    #status { min-height: 3em; }
+    @media (max-width: 760px) { body { grid-template-columns: 1fr; } canvas { height: 68vh; } }
+  </style>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <aside>
+    <h1>Directional shadow map</h1>
+    <p>A moving block casts a directional shadow onto the floor. The map updates each frame; no CPU readback is used.</p>
+    <label>Light azimuth <output id="azimuth-value">35°</output>
+      <input id="azimuth" type="range" min="-180" max="180" value="35">
+    </label>
+    <label>Light elevation <output id="elevation-value">48°</output>
+      <input id="elevation" type="range" min="15" max="80" value="48">
+    </label>
+    <label>Receiver bias <output id="bias-value">0.0020</output>
+      <input id="bias" type="range" min="0" max="0.01" step="0.0001" value="0.002">
+    </label>
+    <div id="status">Requesting WebGPU…</div>
+  </aside>
+  <script type="module" src="./terra-directional-shadow-demo.ts"></script>
+</body>
+</html>

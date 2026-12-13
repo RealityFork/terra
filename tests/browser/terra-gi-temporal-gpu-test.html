@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra temporal accumulation GPU fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #10141b; color: #e5edf7; }
+    body { max-width: 920px; margin: 32px auto; padding: 0 20px; }
+    main { padding: 24px; border: 1px solid #344154; border-radius: 12px; background: #171e29; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; background: #0b0f15; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Temporal radiance accumulation GPU fixture</h1>
+    <p>This fixture compares the GPU compute pass with the CPU reference for static history, depth/normal disocclusion, caller-provided camera-motion reprojection, and out-of-bounds UVs. It reads output back only for this fixture.</p>
+    <p id="temporal-gpu-status" role="status">Starting WebGPU fixture…</p>
+    <pre id="temporal-gpu-details"></pre>
+    <p>The runtime helper only encodes the pass and does not submit or read back GPU data. No GI or ambient-light quality claim is made.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/gi-temporal-accumulation-gpu-browser-test.ts"></script>
+</body>
+</html>

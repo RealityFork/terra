@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Integrated PNT parity producer and draw gate GPU test</title>
+    <style>
+      body { background: #111827; color: #e5e7eb; font: 14px system-ui, sans-serif; margin: 2rem; }
+      main { max-width: 58rem; }
+      #status { padding: 1rem; background: #1f2937; border-radius: .5rem; white-space: pre-wrap; }
+      p { line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Integrated PNT parity producer and draw gate GPU test</h1>
+      <p>One instance runs positive → mirrored negative → positive recovery through the same encoder, with the parity producer feeding the primitive-wide gate before backface-culled CCW/CW indirect draws. Separate mixed-parity and singular blends must suppress both commands and leave the render target clear. Pixel and indirect-argument readbacks are setup-only.</p>
+      <p>Standalone adapter only: it computes per-vertex weighted-matrix parity, not skinned positions/normals/tangents, and is not wired to the viewer or production PNT outputs. A caller must provide the same current pose to the production deformer and this adapter, and preserve same-encoder ordering.</p>
+      <div id="status">Loading…</div>
+      <script type="module" src="/tests/terra-gltf-skinning-pnt-parity-instance.browser.ts"></script>
+    </main>
+  </body>
+</html>

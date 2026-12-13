@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra static renderer IOR + specular GPU fixture</title>
+  <style>
+    body { margin: 16px; font: 14px system-ui, sans-serif; background: #17191f; color: #eceef4; }
+    canvas { display: block; width: 256px; height: 256px; background: #222; }
+    #result { white-space: pre-wrap; margin-top: 12px; }
+    #result[data-state="pass"] { color: #8fe3a2; }
+    #result[data-state="fail"] { color: #ff8c8c; }
+  </style>
+</head>
+<body>
+  <h1>Static renderer IOR + specular GPU fixture</h1>
+  <canvas id="canvas" width="256" height="256"></canvas>
+  <pre id="result" data-state="running">Running production GLB material route...</pre>
+  <script type="module" src="/tests/terra-static-glb-renderer-ior-specular-gpu.browser.ts"></script>
+</body>
+</html>

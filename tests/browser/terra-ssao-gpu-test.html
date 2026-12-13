@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra SSAO GPU helper test</title>
+  <style>
+    body { margin: 24px; color: #dbe5ef; background: #111923; font: 14px system-ui, sans-serif; }
+    canvas { width: 320px; height: 240px; border: 1px solid #526274; }
+    pre { white-space: pre-wrap; background: #1a2633; padding: 14px; max-width: 860px; }
+  </style>
+</head>
+<body>
+  <h1>Terra SSAO reusable GPU helper test</h1>
+  <p>This fixture calls the reusable helper API, then checks its GPU output against the CPU reference for perspective and orthographic buffers.</p>
+  <canvas id="ssao-canvas" width="32" height="24"></canvas>
+  <pre id="ssao-result" data-status="running">Running WebGPU SSAO helper fixture…</pre>
+  <script type="module">
+    import { runSsaoGpuHelperFixture } from '/tests/support/terra/ssao-gpu-browser-test.ts';
+    const result = document.querySelector('#ssao-result');
+    const canvas = document.querySelector('#ssao-canvas');
+    (async () => {
+    try {
+      await runSsaoGpuHelperFixture(result, canvas);
+      result.dataset.status = 'passed';
+    } catch (error) {
+      result.textContent = 'FAIL ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    }
+    })();
+  </script>
+</body>
+</html>

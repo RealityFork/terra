@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skinned PNT normal-map GLB sample decode check</title>
+    <style>
+      body { margin: 2rem; color: #e8edf4; background: #111820; font: 15px/1.5 system-ui, sans-serif; }
+      main { max-width: 56rem; margin: 0 auto; }
+      #status { padding: .75rem 1rem; border: 1px solid #526273; border-radius: .5rem; }
+      #status[data-result="pass"] { color: #9df0b0; border-color: #32834a; }
+      #status[data-result="fail"] { color: #ffaaa0; border-color: #a43f37; }
+      pre { padding: 1rem; overflow: auto; background: #080c10; border-radius: .5rem; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Skinned PNT normal-map GLB sample</h1>
+      <p>This browser smoke decodes the embedded 1×1 tangent-space normal PNG through the glTF image resolver. It does not render or claim viewer integration.</p>
+      <p id="status" data-result="running">Running browser image decode check…</p>
+      <pre id="details"></pre>
+    </main>
+    <script type="module" src="./terra-gltf-skinning-pnt-normal-map-sample.browser.ts"></script>
+  </body>
+</html>

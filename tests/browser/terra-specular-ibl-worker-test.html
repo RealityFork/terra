@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra specular IBL CPU worker test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; }
+    pre { min-height: 140px; white-space: pre-wrap; background: #1a222d; padding: 12px; }
+    p { max-width: 760px; color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Specular IBL CPU worker smoke test</h1>
+    <p>This page tests a real module Worker running the existing CPU GGX prefilter and DFG LUT implementation, bounded preflight, result transfer, and cancellation. It does not use WebGPU and does not claim GPU prefiltering or production performance.</p>
+    <pre id="worker-status">Starting real Worker checks…</pre>
+  </main>
+  <script type="module" src="/tests/support/terra/specular-ibl-worker-browser-test.ts"></script>
+</body>
+</html>

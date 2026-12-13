@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra viewer CSM pipeline group GPU fixture</title>
+</head>
+<body>
+  <h1>Terra viewer CSM pipeline group GPU fixture</h1>
+  <p>Compiles the production CSM viewer shader and explicit four-group layout for box9/cross5 hard split and box9/cross5 overlap (0.5) across all four static material/sidedness pipeline variants. It checks atomic pipeline-group publication, controller fraction synchronization and fallback after an injected validation failure. No scene rendering or visual-quality claim.</p>
+  <pre id="result">Starting…</pre>
+  <script type="module" src="/tests/terra-viewer-csm-pipeline-gpu.browser.ts"></script>
+</body>
+</html>

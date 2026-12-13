@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hi-Z GLB occlusion demo GPU fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 920px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.5rem; }
+    p { color: #bdc8d5; }
+    #result { border: 1px solid #465568; border-radius: 7px; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Current depth → Hi-Z → GLB indexed indirect raster</h1>
+    <p>This imports the self-authored scene with a red occluder, a green target behind it, and two blue side instances. The same imported GLB meshes render both the current-frame opaque depth prepass and the material-colored indirect pass.</p>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+    <p><strong>Expected:</strong> 3 visible commands and 1 occluded command; the red occluder and two blue targets rasterize, while the green target contributes no pixels.</p>
+    <p><strong>Limits:</strong> generated static OPAQUE geometry, fixed camera, baseColorFactor-only color shader. This does not test viewer integration, arbitrary assets/cameras, MASK/BLEND, deformation, shadows/SSAO, or performance.</p>
+  </main>
+  <script type="module">
+    import { runViewerHiZOcclusionDemoGpuFixture } from '/tests/terra-viewer-hiz-occlusion-demo-gpu.browser.ts';
+    const result = document.querySelector('#result');
+    (async () => {
+      let device;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        device = await adapter.requestDevice();
+        await runViewerHiZOcclusionDemoGpuFixture(device, result);
+      } catch (error) {
+        result.dataset.state = 'fail';
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

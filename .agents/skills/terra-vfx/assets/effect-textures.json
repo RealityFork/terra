@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "generator": "ImageGen",
+  "alpha": "straight",
+  "textures": {
+    "upgrade.aura": {
+      "image": "upgrade-aura.png",
+      "width": 1536,
+      "height": 170,
+      "wrapX": true
+    },
+    "fireball.impact": {
+      "image": "fireball-impact.png",
+      "width": 768,
+      "height": 768,
+      "columns": 3,
+      "rows": 3,
+      "frames": 9,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "order": "row-major"
+    }
+  }
+}

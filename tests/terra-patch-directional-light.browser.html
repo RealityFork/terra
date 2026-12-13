@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Directional patch-light GPU fixture</title>
+  <style>
+    body { max-width: 880px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Directional patch-light GPU fixture</h1>
+  <p>Compares a standalone direct Lambertian directional-light compute pass against its CPU oracle for visible, triangle-occluded, back-facing, angled-normal, maximum-coordinate-span, and origin-epsilon cases.</p>
+  <p>This helper computes only a direct lighting term. It does not implement indirect light, a complete GI solver, or denoising. GPU readback occurs only in this explicit fixture.</p>
+  <pre id="result" data-status="running">Running WebGPU direct-light checks…</pre>
+  <script type="module">
+    import { runTerraDirectionalPatchLightBrowserFixture } from './terra-patch-directional-light.browser.ts';
+    const result = document.querySelector('#result');
+    let timeoutId;
+    const run = runTerraDirectionalPatchLightBrowserFixture();
+    const timeout = new Promise((_, reject) => {
+      timeoutId = window.setTimeout(() => reject(new Error('Timed out after 30s')), 30000);
+    });
+    Promise.race([run, timeout]).then((message) => {
+      window.clearTimeout(timeoutId);
+      result.textContent = message;
+      result.dataset.status = 'passed';
+    }).catch((error) => {
+      window.clearTimeout(timeoutId);
+      result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

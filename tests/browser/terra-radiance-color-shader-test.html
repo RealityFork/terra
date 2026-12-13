@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra Radiance color shader GPU probe</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 960px; margin: auto; }
+    pre { min-height: 240px; white-space: pre-wrap; background: #1a222d; padding: 12px; border: 1px solid #394658; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Radiance RGB color conversion GPU probe</h1>
+    <p>The page extracts the production WGSL color-matrix function, compares its signed linear-sRGB result with the CPU converter, and checks direct plus emissive addition before the final linear clamp.</p>
+    <pre id="result">Running Radiance color probe…</pre>
+    <p>Cases include the out-of-gamut Radiance green primary, a direct-red contribution that partially offsets its negative sRGB red, signed input, and HDR values above one. This probe stops before tone mapping and is not a viewer pipeline or performance test.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/radiance-color-shader-browser-test.ts"></script>
+</body>
+</html>

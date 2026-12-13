@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terra ImageBitmap Texture Browser Test</title>
+    <style>
+      body { margin: 2rem; background: #10141d; color: #e7ecf3; font: 15px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 1.25rem; }
+      pre { padding: 1rem; border: 1px solid #394458; border-radius: 8px; background: #171e2b; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Terra ImageBitmap Texture Browser Test</h1>
+    <p>Renders uploaded sRGB and linear textures through a shader and compares GPU readback to known sRGB canvas bytes.</p>
+    <pre id="results">Running WebGPU texture checks…\n</pre>
+    <script type="module" src="/tests/support/terra/texture-browser-test.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public normal-map UV1 GPU check</title></head>
+<body><h1>Public normal-map UV1 GPU check</h1>
+<p>Runs a small real renderer fixture with differing UV0/UV1, a UV0 equivalence control,
+and UV selection/texture-transform negative controls. Occlusion UV1 is admitted, but this
+renderer has no diffuse IBL; matching direct-light output does not validate AO sampling.
+Captures are browser canvas PNGs after queue fences, not direct GPU texture readback.
+One camera and a synthetic normal texture do not establish broad material compatibility.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="128" height="128" style="width:128px;height:128px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-normal-uv1.browser.ts"></script>
+</body></html>

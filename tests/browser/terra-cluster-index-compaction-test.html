@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra GPU index compaction test</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 2rem; background: #101820; color: #e9f1f7; }
+    h1 { font-size: 1.3rem; }
+    pre { white-space: pre-wrap; background: #172630; padding: 1rem; border-radius: 8px; min-height: 8rem; }
+    .note { color: #b4c4ce; max-width: 70rem; }
+  </style>
+</head>
+<body>
+  <h1>GPU cluster culling + compact indexed indirect draw</h1>
+  <p class="note">Standalone validation fixture comparing the baseline serial-per-cluster copy and experimental 64-lane workgroup copy. Both are checked against CPU-selected ranges for zero, all, and partial visibility. A 2,048-cluster stress run uses mixed 3/6/384-index ranges and repeated frusta. Test-only undersized buffers probe fail-closed overflow; both public APIs require full-source capacity. Atomic cluster output order is intentionally unspecified.</p>
+  <pre id="result">Running WebGPU fixture…</pre>
+  <script type="module" src="/tests/support/terra/cluster-index-compaction-browser-test.ts"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,"><title>The Light of Terra</title><link rel="stylesheet" href="./labs/stage.css">
+  <link rel="stylesheet" href="./exhibit-shell.css">
+  <style>
+    #light-scene[hidden], .embedded .title { display:none; }
+    .embedded.immersive .light-controls { position:fixed; top:4px; left:12px; right:12px; z-index:6; }
+    .stage { background: #09090b; }
+    .light-controls { order:-1; margin-bottom:12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .viewport { display:flex; flex-direction:column; }
+    .light-controls audio { width: min(380px, 100%); height: 34px; }
+    .track-title { margin-left: 6px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="mast"><a href="./" target="_parent">Terra</a><nav aria-label="Example navigation"><a target="_blank" rel="noopener" href="./?source=light">View source</a><a data-gallery-return href="./#card-light" target="_parent">Demo gallery</a></nav></header>
+  <header class="title"><h1>The Light of Terra</h1><p>A fly-through of the GPU particle cloud.</p></header>
+  <figure class="viewport">
+    <div class="stage" style="background: #101114 url(/previews/light.webp) center / cover">
+      <iframe hidden id="light-scene" title="The Light of Terra"></iframe>
+      <output id="status" role="status" hidden></output>
+    </div>
+    <div class="light-controls" role="group" aria-label="Playback mode">
+      <button id="interactive" aria-pressed="false">Steer the camera</button>
+      <button id="soundtrack" aria-pressed="false">Play soundtrack</button>
+      <label>Particle budget <select id="quality"></select></label>
+      <span class="track-title" id="track" hidden>Neuroglitch Protocol</span>
+      <audio id="audio" controls hidden preload="none" aria-label="Neuroglitch Protocol"></audio>
+    </div>
+    <figcaption id="light-caption">Steer the camera yourself or let Neuroglitch Protocol conduct the flight.</figcaption>
+  </figure>
+</main>
+<script type="module" src="./labs/light/the-light.ts"></script>
+<script type="module" src="./exhibit-shell.ts"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local glTF file resolver browser test</title>
+  <style>
+    body { background: #111827; color: #e5e7eb; font: 14px/1.5 system-ui, sans-serif; margin: 2rem; }
+    h1 { font-size: 1.25rem; }
+    #status { padding: .75rem; border-radius: .5rem; background: #374151; }
+    #status[data-result="pass"] { background: #14532d; }
+    #status[data-result="fail"] { background: #7f1d1d; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Local .gltf resolver</h1>
+  <p>This fixture creates a local .gltf package in memory and decodes its external PNG through the browser image decoder.</p>
+  <div id="status" data-result="running">Running…</div>
+  <pre id="details"></pre>
+  <script type="module" src="/tests/support/terra/gltf-local-files-browser-test.ts"></script>
+</body>
+</html>

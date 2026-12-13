@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra static renderer multi-light GI GPU fixture</title>
+  <style>
+    body { margin: 20px; color: #ddd; background: #17191d; font: 14px system-ui, sans-serif; }
+    canvas { display: block; width: 256px; height: 192px; border: 1px solid #4a4d53; }
+    #result { margin: 12px 0; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #8de3a1; }
+    #result[data-state="fail"] { color: #ff8585; }
+  </style>
+</head>
+<body>
+  <h1>Terra static renderer multi-light GI GPU fixture</h1>
+  <p>Runs the public static renderer's opt-in one-bounce path with no light, an out-of-cone spot, an in-cone spot, and a mixed directional/spot list. It checks readback changes; it is not a performance or image-quality claim.</p>
+  <div id="result" data-state="running">Running…</div>
+  <canvas id="canvas" width="256" height="192"></canvas>
+  <script type="module" src="./terra-static-glb-renderer-multilight-gpu.browser.ts"></script>
+</body>
+</html>

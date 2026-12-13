@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GPU timestamp query browser harness</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #0a1019; color: #dbe8f6; }
+    body { max-width: 900px; margin: 30px auto; padding: 0 22px 36px; }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    p { color: #adbdcf; }
+    .panel { padding: 16px; border: 1px solid #29394e; border-radius: 10px; background: #111b29; }
+    #result { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, monospace; color: #a8e7c5; }
+    [data-status="failed"] { color: #ff9c9c; }
+    [data-status="skipped"] { color: #f1cc82; }
+    button { color: #e7f1ff; background: #263b55; border: 1px solid #3c5878; border-radius: 7px; padding: 8px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>GPU timestamp query correctness harness</h1>
+  <p>Negotiates <code>timestamp-query</code> with the adapter and device, runs two small real compute passes per batch, resolves query data, and waits for asynchronous map readback. It repeats the batch, checks pass order and finite non-negative durations, then disposes resources. Zero duration is valid where timestamp precision coalesces very short passes.</p>
+  <p>This reports GPU timestamp deltas in nanoseconds. It does not measure CPU frame time, frame FPS, presentation latency, or performance improvement. If the adapter does not expose the optional feature, the positive timestamp check is reported as SKIP while the unavailable fallback is still verified.</p>
+  <section class="panel">
+    <pre id="result" data-status="running">Running WebGPU timestamp harness…</pre>
+  </section>
+  <script type="module">
+    import { runBrowserGpuTimingHarness } from './terra-gpu-timing.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        const report = await runBrowserGpuTimingHarness();
+        result.textContent = report.lines.join('\n');
+        result.dataset.status = report.status;
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

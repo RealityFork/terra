@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewer skin pose + GPU deformer readback</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 760px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Viewer skin pose palette and GPU deformer</h1>
+  <p>This fixture updates a joint twice, checks the helper's mesh-relative matrix palette, dispatches the existing WebGPU deformer, and compares mapped positions/normals with fixed numeric expectations.</p>
+  <p>Scope: three test vertices, one joint, one JOINTS_0/WEIGHTS_0 set, POSITION/NORMAL compute skinning, and explicit readback. This is not viewer integration or a full glTF asset rendering test. GPU support and numerical envelope still depend on the browser/device.</p>
+  <pre id="result" data-status="running">Running WebGPU skin pose readback check…</pre>
+  <script type="module">
+    import { runViewerSkinPoseGpuReadbackTest } from './terra-viewer-skinning-pose-gpu.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        result.textContent = await runViewerSkinPoseGpuReadbackTest();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

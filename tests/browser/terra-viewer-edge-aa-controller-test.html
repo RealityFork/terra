@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra viewer edge AA controller GPU fixture</title>
+  <style>
+    body { max-width: 900px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; background: #11151b; color: #e6edf5; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Viewer edge AA controller GPU fixture</h1>
+  <p>Runs the production tone-map WGSL into the controller-selected target, then optionally records the production texture edge-AA pass into a canvas-like RGBA8 target. Fixture-only GPU readback is checked against an independent CPU tone-map/AA oracle for enable, disable, pending-resize fallback, resized disable and re-enable. This isolates controller/resource ordering; it does not exercise the GLB viewer or establish image quality/performance.</p>
+  <pre id="result">Waiting for WebGPU…</pre>
+  <script type="module">
+    import { runViewerEdgeAaControllerBrowserFixture } from '/tests/support/terra/viewer-edge-aa-controller-browser-test.ts';
+    const status = document.querySelector('#result');
+    try {
+      status.textContent = await runViewerEdgeAaControllerBrowserFixture();
+      status.dataset.state = 'pass';
+    } catch (error) {
+      status.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      status.dataset.state = 'fail';
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

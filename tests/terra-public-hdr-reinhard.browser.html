@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Public HDR Reinhard numeric check</title></head>
+<body><h1>Public HDR Reinhard numeric check</h1>
+<p>Real public renderer with two instances of one OPAQUE emissive triangle. Linear RGB [1,2,4] comes from glTF emissive factor [0.25,0.5,1] × strength 4.
+Exposure is 1. Canvas PNG center pixels are compared with an independently calculated Reinhard and sRGB oracle and an SDR clamp control.
+This does not test an HDR display, animation, shadows, GI or general image quality.</p>
+<button id="run" type="button">Run HDR check</button><canvas id="canvas" width="256" height="256" style="width:256px;height:256px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre><script type="module" src="./terra-public-hdr-reinhard.browser.ts"></script></body></html>

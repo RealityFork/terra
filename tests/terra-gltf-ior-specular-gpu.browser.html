@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra KHR_materials_ior + specular GPU fixture</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; background: #10141b; color: #e4ebf4; }
+    h1 { font-size: 1.35rem; }
+    #status { white-space: pre-wrap; padding: 1rem; border: 1px solid #425066; border-radius: 8px; }
+    .note { max-width: 82ch; color: #b7c2d1; }
+  </style>
+</head>
+<body>
+  <h1>KHR_materials_ior + KHR_materials_specular GPU fixture</h1>
+  <p class="note">Parses a generated real GLB and probes the standalone direct PBR ABI with a WebGPU compute pass. Checks Khronos combined dielectric F0/F90, Fresnel interpolation, diffuse energy weight and an unchanged metallic Fresnel branch. No viewer/renderer, texture sampling, IBL, transparency, shadows or deformation integration is claimed.</p>
+  <pre id="status">Running…</pre>
+  <script type="module">
+    void (async () => {
+      const status = document.querySelector('#status');
+      try {
+        const { runGltfIorSpecularGpuFixture } = await import('/tests/terra-gltf-ior-specular-gpu.browser.ts');
+        const result = await runGltfIorSpecularGpuFixture();
+        status.textContent = result;
+        status.dataset.result = 'pass';
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.stack || error.message : String(error);
+        status.dataset.result = 'fail';
+      }
+    })();
+  </script>
+</body>
+</html>

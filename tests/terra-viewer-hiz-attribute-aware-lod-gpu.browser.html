@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hi-Z with per-instance attribute-aware LOD GPU fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 960px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.5rem; }
+    p { color: #bdc8d5; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Per-instance LOD → current-frame Hi-Z → indirect raster</h1>
+    <p>This browser fixture imports a generated two-instance GLB with two material primitives, prepares attribute-aware LOD levels, selects distinct levels from actual per-instance camera transforms, then creates cluster bounds and indirect index data from those selected meshes.</p>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+    <p><strong>Checks:</strong> selected LOD geometry is first rendered directly as a reference. A no-occluder Hi-Z frame must keep every selected cluster visible and match those reference pixels. A second fresh-depth frame adds a synthetic near occluder and must cull only the near instance while retaining the far instance's selected geometry.</p>
+    <p><strong>Limits:</strong> one self-authored static OPAQUE GLB, two instances, two material primitives, one preset perspective camera, synthetic occluder. This is not viewer integration, broad asset coverage, proof for arbitrary scenes, or a performance measurement. Viewer LOD/Hi-Z gates remain unchanged.</p>
+  </main>
+  <script type="module">
+    import { runViewerHiZAttributeAwareLodGpuFixture } from '/tests/terra-viewer-hiz-attribute-aware-lod-gpu.browser.ts';
+    const result = document.querySelector('#result');
+    (async () => {
+      let device;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        device = await adapter.requestDevice();
+        await runViewerHiZAttributeAwareLodGpuFixture(device, result);
+      } catch (error) {
+        result.dataset.state = 'fail';
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

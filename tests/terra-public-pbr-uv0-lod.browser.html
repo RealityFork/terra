@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public PBR UV0 LOD GPU check</title></head>
+<body><h1>Public PBR UV0 LOD GPU check</h1>
+<p>Compares a small static OPAQUE scene with normal/occlusion UV0 transforms on direct,
+legacy GPU LOD and compact GPU LOD paths. Requires nonzero source and reduced indirect
+commands, matching legacy/compact counts and RGB, and a direct normal-transform negative
+control. Direct-to-LOD RGB differences are reported, not judged as quality. Occlusion
+sampling is not validated: this renderer has no diffuse IBL. Hi-Z occlusion is disabled.
+Canvas PNG captures are taken after queue fences; this is not direct texture readback.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="256" height="256" style="width:256px;height:256px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-pbr-uv0-lod.browser.ts"></script>
+</body></html>

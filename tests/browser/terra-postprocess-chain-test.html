@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GPU postprocess chain fixture</title>
+  <style>
+    body { max-width: 960px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; }
+    .views { display: flex; gap: 24px; flex-wrap: wrap; }
+    canvas { width: 256px; height: 256px; image-rendering: pixelated; border: 1px solid #888; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>GPU postprocess chain fixture</h1>
+  <p>Encodes linear HDR RGBA32F → optional bloom → Reinhard tone mapping to linear LDR → optional edge-AA in a single command encoder. The helper does not read output back; this fixture copies only the final output for CPU-reference comparison. Visual quality and performance are not assessed.</p>
+  <div class="views"><section><h2>Tone mapped source</h2><canvas id="postprocess-chain-source"></canvas></section><section><h2>GPU output</h2><canvas id="postprocess-chain-output"></canvas></section></div>
+  <pre id="postprocess-chain-result" data-status="running">Running GPU postprocess chain checks…</pre>
+  <script type="module">
+    import { runPostprocessChainFixture } from '/tests/support/terra/postprocess-chain-browser-test.ts';
+    (async () => {
+      const result = document.querySelector('#postprocess-chain-result');
+      try {
+        result.textContent = await runPostprocessChainFixture();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

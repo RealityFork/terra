@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra CSM box9/cross5 edge and bias GPU fixture</title>
+</head>
+<body>
+  <h1>Terra CSM box9/cross5 edge and bias GPU fixture</h1>
+  <p>Renders deterministic center, edge, and corner depth casters into real cascaded maps, then compares the generated box9 and cross5 shader outputs with the CPU reference. Bias cases include zero, near-threshold, exact depth equality, and the maximum normalized value. This is a numerical fixture, not a viewer image-quality or performance test.</p>
+  <pre id="result">Starting…</pre>
+  <script type="module" src="/tests/terra-cascaded-shadow-edge-bias-gpu.browser.ts"></script>
+</body>
+</html>

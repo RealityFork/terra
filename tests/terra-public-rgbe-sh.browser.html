@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public RGBE diffuse SH GPU check</title></head>
+<body><h1>Public RGBE diffuse SH GPU check</h1>
+<p>A small synthetic modern-RLE Radiance file passes through the public RGBE-to-SH adapter
+and renderer. The resulting center pixel is compared with independently calculated Float32
+SH coefficients and an environment-off control. Browser canvas PNG capture follows a queue fence.
+This checks one file, camera and static OPAQUE scene; it is not a general HDR quality,
+color accuracy, GI, material or environment validation.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="128" height="128" style="width:128px;height:128px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-rgbe-sh.browser.ts"></script>
+</body></html>

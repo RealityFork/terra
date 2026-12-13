@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra TAA-like GPU history controller fixture</title>
+  <style>
+    body { margin: 2rem; background: #111827; color: #e5e7eb; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 58rem; margin: auto; }
+    #result { padding: 1rem; border: 1px solid #475569; border-radius: .5rem; white-space: pre-wrap; }
+    #result[data-status="pass"] { border-color: #34d399; }
+    #result[data-status="fail"] { border-color: #fb7185; }
+    #result[data-status="skip"] { border-color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TAA-like GPU history controller fixture</h1>
+    <p>Checks actual sequential compute submissions, ping-pong history, reset, resize, and CPU readback. It does not claim full TAA quality or performance.</p>
+    <pre id="result" data-status="running">RUNNING: requesting WebGPU…</pre>
+  </main>
+  <script type="module" src="./terra-taa-history-gpu.browser.ts"></script>
+</body>
+</html>

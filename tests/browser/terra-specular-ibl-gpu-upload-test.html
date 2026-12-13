@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra specular IBL GPU uploader test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 960px; margin: auto; }
+    pre { min-height: 260px; white-space: pre-wrap; background: #1a222d; padding: 12px; border: 1px solid #394658; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Specular IBL GPU uploader readback</h1>
+    <p>This fixture creates a tiny precomputed mipmapped cubemap and DFG texture, uploads them through the production GPU resource helper, samples every face at two mip levels and all LUT texels, and compares rgba16float readback bits. It includes round-to-nearest-even midpoint and subnormal cases.</p>
+    <pre id="result">Running GPU uploader fixture…</pre>
+    <p>It also keeps an existing texture pair alive while preparing a replacement and checks the helper's old-plus-candidate byte estimate. This tests helper upload/readback layouts and resource lifetime; it does not test viewer binding or performance.</p>
+  </main>
+  <script type="module" src="/tests/support/terra/specular-ibl-gpu-upload-browser-test.ts"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public GPU LOD indirect readback</title>
+</head>
+<body>
+  <h1>Public renderer GPU LOD</h1>
+  <p>Uses the real public renderer, worker, GPU and asynchronous indirect command readback.
+  It checks that both instances remain visible and the distant view submits fewer triangles.
+  No timestamp query, performance measurement or image-quality guarantee is made.</p>
+  <canvas id="canvas" width="256" height="256" style="width: 256px; height: 256px"></canvas>
+  <pre id="result" data-state="running" role="status">RUNNING</pre>
+  <script type="module" src="./terra-public-gpu-lod.browser.ts"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra fail-closed indirect skinning check</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Experimental fail-closed GPU skinning</h1>
+  <p>This separate test skins positions and normals, validates the weighted transforms on GPU, finalizes an indexed-indirect draw, and renders through that generated draw gate. A bad vertex must suppress the whole frame draw.</p>
+  <p>It checks a CPU reference pose, singular and overflow poses with status/indirect-args/pixel readbacks, then recovery. Pose validation on CPU is O(joints); GPU skinning remains O(vertices × 4). Diagnostic readbacks are test-only. A three-sample CPU encoding/submission comparison is informational and does not measure GPU execution.</p>
+  <pre id="result" data-status="running">Running WebGPU fail-closed test…</pre>
+  <script type="module">
+    import { runFailClosedIndirectSkinningTest } from './terra-gltf-skinning-indirect.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        result.textContent = await runFailClosedIndirectSkinningTest();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

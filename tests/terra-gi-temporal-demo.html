@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra patch GI with temporal history</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; }
+    body { max-width: 1080px; margin: 24px auto; padding: 0 18px; background: #0b1118; color: #e7eef5; }
+    h1 { margin-bottom: 6px; font-size: 1.45rem; }
+    p { color: #aebdca; }
+    canvas { display: block; width: 100%; height: min(60vh, 560px); min-height: 320px; background: #090f15; border: 1px solid #263746; border-radius: 10px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin: 14px 0; padding: 12px; background: #121c25; border: 1px solid #263746; border-radius: 10px; }
+    label { display: inline-flex; align-items: center; gap: 8px; }
+    input[type="range"] { width: 130px; }
+    select { background: #0b1118; color: inherit; border: 1px solid #465b6c; border-radius: 5px; padding: 5px; }
+    #status { padding: 10px 12px; background: #111b24; border-radius: 7px; color: #9fe3bf; }
+    #status[data-state="error"] { color: #ff9797; }
+    .notes { font-size: 0.92rem; }
+    .notes strong { color: #f0c773; }
+  </style>
+</head>
+<body>
+  <h1>Point or directional source · one-bounce patch GI</h1>
+  <p>Selects a moving point source or a fixed directional source over a four-patch scene. CPU direct radiance uses the selected source and authored triangle blockers; GPU compute evaluates one diffuse patch-to-patch exchange, then GPU-resident temporal history filters that indirect result.</p>
+  <canvas id="canvas" aria-label="Four patch GI visualization"></canvas>
+  <div class="controls">
+    <label>Direct source
+      <select id="light-source">
+        <option value="point">Moving point</option>
+        <option value="directional">Directional</option>
+      </select>
+    </label>
+    <label>Light X <input id="light-x" type="range" min="-0.4" max="0.4" step="0.01" value="0"><span id="light-x-value">0</span></label>
+    <label>Light Z <input id="light-z" type="range" min="0.5" max="1.1" step="0.01" value="0.75"><span id="light-z-value">0.75</span></label>
+    <label><input id="animate-light" type="checkbox" checked> Animate light</label>
+    <label><input id="history-toggle" type="checkbox" checked> Temporal history</label>
+    <label><input id="blocker-toggle" type="checkbox" checked> Blocker</label>
+    <label>View
+      <select id="view-mode">
+        <option value="combined">Direct + indirect</option>
+        <option value="direct">Direct only</option>
+        <option value="indirect">Indirect only</option>
+      </select>
+    </label>
+    <span id="light-position"></span>
+  </div>
+  <div id="status" data-state="running">Starting WebGPU…</div>
+  <p class="notes"><strong>Scope:</strong> direct point/directional lighting is evaluated on CPU from four authored patches and explicit opaque blocker triangles. GPU compute performs one diffuse patch-to-patch bounce; GPU-resident temporal history filters that result over a 4×1 patch-space signal with identity reprojection and static depth/normals. This is not a complete GI solver or denoiser: it has no mesh extraction, ambient term, recursive bounces, shadow maps, or screen-space history. History can lag a moving point light; changing source, blocker, or history mode resets it. Runtime performs no readback.</p>
+  <script type="module" src="./support/terra/fixtures/patch-diffuse-gi-temporal-demo.ts"></script>
+  <script>
+    const x = document.querySelector('#light-x');
+    const z = document.querySelector('#light-z');
+    const show = () => {
+      document.querySelector('#light-x-value').textContent = Number(x.value).toFixed(2);
+      document.querySelector('#light-z-value').textContent = Number(z.value).toFixed(2);
+    };
+    x.addEventListener('input', show);
+    z.addEventListener('input', show);
+    show();
+  </script>
+</body>
+</html>

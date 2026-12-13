@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra position-only LOD selection demo</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 1040px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.45rem; }
+    p { color: #bcc8d5; }
+    .controls { display: flex; align-items: center; gap: 14px; margin: 18px 0; }
+    input { flex: 1; accent-color: #efb86f; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+    canvas { display: block; width: 100%; height: auto; background: #111923; border: 1px solid #334254; border-radius: 7px; }
+    .limitations { font-size: 0.93rem; }
+    code { color: #d4e5fa; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Position-only LOD selection</h1>
+    <p>This standalone CPU demo prepares a small static height grid with <code>prepareViewerPositionOnlyLods</code>, then selects a prepared level with <code>selectPreparedPositionLod</code>. Near/far selection uses perspective camera depth, a 60° vertical field of view, and a measured screen-error bound. Startup asserts that the far camera chooses fewer triangles than the near camera.</p>
+    <div class="controls">
+      <label for="distance">Camera depth (scene units)</label>
+      <input id="distance" type="range" min="50" max="500" value="50" step="1">
+      <output id="distance-value">50</output>
+    </div>
+    <canvas id="preview" width="960" height="340" aria-label="Normalized topology comparison of source and selected mesh"></canvas>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: preparing bounded position-only LOD levels…</pre>
+    <p class="limitations"><strong>Limits:</strong> the diagrams normalize geometry size to make topology visible; they are not perspective screenshots. The tested camera distances and screen-error values are real inputs to the LOD selector and are printed above. The fixture is static, untextured, position-only triangle geometry with flat-face visualization. It does not integrate into the GLB viewer, upload GPU buffers, test visual shading or GPU performance, or handle normals, UVs, tangents, skinning, morph targets, alpha, clustered draws, or picking. The simplifier does not prove screen-space error or check global self-intersections; the selector projects its experimental object-space bound conservatively for this camera model.</p>
+  </main>
+  <script type="module">
+    import { createViewerPositionLodDemo } from '/tests/terra-viewer-position-lod.browser.ts';
+
+    const canvas = document.querySelector('#preview');
+    const status = document.querySelector('#result');
+    const distance = document.querySelector('#distance');
+    const distanceValue = document.querySelector('#distance-value');
+    (async () => {
+      try {
+        const controller = await createViewerPositionLodDemo(canvas, status, Number(distance.value));
+        distance.addEventListener('input', () => {
+          const value = Number(distance.value);
+          distanceValue.value = String(value);
+          distanceValue.textContent = String(value);
+          controller.updateCameraDistance(value);
+        });
+        status.dataset.state = 'pass';
+        status.dataset.nearTriangles = String(controller.report.nearTriangleCount);
+        status.dataset.farTriangles = String(controller.report.farTriangleCount);
+      } catch (error) {
+        status.dataset.state = 'fail';
+        status.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      }
+    })();
+  </script>
+</body>
+</html>

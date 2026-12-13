@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra environment generation E2E GPU test</title>
+  <style>
+    body { margin: 24px; color: #e8edf4; background: #10151d; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 920px; margin: auto; }
+    pre { min-height: 190px; white-space: pre-wrap; background: #1a222d; padding: 14px; border: 1px solid #394658; }
+    p { color: #bec9d8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Encoded HDR → Worker → GPU upload → viewer shader</h1>
+    <p>This standalone fixture generates a tiny encoded Radiance HDR image, sends it through the real module Worker, uploads the returned raw Radiance-RGB specular cube and DFG LUT with the production uploader, and reads back the composed viewer shader. It checks worker SH against an independent CPU decode/projection, then evaluates that SH in the shader; the specular branch separately checks yawed cube lookup. A fixture-only shader variant exposes signed pre-display specular radiance, while the unchanged production composition checks its final nonnegative output clamp. The diffuse and specular probes run separately. This does not integrate the GLB viewer, render imported geometry, test SSAO/shadows, measure quality/performance, or test device-specific resource limits beyond the fixture's small profile.</p>
+    <pre id="result">Running full-chain WebGPU checks…</pre>
+    <script type="module" src="/tests/support/terra/environment-generation-e2e-gpu-browser-test.ts"></script>
+  </main>
+</body>
+</html>

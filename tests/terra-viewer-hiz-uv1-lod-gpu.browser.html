@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hi-Z attribute-aware LOD with independent UV1 material slots</title>
+  <style>
+    body { max-width: 900px; margin: 2rem auto; padding: 0 1rem; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    pre { white-space: pre-wrap; border: 1px solid #465568; border-radius: 6px; padding: 1rem; }
+    [data-state="pass"] { color: #97e2aa; } [data-state="fail"] { color: #ff9898; }
+  </style>
+</head>
+<body>
+  <h1>Imported GLB → UV1 LOD → fresh Hi-Z indirect raster</h1>
+  <p>The self-authored GLB has UV0 and UV1, two instances, and KHR_texture_transform overrides: metallic-roughness uses UV1 while emissive uses UV0. The fixture prepares separate per-LOD UV1 buffers, then compares a direct selected-LOD render with a current-frame depth → Hi-Z → indirect render.</p>
+  <pre id="status" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+  <p><strong>Checks:</strong> two instances select different reduced levels; each indirect cluster uses the selected level’s UV1 stream; all commands stay visible in the no-occluder frame; the direct and Hi-Z images match byte-for-byte. Missing layout, swapped material bindings, and a foreign source UV1 stream must be rejected.</p>
+  <p><strong>Limits:</strong> one generated static OPAQUE GLB, one mesh/material, two instances, procedural GPU checker textures, and one fixed camera. This is a standalone browser fixture; it does not change viewer gates or demonstrate performance on arbitrary scenes.</p>
+  <script type="module">
+    import { runViewerHiZUv1LodGpuFixture } from '/tests/terra-viewer-hiz-uv1-lod-gpu.browser.ts';
+    const status = document.querySelector('#status');
+    (async () => {
+      let device;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        device = await adapter.requestDevice();
+        await runViewerHiZUv1LodGpuFixture(device, status);
+      } catch (error) {
+        status.dataset.state = 'fail';
+        status.textContent = 'FAIL — ' + (error instanceof Error ? error.message : String(error));
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

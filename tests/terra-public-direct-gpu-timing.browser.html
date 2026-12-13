@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Terra direct GPU timing smoke</title>
+<style>canvas { width: 128px; height: 128px; } pre { white-space: pre-wrap; }</style></head>
+<body><h1>Direct color-pass GPU timestamp smoke</h1>
+<p>One small static scene, at most eight measured frames, and an injected-device unavailable check.
+The test is manual and has a 45-second deadline. A zero timestamp delta may reflect limited precision.
+It does not measure a whole frame, LOD, CPU, presentation or FPS.</p>
+<button id="run" type="button">Run GPU timing smoke</button>
+<canvas id="main" width="128" height="128"></canvas>
+<canvas id="injected" width="128" height="128"></canvas>
+<pre id="result" data-state="idle">IDLE</pre>
+<script type="module" src="./terra-public-direct-gpu-timing.browser.ts"></script></body></html>

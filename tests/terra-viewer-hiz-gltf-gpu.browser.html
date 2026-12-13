@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imported GLB Hi-Z GPU fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; background: #10151c; color: #e4ebf3; }
+    body { max-width: 920px; margin: 28px auto; padding: 0 18px; }
+    h1 { font-size: 1.5rem; }
+    p { color: #bdc8d5; }
+    #result { border: 1px solid #465568; border-radius: 7px; padding: 12px; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #97e2aa; border-color: #427451; }
+    #result[data-state="fail"] { color: #ff9898; border-color: #8a4c4c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Imported GLB → Hi-Z → indexed indirect raster</h1>
+    <p>This fixture generates and imports a small static GLB with one shared triangle mesh and two translated node instances. It adapts the imported per-instance cluster bounds, builds the Hi-Z pyramid, filters indexed indirect draws, rasterizes both commands, and reads back the command buffer and color target.</p>
+    <pre id="result" data-state="running" role="status" aria-live="polite">RUNNING: requesting WebGPU…</pre>
+    <p><strong>Expected result:</strong> the left red instance is fully covered by a nearer depth occluder and has indirect <code>instanceCount=0</code>; the right green instance remains visible and rasterizes pixels.</p>
+    <p><strong>Limits:</strong> generated two-instance static triangle only, identity clip transform, no skin/morph/material rendering/viewer integration/performance claim. Other projection matrices, cameras, and real asset distributions are not covered.</p>
+  </main>
+  <script type="module">
+    import { runViewerHiZGltfClusterBrowserFixture } from '/tests/terra-viewer-hiz-gltf-gpu.browser.ts';
+    const result = document.querySelector('#result');
+    (async () => {
+      let device;
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU is unavailable in this browser');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter is available');
+        device = await adapter.requestDevice();
+        await runViewerHiZGltfClusterBrowserFixture(device, result);
+      } catch (error) {
+        result.dataset.state = 'fail';
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      } finally {
+        device?.destroy();
+      }
+    })();
+  </script>
+</body>
+</html>

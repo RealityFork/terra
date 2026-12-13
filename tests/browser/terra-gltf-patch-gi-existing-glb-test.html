@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Existing GLB patch GI diagnostic</title>
+  <style>
+    body { margin: 2rem; background: #111820; color: #e7edf3; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 60rem; margin: auto; }
+    #status { padding: 1rem; border: 1px solid #536170; border-radius: .5rem; white-space: pre-wrap; }
+    #status[data-state="pass"] { border-color: #51b883; }
+    #status[data-state="fail"] { border-color: #e16b6b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Existing GLB patch GI diagnostic</h1>
+    <p>Uses the repository-authored <code>tests/fixtures/public/terra-test-blend-animation.glb</code> (generator recorded in GLB: “Terra animated BLEND sample generator”). Only the static opaque backing is opted in. Animated and transparent layers are excluded.</p>
+    <p>This small backing is a coplanar two-triangle quad, so indirect patch exchange is zero. A PASS checks extraction and CPU/GPU agreement for this input; it does not establish visual GI quality or nonzero transport accuracy.</p>
+    <pre id="status" data-state="running">Running WebGPU diagnostic…</pre>
+  </main>
+  <script type="module" src="/tests/terra-gltf-patch-gi-existing-glb.browser.ts"></script>
+</body>
+</html>

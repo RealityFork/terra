@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra experimental compute skinning readback check</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 760px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Experimental WebGPU compute skinning</h1>
+  <p>This page dispatches GPU work, maps result buffers back to the CPU, and compares them with Terra's CPU reference.</p>
+  <p>It covers POSITION/NORMAL only, JOINTS_0/WEIGHTS_0, two animated poses, mixed influences, rotation, nonuniform scale, and negative scale. It is not production GPU skinning.</p>
+  <pre id="result" data-status="running">Running WebGPU readback check…</pre>
+  <script type="module">
+    import { runComputeSkinningReadbackTest } from './terra-gltf-compute-skinning.browser.ts';
+    (async () => {
+    const result = document.querySelector('#result');
+    try {
+      result.textContent = await runComputeSkinningReadbackTest();
+      result.dataset.status = 'passed';
+    } catch (error) {
+      result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    }
+    })();
+  </script>
+</body>
+</html>

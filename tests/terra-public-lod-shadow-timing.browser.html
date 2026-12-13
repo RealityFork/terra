@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Combined LOD and shadow timestamps</title></head>
+<body><h1>Combined LOD and shadow timestamps</h1>
+<p>Click to test real combined GPU LOD and source-geometry shadow. Run once in each mode (legacy and compact).
+The timing sample must match an actually submitted frame and scene generation, and report nonnegative pass timestamps;
+zero is valid. The selector queue span includes gaps, while selector duration sums passes.
+Hi-Z occlusion is disabled and its depth pass is clear-only. These timings are not total GPU frame time or FPS.
+A separate injected device without timestamp-query must report unavailable and no sample.
+The fixture has a bounded deadline and waits for late work before cleanup.</p>
+<label><input id="compact" type="checkbox"> Use compact GPU LOD</label>
+<button id="run" type="button">Run timing check</button>
+<canvas id="canvas" width="256" height="256"></canvas>
+<canvas id="injected" width="256" height="256" hidden></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-lod-shadow-timing.browser.ts"></script>
+</body></html>

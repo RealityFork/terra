@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>glTF sheen standalone GPU fixture</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 840px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>glTF sheen standalone GPU fixture</h1>
+  <p>This compute fixture compiles the standalone Charlie sheen WGSL helper and compares GPU readback to the CPU numerical directional-albedo reference. Cases vary sheen roughness, base radiance, view/light angles, and sheen color.</p>
+  <p>The WGSL helper receives E(N·V) and E(N·L) as precomputed values from the CPU reference in this fixture. A production caller should use a suitable lookup table or offline precomputation. This does not integrate a viewer, parser, texture sampling, IBL, shadows, or clearcoat layering.</p>
+  <pre id="result" data-status="running">Running sheen GPU check…</pre>
+  <script type="module">
+    import { runTerraGltfSheenGpuFixture } from './terra-gltf-sheen.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      if (!(result instanceof HTMLElement)) throw new Error('Missing #result status element');
+      try {
+        result.textContent = await runTerraGltfSheenGpuFixture();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

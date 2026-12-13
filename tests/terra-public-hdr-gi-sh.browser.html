@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Public HDR, patch GI and SH</title></head>
+<body><h1>Public HDR, patch GI and SH controls</h1><p>Separate synthetic HDR emissive marker and four-patch bounce scenes.
+The marker compares public HDR Reinhard and SDR with an independent numeric oracle. The bounce scene compares GI/direct under
+the same moving point light and SH on/off; PNG samples above 230 are rejected and inverse Reinhard uncertainty is bounded by ±1.5 encoded bytes.
+Unsupported MASK GI must reject and leave HDR direct working. This does not validate an HDR display or general GI quality.</p>
+<button id="run" type="button">Run HDR + GI + SH check</button><canvas id="canvas" width="256" height="256"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre><script type="module" src="./terra-public-hdr-gi-sh.browser.ts"></script></body></html>

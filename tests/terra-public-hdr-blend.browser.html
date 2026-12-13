@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Public HDR BLEND numeric controls</title></head>
+<body><h1>HDR BLEND numeric controls</h1><p>Two non-intersecting emissive BLEND planes over an OPAQUE emissive plane.
+Compares actual HDR and SDR public renderer output against independent linear-blend-then-Reinhard-sRGB and SDR blend oracles.
+Checks reversed depth order, alpha zero/one and a closer OPAQUE depth occluder. One center PNG pixel on an SDR canvas;
+not an HDR-display, intersecting-transparency or general quality validation.</p>
+<button id="run" type="button">Run HDR BLEND check</button><canvas id="canvas" width="256" height="256"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre><script type="module" src="./terra-public-hdr-blend.browser.ts"></script></body></html>

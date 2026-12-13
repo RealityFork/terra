@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra one-bounce patch GI GPU fixture</title>
+  <style>
+    body { max-width: 800px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Terra one-bounce diffuse patch GI</h1>
+  <p>Checks a visible facing pair, an occluded pair, and back-facing patches against the independent CPU transport oracle. This bounded prototype adds no ambient term or recursive bounce.</p>
+  <pre id="patch-gi-result" data-status="running">Running WebGPU patch transport checks…</pre>
+  <script type="module">
+    import { runTerraPatchDiffuseGiGpuFixture } from '/tests/support/terra/patch-diffuse-gi-browser-test.ts';
+    const result = document.querySelector('#patch-gi-result');
+    runTerraPatchDiffuseGiGpuFixture().then((message) => {
+      result.textContent = message;
+      result.dataset.status = 'passed';
+    }).catch((error) => {
+      result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+      result.dataset.status = 'failed';
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

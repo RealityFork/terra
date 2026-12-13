@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "id": "ember-impact",
+  "intent": "On a confirmed collision, a brief white-orange point breaks into a hot burst. At ground contacts a broken ring opens along the floor as fragments rise and fade.",
+  "budget": {
+    "simultaneous": 4,
+    "layersPerFrame": 36,
+    "textureBatches": 12
+  },
+  "layers": [
+    {
+      "id": "contact",
+      "block": "contact-flash",
+      "at": 0,
+      "with": {
+        "frames": [
+          "combat.impact-glint"
+        ],
+        "duration": 0.075,
+        "size": [
+          0.46,
+          0.46,
+          1
+        ],
+        "tint": [
+          1,
+          0.65,
+          0.28,
+          1
+        ]
+      }
+    },
+    {
+      "id": "expansion",
+      "block": "flame-burst",
+      "at": 0.035,
+      "priority": "essential",
+      "with": {
+        "duration": 0.4,
+        "size": [
+          1.22,
+          1.22,
+          1
+        ],
+        "tint": [
+          1,
+          0.44,
+          0.12,
+          1
+        ]
+      }
+    },
+    {
+      "id": "surface-ring",
+      "block": "broken-shockwave",
+      "at": 0.073,
+      "priority": "detail",
+      "with": {
+        "duration": 0.32,
+        "size": [
+          1.05,
+          1.05,
+          1
+        ],
+        "offset": [
+          0,
+          0.02,
+          0
+        ],
+        "tint": [
+          1,
+          0.33,
+          0.08,
+          0.68
+        ]
+      }
+    },
+    {
+      "id": "fragments",
+      "block": "spark-crown",
+      "at": 0.07,
+      "lowCount": 1,
+      "with": {
+        "frames": [
+          "energy.spark-three"
+        ],
+        "count": 5,
+        "duration": 0.31,
+        "size": [
+          0.13,
+          0.13,
+          1
+        ],
+        "offset": [
+          0,
+          0.14,
+          0
+        ],
+        "velocity": [
+          0,
+          1.2,
+          0
+        ],
+        "orbit": {
+          "radius": 0.29,
+          "radiansPerSecond": 1.1
+        },
+        "tint": [
+          1,
+          0.55,
+          0.18,
+          0.81
+        ]
+      }
+    }
+  ]
+}

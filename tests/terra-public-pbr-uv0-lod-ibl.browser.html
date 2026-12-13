@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public PBR UV0 LOD diffuse IBL</title></head>
+<body><h1>Public PBR UV0 LOD diffuse IBL</h1>
+<p>Runs a bounded real WebGPU renderer and worker with a small OPAQUE scene, constant diffuse SH,
+a two-texel linear AO texture, and independently transformed UV0. Legacy and compact paths must
+have matching source/reduced indirect counts and canvas PNG pixels. Controls change AO UV offset
+or set AO strength to zero. Both instances, including the mirrored far instance, must be visible.
+Hi-Z occlusion is disabled. PNG capture is after queue completion and is not direct GPU texture
+readback; this fixture is not a general quality or performance test. Timeout does not cancel submitted GPU work.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="256" height="256" style="width:256px;height:256px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-pbr-uv0-lod-ibl.browser.ts"></script>
+</body></html>

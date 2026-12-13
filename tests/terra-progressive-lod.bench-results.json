@@ -1,0 +1,381 @@
+{
+  "comparison": "progressive current vs independent-restarts current; not historical before/after",
+  "scope": "Two synthetic datasets, one process, no real assets or GPU. Process CPU time can exceed wall time due to other process threads; results are not a production performance claim.",
+  "invocation": "npx tsx tests/terra-progressive-lod.bench.ts",
+  "config": {
+    "node": "v22.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26200",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "logicalCpus": 12,
+    "nodeFlags": ["--require", "--import"],
+    "budget": 80000000,
+    "warmupPairs": 3,
+    "measuredPairs": 10,
+    "orderSeed": "0x5eed1234",
+    "timing": "performance.now wall; process.cpuUsage user+system; single process, paired sequential calls; excludes parse and module loading",
+    "resultPrecision": "raw wall times rounded to 0.0001 ms when recording",
+    "sourceHashes": {
+      "preparation": "c896602984b4822b4636aebcbfffe91de5c67f4d4fa8190f4fa9f186162f10b4",
+      "simplifier": "d59ab891f40a788d55adddcb8ddac7dd402ea919b4b29ffc93cf3815a713c8c2",
+      "benchmark": "90c04ec720cc51c324ba60407c99d41fde67111381f8b3df2598df06777e1d4b"
+    }
+  },
+  "results": [
+    {
+      "name": "flat-grid-51",
+      "classification": "synthetic",
+      "inputSha256": "7f639e0967d320b067ecbce676c846ada845fecd88e9efc4d42bed0147754eaf",
+      "vertices": 2601,
+      "triangles": 5000,
+      "attributes": [
+        "NORMAL"
+      ],
+      "targets": [
+        4750,
+        4000,
+        2500,
+        1250
+      ],
+      "status": "prepared",
+      "outputTriangles": [
+        5000,
+        4750,
+        4000,
+        2500,
+        1448
+      ],
+      "parity": "exact",
+      "chargedUnits": {
+        "progressive": 6728634,
+        "restarts": 13207671,
+        "measurement": "separate instrumented runs"
+      },
+      "wallMs": {
+        "progressive": {
+          "median": 132.149,
+          "p10": 129.74102,
+          "p90": 134.76634
+        },
+        "restarts": {
+          "median": 299.34225,
+          "p10": 288.48337999999995,
+          "p90": 310.45572
+        }
+      },
+      "cpuMs": {
+        "progressive": {
+          "median": 141,
+          "p10": 125,
+          "p90": 187
+        },
+        "restarts": {
+          "median": 374.5,
+          "p10": 342.5,
+          "p90": 416.99999999999994
+        }
+      },
+      "raw": [
+        {
+          "pair": 0,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 129.7971,
+            "cpuMs": 125
+          },
+          "restarts": {
+            "wallMs": 286.3457,
+            "cpuMs": 405
+          }
+        },
+        {
+          "pair": 1,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 133.5947,
+            "cpuMs": 140
+          },
+          "restarts": {
+            "wallMs": 296.8015,
+            "cpuMs": 329
+          }
+        },
+        {
+          "pair": 2,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 134.3959,
+            "cpuMs": 125
+          },
+          "restarts": {
+            "wallMs": 288.7209,
+            "cpuMs": 344
+          }
+        },
+        {
+          "pair": 3,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 138.1003,
+            "cpuMs": 141
+          },
+          "restarts": {
+            "wallMs": 309.6334,
+            "cpuMs": 344
+          }
+        },
+        {
+          "pair": 4,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 132.6308,
+            "cpuMs": 140
+          },
+          "restarts": {
+            "wallMs": 296.6103,
+            "cpuMs": 391
+          }
+        },
+        {
+          "pair": 5,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 131.6672,
+            "cpuMs": 187
+          },
+          "restarts": {
+            "wallMs": 309.4,
+            "cpuMs": 375
+          }
+        },
+        {
+          "pair": 6,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 129.2363,
+            "cpuMs": 141
+          },
+          "restarts": {
+            "wallMs": 309.4321,
+            "cpuMs": 406
+          }
+        },
+        {
+          "pair": 7,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 130.4532,
+            "cpuMs": 187
+          },
+          "restarts": {
+            "wallMs": 317.8566,
+            "cpuMs": 516
+          }
+        },
+        {
+          "pair": 8,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 130.4058,
+            "cpuMs": 157
+          },
+          "restarts": {
+            "wallMs": 290.6051,
+            "cpuMs": 374
+          }
+        },
+        {
+          "pair": 9,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 133.297,
+            "cpuMs": 156
+          },
+          "restarts": {
+            "wallMs": 301.883,
+            "cpuMs": 345
+          }
+        }
+      ]
+    },
+    {
+      "name": "curved-two-chart-seam-32",
+      "classification": "synthetic",
+      "inputSha256": "7b23eeb6ff175bd8b784126e6bd72f0ccf44c08100ee0c155cd1225592f09b9a",
+      "vertices": 1056,
+      "triangles": 1922,
+      "attributes": [
+        "COLOR_0",
+        "NORMAL",
+        "TEXCOORD_0"
+      ],
+      "targets": [
+        1825,
+        1537,
+        961,
+        480
+      ],
+      "status": "prepared",
+      "outputTriangles": [
+        1922,
+        1824,
+        1536,
+        960,
+        480
+      ],
+      "parity": "exact",
+      "chargedUnits": {
+        "progressive": 2725776,
+        "restarts": 5336464,
+        "measurement": "separate instrumented runs"
+      },
+      "wallMs": {
+        "progressive": {
+          "median": 60.4078,
+          "p10": 57.927220000000005,
+          "p90": 65.98132
+        },
+        "restarts": {
+          "median": 126.11670000000001,
+          "p10": 120.6743,
+          "p90": 139.88277
+        }
+      },
+      "cpuMs": {
+        "progressive": {
+          "median": 63,
+          "p10": 60.5,
+          "p90": 97.19999999999999
+        },
+        "restarts": {
+          "median": 133.5,
+          "p10": 124.9,
+          "p90": 173.5
+        }
+      },
+      "raw": [
+        {
+          "pair": 0,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 60.8933,
+            "cpuMs": 62
+          },
+          "restarts": {
+            "wallMs": 131.8762,
+            "cpuMs": 126
+          }
+        },
+        {
+          "pair": 1,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 63.4788,
+            "cpuMs": 126
+          },
+          "restarts": {
+            "wallMs": 129.2389,
+            "cpuMs": 171
+          }
+        },
+        {
+          "pair": 2,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 68.0443,
+            "cpuMs": 94
+          },
+          "restarts": {
+            "wallMs": 148.5261,
+            "cpuMs": 171
+          }
+        },
+        {
+          "pair": 3,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 65.7521,
+            "cpuMs": 63
+          },
+          "restarts": {
+            "wallMs": 138.9224,
+            "cpuMs": 141
+          }
+        },
+        {
+          "pair": 4,
+          "order": "progressive-restarts",
+          "progressive": {
+            "wallMs": 58.1349,
+            "cpuMs": 62
+          },
+          "restarts": {
+            "wallMs": 120.4862,
+            "cpuMs": 125
+          }
+        },
+        {
+          "pair": 5,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 59.9223,
+            "cpuMs": 47
+          },
+          "restarts": {
+            "wallMs": 121.9839,
+            "cpuMs": 172
+          }
+        },
+        {
+          "pair": 6,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 58.4497,
+            "cpuMs": 62
+          },
+          "restarts": {
+            "wallMs": 136.9465,
+            "cpuMs": 187
+          }
+        },
+        {
+          "pair": 7,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 62.0998,
+            "cpuMs": 63
+          },
+          "restarts": {
+            "wallMs": 122.4267,
+            "cpuMs": 125
+          }
+        },
+        {
+          "pair": 8,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 58.1646,
+            "cpuMs": 63
+          },
+          "restarts": {
+            "wallMs": 122.9945,
+            "cpuMs": 125
+          }
+        },
+        {
+          "pair": 9,
+          "order": "restarts-progressive",
+          "progressive": {
+            "wallMs": 56.0581,
+            "cpuMs": 64
+          },
+          "restarts": {
+            "wallMs": 120.6952,
+            "cpuMs": 124
+          }
+        }
+      ]
+    }
+  ]
+}

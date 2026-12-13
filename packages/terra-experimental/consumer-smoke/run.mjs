@@ -1,0 +1,10 @@
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const projectRoot = resolve(packageRoot, '../..');
+const tsc = resolve(projectRoot, 'node_modules/typescript/bin/tsc');
+const typecheck = spawnSync(process.execPath, [tsc, '-p', resolve(packageRoot, 'tsconfig.consumer.json')], { cwd: packageRoot, stdio: 'inherit' });
+if (typecheck.status !== 0) process.exit(typecheck.status ?? 1);
+const runtime = spawnSync(process.execPath, [resolve(packageRoot, 'consumer-smoke/runtime.mjs')], { cwd: packageRoot, stdio: 'inherit' });
+if (runtime.status !== 0) process.exit(runtime.status ?? 1);

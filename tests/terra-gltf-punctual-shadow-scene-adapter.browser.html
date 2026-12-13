@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra punctual shadow scene adapter GPU check</title>
+  <style>
+    body { margin: 2rem; color: #e8edf5; background: #10151d; font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 960px; margin: auto; }
+    pre { padding: 1rem; border: 1px solid #354152; border-radius: 8px; white-space: pre-wrap; }
+    p { color: #b7c2d0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Imported punctual shadow scene adapter</h1>
+    <p>Standalone WebGPU integration check. It builds an animated GLB, selects point and spot sources from the same scene, renders OPAQUE caster geometry into their depth targets, and compares GPU matrix/light-buffer readback with CPU values.</p>
+    <pre id="result">Running WebGPU check…</pre>
+  </main>
+  <script type="module" src="./terra-gltf-punctual-shadow-scene-adapter.browser.ts"></script>
+</body>
+</html>

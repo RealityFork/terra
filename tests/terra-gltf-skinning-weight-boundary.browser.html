@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra skinning weight boundary GPU regression</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+    pre { padding: 16px; background: #101820; color: #b8f2d1; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Skinning weight boundary GPU regression</h1>
+  <p>Reads back real GPU-only and indexed-indirect skinned positions for near-unit Float32 weights at a large exactly representable coordinate, then compares them with the CPU oracle. Invalid sums must fail before dispatch; an unstable indirect transform must set status and zero the draw arguments.</p>
+  <pre id="result" data-status="running">Running WebGPU weight-boundary regression…</pre>
+  <script type="module">
+    import { runSkinningWeightBoundaryBrowserTest } from './terra-gltf-skinning-weight-boundary.browser.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try {
+        result.textContent = await runSkinningWeightBoundaryBrowserTest();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error));
+        result.dataset.status = 'failed';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

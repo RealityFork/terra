@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "id": "crescent-sweep",
+  "intent": "A clear pale slash sweeps across the attack silhouette and sheds one thin residual stroke. Use the attack wind-up anchor and retain the main arc at every quality.",
+  "budget": {
+    "simultaneous": 6,
+    "layersPerFrame": 12,
+    "textureBatches": 3
+  },
+  "layers": [
+    {
+      "id": "arc",
+      "block": "slash-arc",
+      "at": 0,
+      "with": {
+        "duration": 0.24,
+        "size": [
+          1.22,
+          0.91,
+          1
+        ],
+        "tint": [
+          0.66,
+          0.83,
+          1,
+          1
+        ],
+        "scale": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "mask": {
+          "space": "angular",
+          "end": [
+            [
+              0,
+              0.17
+            ],
+            [
+              0.3,
+              0.52
+            ],
+            [
+              0.65,
+              1
+            ],
+            [
+              1,
+              1.15
+            ]
+          ],
+          "start": [
+            [
+              0,
+              0
+            ],
+            [
+              0.4,
+              0
+            ],
+            [
+              1,
+              0.81
+            ]
+          ],
+          "feather": 0.08
+        }
+      }
+    },
+    {
+      "id": "wake",
+      "block": "slash-arc",
+      "priority": "detail",
+      "at": 0.04,
+      "with": {
+        "frames": [
+          "energy.slash-smooth"
+        ],
+        "duration": 0.19,
+        "size": [
+          1.19,
+          0.84,
+          1
+        ],
+        "tint": [
+          0.34,
+          0.61,
+          1,
+          0.42
+        ],
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            0.19,
+            0.81
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

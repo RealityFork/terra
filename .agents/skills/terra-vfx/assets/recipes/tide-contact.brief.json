@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "id": "tide-contact",
+  "intent": "Blue water droplets crest at the point of contact while a bright broken ripple expands along the water plane.",
+  "budget": {
+    "simultaneous": 5,
+    "layersPerFrame": 15,
+    "textureBatches": 4
+  },
+  "layers": [
+    {
+      "id": "crest",
+      "block": "water-crown",
+      "priority": "cue",
+      "at": 0,
+      "with": {
+        "size": [
+          0.77,
+          0.77,
+          1
+        ],
+        "duration": 0.31,
+        "offset": [
+          0,
+          0.29,
+          0
+        ],
+        "tint": [
+          0.3,
+          0.74,
+          1,
+          0.85
+        ],
+        "mask": {
+          "space": "vertical",
+          "end": [
+            [
+              0,
+              0.14
+            ],
+            [
+              0.24,
+              0.72
+            ],
+            [
+              0.51,
+              1.06
+            ],
+            [
+              1,
+              1.19
+            ]
+          ],
+          "feather": 0.18
+        }
+      }
+    },
+    {
+      "id": "ripple",
+      "block": "ground-pulse",
+      "at": 0.04,
+      "with": {
+        "frames": [
+          "nature.water-ripples"
+        ],
+        "duration": 0.44,
+        "size": [
+          1.42,
+          1.42,
+          1
+        ],
+        "offset": [
+          0,
+          0.018,
+          0
+        ],
+        "tint": [
+          0.37,
+          0.71,
+          1,
+          0.89
+        ]
+      }
+    },
+    {
+      "id": "foam",
+      "block": "ground-pulse",
+      "priority": "detail",
+      "at": 0.2,
+      "with": {
+        "frames": [
+          "nature.foam-patch"
+        ],
+        "duration": 0.26,
+        "size": [
+          0.84,
+          0.84,
+          1
+        ],
+        "offset": [
+          0,
+          0.02,
+          0
+        ],
+        "tint": [
+          0.53,
+          0.85,
+          1,
+          0.48
+        ]
+      }
+    }
+  ]
+}

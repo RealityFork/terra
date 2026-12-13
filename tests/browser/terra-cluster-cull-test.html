@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terra GPU cluster culling test</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; margin: 2rem; background: #111820; color: #e7eef5; }
+      pre { white-space: pre-wrap; padding: 1rem; background: #1b2833; border-radius: 8px; }
+      .ok { color: #86efac; } .fail { color: #fca5a5; }
+    </style>
+  </head>
+  <body>
+    <h1>Terra GPU cluster culling test</h1>
+    <p>Runs compute culling, indexed indirect draws to an offscreen texture, then reads back both commands and pixels.</p>
+    <pre id="result">Starting…</pre>
+    <script type="module" src="/tests/support/terra/cluster-cull-browser-test.ts"></script>
+  </body>
+</html>

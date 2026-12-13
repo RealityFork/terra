@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public diffuse SH and AO GPU check</title></head>
+<body><h1>Public diffuse SH and AO GPU check</h1>
+<p>Tests one synthetic static OPAQUE scene via the public renderer. An analytic constant
+raw-radiance SH environment and embedded linear AO textures R=0/128/255 are compared to
+a Lambertian oracle; strength 0/1 and direct/emissive invariance are checked.
+Canvas PNG center pixels are captured after queue fences and converted from sRGB to linear;
+this is not direct GPU texture readback. It does not validate UV transforms, textured
+normal maps, GI, shadows, animation, LOD or other scenes.</p>
+<button id="run" type="button">Run GPU check</button>
+<canvas id="canvas" width="128" height="128" style="width:128px;height:128px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-diffuse-ibl.browser.ts"></script>
+</body></html>

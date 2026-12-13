@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terra punctual spot shadow map fixture</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;background:#10151c;color:#e4eaf2;margin:24px}main{max-width:1000px;margin:auto}pre{padding:14px;background:#1a212a;border:1px solid #35404c;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body><main><h1>Selected glTF spot light depth shadow fixture</h1>
+<p>Parses the generated punctual-light GLB, renders its imported static mesh into one perspective depth map from the selected spot node, then compares direct PBR RGB and depth visibility against CPU ray/PBR oracles. Only selected spot index 2 is shadowed; directional and point contributions stay unshadowed. Each map is bounded to 2048×2048 / 16 MiB; transactional resize may temporarily hold old and candidate maps (up to 32 MiB). The exact-pixel GPU fixture uses PCF radius 0; shader support is bounded to radius 0–2. Point-light shadows, viewer integration and performance claims are outside this fixture.</p>
+<pre id="result">Requesting WebGPU…</pre>
+</main><script type="module" src="./terra-gltf-punctual-spot-shadow.browser.ts"></script></body></html>

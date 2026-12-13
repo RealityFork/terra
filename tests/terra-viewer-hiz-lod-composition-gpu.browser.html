@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra GPU LOD and Hi-Z composition</title>
+  <style>
+    body { max-width: 900px; margin: 24px auto; padding: 0 16px; background: #111820; color: #e4edf5; font: 14px/1.5 system-ui, sans-serif; }
+    canvas { display: block; width: 100%; height: auto; border: 1px solid #465568; }
+    pre { white-space: pre-wrap; padding: 12px; border: 1px solid #465568; }
+  </style>
+</head>
+<body>
+  <h1>Standalone GPU LOD + Hi-Z composition</h1>
+  <p>This fixture imports the generated shared-mesh GLB, captures one camera/world transform snapshot, runs GPU LOD selection, renders fresh depth, builds the Hi-Z pyramid, gates per-level indirect args, and rasterizes the result. It requests asynchronous readback only for final correctness diagnostics.</p>
+  <canvas id="canvas" width="128" height="128"></canvas>
+  <pre id="result">RUNNING: requesting WebGPU…</pre>
+  <p>Scope: static opaque generated GLB, two overlapping instances, forward-Z perspective. This does not modify or validate the viewer integration and makes no performance claim.</p>
+  <script type="module">
+    import { runViewerHiZGpuLodCompositionFixture } from '/tests/terra-viewer-hiz-lod-composition-gpu.browser.ts';
+    const output = document.querySelector('#result');
+    let device;
+    let validationOpen = false;
+    (async () => {
+      try {
+        if (!navigator.gpu) throw new Error('WebGPU unavailable');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No WebGPU adapter');
+        device = await adapter.requestDevice();
+        device.pushErrorScope('validation');
+        validationOpen = true;
+        await runViewerHiZGpuLodCompositionFixture(device, output);
+        const error = await device.popErrorScope();
+        validationOpen = false;
+        if (error) throw new Error('WebGPU error: ' + error.message);
+        output.dataset.state = 'pass';
+      } catch (error) {
+        if (validationOpen && device) {
+          try { await device.popErrorScope(); } catch { /* device may be lost */ }
+          validationOpen = false;
+        }
+        output.dataset.state = 'fail';
+        output.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+      }
+    })();
+    window.addEventListener('beforeunload', () => device?.destroy());
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra edge AA prototype check</title>
+  <style>
+    body { max-width: 900px; margin: 36px auto; padding: 0 18px; font: 16px/1.5 system-ui, sans-serif; }
+    .views { display: flex; gap: 24px; flex-wrap: wrap; }
+    canvas { width: 256px; height: 256px; image-rendering: pixelated; border: 1px solid #888; }
+    pre { padding: 14px; background: #101820; color: #b8f2d1; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Experimental edge-directed LDR smoothing</h1>
+  <p>This original FXAA-like prototype accepts tone-mapped LDR RGBA data with an explicit linear or sRGB declaration. It uses local luminance contrast and a bounded filter along an estimated edge tangent. Alpha is preserved and transparent boundaries are skipped. The fixture compares a WGSL compute pass with its CPU reference.</p>
+  <div class="views"><section><h2>Source</h2><canvas id="source"></canvas></section><section><h2>Filtered</h2><canvas id="output"></canvas></section></div>
+  <pre id="result" data-status="running">Running WebGPU fixture…</pre>
+  <script type="module">
+    import { runEdgeAaGpuFixture } from '/tests/support/terra/edge-aa-browser-test.ts';
+    (async () => {
+      const result = document.querySelector('#result');
+      try { result.textContent = await runEdgeAaGpuFixture(); result.dataset.status = 'passed'; }
+      catch (error) { result.textContent = 'FAIL: ' + (error instanceof Error ? error.stack ?? error.message : String(error)); result.dataset.status = 'failed'; console.error(error); }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>glTF P/N/T Adapter to GPU Instance Fixture</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #10151d; color: #e7edf6; }
+    body { margin: 2rem auto; max-width: 58rem; padding: 0 1rem; }
+    pre { padding: 1rem; background: #1c2531; border-radius: .5rem; white-space: pre-wrap; }
+    p { color: #b7c5d8; }
+  </style>
+</head>
+<body>
+  <h1>glTF P/N/T adapter to GPU instance</h1>
+  <p>Builds a small real GLB in the fixture, parses it, adapts base POSITION/NORMAL/TANGENT and target deltas, then submits two weighted poses through the combined fail-closed GPU instance. CPU readback is test-only. This remains a standalone prototype, not viewer integration; skinning and tangent-frame re-orthogonalization are unsupported.</p>
+  <pre id="result">Running GLB→GPU checks…</pre>
+  <script type="module" src="./terra-gltf-morph-pnt-gltf-adapter.browser.ts"></script>
+</body>
+</html>

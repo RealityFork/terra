@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra viewer CSM controller overlap GPU fixture</title>
+</head>
+<body>
+  <h1>Terra viewer CSM controller overlap GPU fixture</h1>
+  <p>Exercises the real viewer CSM controller and GPU map factory with caller-provided caster bounds. It checks the default hard-split baseline and a positive overlap fit, compares the matrices submitted for depth rendering with the frame plan used by receiver encoding, verifies map coverage for receiver probes, and reads visibility across the split. A fixture-only clear on the upper map creates deterministic blend contrast; this is not a physical lighting or visual-quality claim.</p>
+  <pre id="result">Starting…</pre>
+  <script type="module" src="/tests/terra-viewer-csm-overlap-controller-gpu.browser.ts"></script>
+</body>
+</html>

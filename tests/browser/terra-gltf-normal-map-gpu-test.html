@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra glTF Normal Map GPU Parity</title>
+  <style>
+    body { margin: 2rem; font: 16px/1.5 system-ui, sans-serif; background: #111827; color: #e5e7eb; }
+    main { max-width: 62rem; margin: auto; }
+    button { padding: .65rem 1rem; font: inherit; cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #030712; border: 1px solid #374151; }
+    .note { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>glTF tangent-space normal map: CPU/WGSL parity</h1>
+    <p class="note">Checks decoded linear normal samples, glTF normalScale, orthogonalized TBN, tangent handedness, mirrored model orientation, and stable degenerate fallbacks. Inputs are transformed world normal/tangent vectors supplied to the helper. This is a numerical fixture, not a rendered visual-quality assessment.</p>
+    <button id="run" type="button">Run GPU fixture</button>
+    <pre id="status">Ready.</pre>
+  </main>
+  <script type="module">
+    (async () => {
+      const button = document.querySelector('#run');
+      const status = document.querySelector('#status');
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        status.textContent = 'Running GPU fixture…';
+        try {
+          const { runTerraGltfNormalMapGpuFixture } = await import('/tests/terra-gltf-normal-map-gpu.browser.ts');
+          status.textContent = await runTerraGltfNormalMapGpuFixture();
+        } catch (error) {
+          status.textContent = 'FAIL: ' + (error instanceof Error ? error.message : String(error));
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

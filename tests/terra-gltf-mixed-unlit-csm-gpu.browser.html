@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mixed PBR and Unlit CSM Receiver Probe</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; background: #10141b; color: #e4ebf4; }
+    #status { white-space: pre-wrap; padding: 1rem; border: 1px solid #425066; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Mixed PBR and Unlit CSM Receiver Probe</h1>
+  <p>This generated GLB tests production viewer shadow shader layouts. Its unlit MASK draw keeps base color without receiving directional shadow; PBR MASK and OPAQUE draws receive the same fully occluding CSM probe map. MASK coverage uses base factor, embedded sRGB texture alpha, and normalized COLOR_0 alpha.</p>
+  <pre id="status">Running…</pre>
+  <script type="module">
+    void (async () => {
+      const status = document.querySelector('#status');
+      try {
+        const { runGltfMixedUnlitCsmGpuFixture } = await import('/tests/terra-gltf-mixed-unlit-csm-gpu.browser.ts');
+        status.textContent = await runGltfMixedUnlitCsmGpuFixture();
+        status.dataset.result = 'pass';
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.stack || error.message : String(error);
+        status.dataset.result = 'fail';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch GI COLOR_0 GPU fixture</title>
+  <style>
+    body { margin:0; padding:24px; background:#10151e; color:#e9edf4; font:14px/1.5 system-ui,sans-serif; }
+    main { max-width:960px; margin:auto; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; border:1px solid #354154; border-radius:8px; background:#161e2b; }
+    [data-state="pass"] { border-color:#3c9d74; }
+    [data-state="fail"] { border-color:#c45151; color:#ffb9b9; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Patch GI COLOR_0 · GPU fixture</h1>
+  <p>This standalone fixture adds FLOAT VEC3 COLOR_0 to the generated receiver plane in a small GLB. It compares uniform white, uniform 0.5, and heterogeneous vertex colors whose linear per-triangle mean is exactly 0.5. The parsed selected scene is prepared by the COLOR_0 planner, solved through the bounded one-bounce GPU coordinator, and read back only for CPU comparison. This does not call the public renderer and makes no visual-quality or performance claim.</p>
+  <pre id="status" data-state="running">Running WebGPU fixture…</pre>
+</main>
+<script type="module" src="./terra-patch-gi-color0-gpu.browser.ts"></script>
+</body>
+</html>

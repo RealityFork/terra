@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Public textured quantized GLB GPU fixture</title></head>
+<body><h1>Public textured quantized GLB</h1>
+<p>Click to compare a real public-renderer quantized GLB with independent FLOAT geometry and a no-transform control.
+Uses browser canvas capture after a GPU queue fence. This is a narrow correctness fixture, not a performance benchmark.
+Timeout cannot cancel submitted GPU work.</p>
+<button id="run" type="button">Run test</button>
+<canvas id="canvas" width="128" height="128" style="width:128px;height:128px"></canvas>
+<pre id="result" data-state="idle" role="status">IDLE</pre>
+<script type="module" src="./terra-public-quantized-textured-gpu.browser.ts"></script>
+</body></html>

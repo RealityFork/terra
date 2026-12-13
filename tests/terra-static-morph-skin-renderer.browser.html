@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra public morph+skin GPU smoke</title>
+  <style>
+    body { margin: 20px; color: #ddd; background: #17191d; font: 14px system-ui, sans-serif; }
+    canvas { display: block; width: 256px; height: 256px; border: 1px solid #4a4d53; }
+    #result { margin: 12px 0; white-space: pre-wrap; }
+    #result[data-state="pass"] { color: #8de3a1; }
+    #result[data-state="fail"] { color: #ff8585; }
+  </style>
+</head>
+<body>
+  <h1>Public morph+skin renderer GPU smoke</h1>
+  <p>Checks two animation poses, clip switching, invalid pose rejection and shadow fallback through public renderer pixel readback.</p>
+  <div id="result" data-state="running">Running…</div>
+  <canvas id="canvas" width="256" height="256"></canvas>
+  <script type="module" src="./terra-static-morph-skin-renderer.browser.ts"></script>
+</body>
+</html>

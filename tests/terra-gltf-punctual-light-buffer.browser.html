@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>glTF punctual light storage buffer · GPU fixture</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#11151a;color:#e7edf4;margin:24px}
+main{max-width:900px;margin:auto}pre{padding:14px;background:#1a212a;border:1px solid #35404c;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<h1>glTF punctual light buffer · standalone GPU check</h1>
+<p>Generated glTF descriptors and prepared node world matrices feed the bounded storage-buffer adapter. A compute shader consumes all imported directional, point, and spot bindings and compares summed diffuse contributions with the CPU reference. This is not viewer integration, full PBR, shadowing, GI, or a performance test.</p>
+<pre id="result">Requesting WebGPU…</pre>
+</main>
+<script type="module" src="./terra-gltf-punctual-light-buffer.browser.ts"></script>
+</body></html>

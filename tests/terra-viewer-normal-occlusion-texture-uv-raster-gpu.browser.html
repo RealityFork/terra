@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra normal and occlusion UV transform PBR raster fixture</title>
+  <style>
+    body { margin: 2rem; font: 15px/1.5 system-ui, sans-serif; background: #111827; color: #e5e7eb; }
+    #status { white-space: pre-wrap; padding: 1rem; border: 1px solid #64748b; border-radius: .5rem; }
+    #status[data-state="pass"] { border-color: #22c55e; }
+    #status[data-state="fail"] { border-color: #ef4444; }
+  </style>
+</head>
+<body>
+  <h1>Normal and occlusion UV transform PBR raster fixture</h1>
+  <p>Runs an embedded two-image GLB through the production 224-byte PBR shader and checks readback pixels against a CPU reference.</p>
+  <pre id="status" data-state="running">Running…</pre>
+  <script type="module">
+    import { runNormalOcclusionUvRasterFixture } from './terra-viewer-normal-occlusion-texture-uv-raster-gpu.browser.ts';
+    const status = document.querySelector('#status');
+    runNormalOcclusionUvRasterFixture().then(message => {
+      status.dataset.state = 'pass';
+      status.textContent = message;
+    }).catch(error => {
+      status.dataset.state = 'fail';
+      status.textContent = 'FAIL — ' + (error instanceof Error ? error.message : String(error));
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

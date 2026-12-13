@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra PBR WebGPU validation</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; }
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; background: #11151b; color: #e5edf5; }
+    h1 { font-size: 1.5rem; }
+    pre { min-height: 8em; padding: 18px; overflow: auto; border: 1px solid #485363; border-radius: 8px; white-space: pre-wrap; }
+    #status[data-state="running"] { color: #f2c66d; }
+    #status[data-state="pass"] { color: #7ee0a0; border-color: #387d52; }
+    #status[data-state="fail"] { color: #ff8b8b; border-color: #9c4444; }
+  </style>
+</head>
+<body>
+  <h1>Terra lighting · WebGPU validation</h1>
+  <p>These checks compare direct lighting, clearcoat and sheen on the active WebGPU adapter against CPU references.</p>
+  <pre id="status" data-state="running">RUNNING — requesting WebGPU adapter…</pre>
+  <script type="module" src="/tests/support/terra/pbr-browser-test.ts"></script>
+</body>
+</html>
