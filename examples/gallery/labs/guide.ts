@@ -1,6 +1,12 @@
 import type { Exhibit } from './collection';
 
 export const guides: Record<string, { goal: string; recipe: string; files: string[]; check: string }> = {
+  'fourier': {
+    goal: 'Map a spectrogram to a WebGPU particle field. Use the audio clock for delayed strands. Use smooth FFT levels for slow folds. Each peak in spectral flux launches a transverse wave and lights its crest. Keep the camera and particle depth independent of these waves. Regenerate the bundled FFT with node scripts/prepare-fourier.mjs and FFmpeg only when changing the recording.',
+    recipe: 'vfx.md',
+    files: ['fourier/main.ts', 'fourier/score.ts', 'fourier/fft.js', 'fourier/field.ts', 'fourier/field.wgsl', 'fourier/life.wgsl', 'fourier/trails.wgsl', 'common.ts'],
+    check: 'In Auto, compare Eclipse at 0:07, DNA at 0:14, Seraph at 0:24 and Bloom at 0:36. Check that the cycle restarts at 0:45. Check that the trails and light shafts move with the grains. Seek back and check the same folds return. Switch forms, mute, resume and exit while the track plays.',
+  },
   'light': {
     goal: 'Keep free flight separate from the score clock. Load the audio and score on request and synchronize camera cuts to playback time.',
     recipe: 'vfx.md',

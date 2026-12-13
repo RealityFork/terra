@@ -160,7 +160,7 @@ try {
   assert.equal(await page.locator('#symbol').textContent(), 'createTerraEcsWorld');
   await page.getByRole('link', { name: 'Gallery', exact: true }).click();
   await page.locator('#card-spiral').waitFor({ state: 'attached' });
-  assert.equal(await page.locator('.card').count(), 39);
+  assert.equal(await page.locator('.card').count(), 40);
   for (const id of scenes) assert.equal(await page.locator('#card-' + id + ' a[href="#' + id + '"]').count(), 1);
   await page.goto(new URL('gallery/credits.html', home).href);
   const original = 'https://the-light.m01-lab.workers.dev/';

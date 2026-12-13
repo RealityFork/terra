@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fourier Resonance · Terra</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./labs/fourier/style.css">
+</head>
+<body>
+<main id="scene">
+  <canvas id="field" aria-label="A three-dimensional cloud of luminous particles driven by music. Drag to rotate and scroll to zoom." tabindex="0"></canvas>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.25">
+          <ellipse cx="21" cy="21" rx="7" ry="19"/>
+          <ellipse cx="21" cy="21" rx="7" ry="19" transform="rotate(45 21 21)"/>
+          <ellipse cx="21" cy="21" rx="7" ry="19" transform="rotate(90 21 21)"/>
+          <ellipse cx="21" cy="21" rx="7" ry="19" transform="rotate(135 21 21)"/>
+        </g>
+      </svg>
+      <div><h1>Fourier Resonance</h1><p>Terra <span> / </span> WebGPU</p></div>
+    </div>
+    <nav data-standalone><a href="./" target="_parent">Gallery</a><a href="./?source=fourier" target="_blank" rel="noopener">View source ↗</a></nav>
+    <button id="clean" class="icon" aria-label="Hide controls" title="Hide controls (H)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+    </button>
+  </header>
+  <footer>
+    <div class="tools">
+      <span class="stat"><strong>196,608</strong> particles</span>
+      <div class="choices" role="group" aria-label="Particle form">
+        <button data-form="-1" aria-pressed="true">Auto</button>
+        <button data-form="3" aria-pressed="false">Eclipse</button>
+        <button data-form="5" aria-pressed="false">DNA</button>
+        <button data-form="4" aria-pressed="false">Seraph</button>
+        <button data-form="6" aria-pressed="false">Bloom</button>
+        <button data-form="0" aria-pressed="false">Halo</button>
+        <button data-form="1" aria-pressed="false">Tide</button>
+        <button data-form="2" aria-pressed="false">Knot</button>
+      </div>
+      <span class="stat"><strong>128</strong> FFT bands</span>
+    </div>
+    <div class="deck">
+      <button id="play" aria-label="Play" title="Play or pause (Space)" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path class="start" d="M7 4.8Q7 3 8.6 4L20 11q1.6 1 0 2L8.6 20Q7 21 7 19Z"/>
+          <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+        </svg>
+      </button>
+      <div class="song"><strong>Neuroglitch Protocol</strong><span>RealityFork</span></div>
+      <div class="timeline">
+        <time id="clock">0:00</time>
+        <div class="rail">
+          <svg id="wave" viewBox="0 0 900 48" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="progress"><stop id="played" stop-color="#b5ffe5"/><stop id="ahead" stop-color="#67758e"/></linearGradient></defs>
+            <path stroke="url(#progress)"/>
+          </svg>
+          <input type="range" min="0" max="182.4" step="0.05" value="0" id="seek" aria-label="Track position">
+        </div>
+        <time id="duration">3:02</time>
+      </div>
+      <button id="volume" class="icon" aria-label="Mute" title="Mute or unmute">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m16 9 6 6m-6 0 6-6"/>
+        </svg>
+      </button>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+  </footer>
+  <audio id="audio" preload="none"></audio>
+  <button id="restore" hidden>Show controls</button>
+  <div id="status" role="status">
+    <img id="stage-poster" src="/previews/fourier.webp" alt="">
+    <div><p>Preparing the spectrum…</p><a id="read-source" target="_parent" href="./?source=fourier">View source</a></div>
+  </div>
+</main>
+<script type="module" src="./labs/fourier/main.ts"></script>
+</body>
+</html>

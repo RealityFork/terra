@@ -150,5 +150,9 @@
   "previews/city.webp": {
     "bytes": 51828,
     "sha256": "08863b86d16c24142ec462ec0cf4d770a12c5c919e73f84fa2112147ae710598"
+  },
+  "previews/fourier.webp": {
+    "bytes": 289326,
+    "sha256": "8b063712a398a0125f0283e6f69ef2fd402d02dc476726bf8a4c9507d473fc4f"
   }
 }

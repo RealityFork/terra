@@ -1,10 +1,10 @@
 [![Terra, a WebGPU 3D engine for AI agents](docs/terra-cover.jpg)](https://realityfork.github.io/terra/)
 
-**[Website](https://realityfork.github.io/terra/)　·　[Live gallery · 39 demos](https://realityfork.github.io/terra/gallery/)　·　[API index](https://realityfork.github.io/terra/api.html)　·　[Agent instructions](AGENTS.md)**
+**[Website](https://realityfork.github.io/terra/)　·　[Live gallery · 40 demos](https://realityfork.github.io/terra/gallery/)　·　[API index](https://realityfork.github.io/terra/api.html)　·　[Agent instructions](AGENTS.md)**
 
 **Terra is a TypeScript 3D engine built for AI coding agents.** Describe what you want to see. Your agent can look up the API for this exact build, adapt a working scene and check the result against a concrete test.
 
-## Explore 39 scenes
+## Explore 40 scenes
 
 **[Open the live gallery on GitHub Pages →](https://realityfork.github.io/terra/gallery/)**
 

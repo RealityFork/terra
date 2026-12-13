@@ -17,14 +17,14 @@ let browser;
 // Capture the same moment of each live scene regardless of display refresh.
 // Only the pilot capture page is affected. Its GPU simulation and render loop
 // run normally, with a fixed 60 Hz presentation clock that stops at the shot.
-const pilots = new Map([['spotlight', 240], ['tidal-cell', 143], ['cloudlift', 462], ['black-fairway', 141]]);
+const pilots = new Map([['spotlight', 240], ['tidal-cell', 143], ['cloudlift', 462], ['black-fairway', 141], ['fourier', 2]]);
 const pilotsOnly = process.argv.includes('--pilots');
 const pilot = process.argv.find(arg => arg.startsWith('--pilot='))?.slice(8);
 if (pilot !== undefined) assert.ok(pilots.has(pilot), 'Unknown pilot: ' + pilot);
 
 async function installCaptureClock(page) {
   await page.addInitScript(frames => {
-    const id = location.pathname.endsWith('/black-fairway.html') ? 'black-fairway' : new URLSearchParams(location.search).get('demo');
+    const id = new URLSearchParams(location.search).get('demo') ?? location.pathname.split('/').pop().replace(/\.html$/, '');
     const limit = frames[id];
     if (!limit) return;
     const schedule = window.requestAnimationFrame.bind(window);
@@ -47,7 +47,7 @@ async function capturePilot(page, id) {
   await assertWebGPU(page, false);
   if (id === 'spotlight') await page.locator('.readout').filter({ hasText: 'Wings aligned' }).waitFor();
   if (id === 'cloudlift') await page.locator('.readout').filter({ hasText: '1/1 markers' }).waitFor();
-  if (id === 'black-fairway') await page.locator('#scene').evaluate(scene => scene.classList.add('clean'));
+  if (id === 'black-fairway' || id === 'fourier') await page.locator('#scene').evaluate(scene => scene.classList.add('clean'));
   const bytes = await page.locator('canvas').screenshot({ type: 'png' });
   const image = await page.evaluate(async png => {
     const bitmap = await createImageBitmap(await (await fetch('data:image/png;base64,' + png)).blob());
@@ -107,6 +107,11 @@ async function verifyPilotReentry(page, id) {
     await page.locator('.readout').filter({ hasText: 'Wings aligned' }).waitFor();
     await page.locator('canvas').press('ArrowRight');
     assert.equal(await page.getByRole('slider', { name: 'Lamp position' }).inputValue(), '2');
+  } else if (id === 'fourier') {
+    assert.equal(await page.getAttribute('#audio', 'src'), null);
+    assert.equal(await page.getAttribute('#scene', 'data-time'), '0.000');
+    await page.click('[data-form="2"]');
+    await page.locator('#scene[data-shape="Knot"]').waitFor();
   } else {
     await page.getByRole('button', { name: 'Resume', exact: true }).click();
     await sceneReady(page);
@@ -130,6 +135,55 @@ async function verifyPilotFallback(browser, home) {
 }
 
 async function exercise(page, id) {
+  if (id === 'fourier') {
+    const scene = page.locator('#scene');
+    const audio = page.locator('#audio');
+    assert.equal(await audio.getAttribute('src'), null);
+    assert.equal(await scene.getAttribute('data-particles'), '196608');
+    assert.equal(await scene.getAttribute('data-shape'), 'Eclipse');
+    const scrub = async (value, shape) => {
+      await page.locator('#seek').fill(String(value));
+      await page.waitForFunction(([s, t]) => {
+        const { shape, time } = document.querySelector('#scene').dataset;
+        return shape === s && Math.abs(Number(time) - t) < .05;
+      }, [shape, value]);
+      return scene.getAttribute('data-levels');
+    };
+    const eclipse = await scrub(7, 'Eclipse');
+    assert.notEqual(await scrub(14, 'DNA'), eclipse);
+    const wings = await scrub(24, 'Seraph');
+    assert.notEqual(await scrub(36, 'Bloom'), wings);
+    await scrub(48, 'Eclipse');
+    await scrub(80, 'Bloom');
+    await scrub(115, 'Seraph');
+    await scrub(170, 'Bloom');
+    assert.equal(await scrub(24, 'Seraph'), wings);
+    assert.equal(await scrub(7, 'Eclipse'), eclipse);
+    assert.equal(await scene.locator('button[data-form="3"]').getAttribute('aria-current'), 'true');
+    await page.click('#volume');
+    assert.ok(await audio.evaluate(a => a.muted));
+    await page.click('#play');
+    await page.waitForFunction(() => document.querySelector('#audio').currentTime > 7.15);
+    await page.click('#play');
+    assert.ok(await audio.evaluate(a => a.paused));
+    await scrub(61, 'DNA');
+    await page.click('[data-form="0"]');
+    await page.locator('#scene[data-shape="Halo"]').waitFor();
+    await page.click('[data-form="4"]');
+    await page.locator('#scene[data-shape="Seraph"]').waitFor();
+    await page.click('[data-form="1"]');
+    await scene.locator('button[data-form="1"][aria-pressed=true]').waitFor();
+    await page.locator('#scene[data-shape="Tide"]').waitFor();
+    await page.click('#clean');
+    assert.ok(await page.locator('footer').isHidden());
+    await page.keyboard.press('Escape');
+    await page.click('#play');
+    await page.waitForFunction(() => document.querySelector('#audio').currentTime > 61.1);
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false })));
+    assert.ok(await audio.evaluate(a => a.paused && !a.hasAttribute('src')));
+    await page.reload();
+    await sceneReady(page);
+  }
   if (id === 'light') {
     await assertWebGPU(rendererFrame(page), false);
     assert.equal(await page.locator('#audio').getAttribute('src'), null);

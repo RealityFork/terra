@@ -49,6 +49,7 @@ kbd { font: 13px/1.45 var(--mono); display: inline-block; padding: 0 6px; border
 #hero {
   position: absolute; height: 100%; width: 58%; right: 0; top: 0; z-index: -1;
   object-fit: cover; transition: transform .6s cubic-bezier(.16,1,.3,1);
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
 }
 .feature:has(a:hover) #hero { transform: scale(1.025) }
 .intro { width: 46%; padding-left: 1px }
@@ -56,7 +57,7 @@ kbd { font: 13px/1.45 var(--mono); display: inline-block; padding: 0 6px; border
 .label { color: var(--lime); gap: 10px }
 .label i { display: block; width: 22px; height: 2px; background: currentColor }
 .label span { color: #73757a }
-#title { font-size: clamp(56px, 7.3vw, 110px); font-weight: 600; letter-spacing: -.06em; line-height: 1.04; margin: 20px 0 }
+#title { font-size: clamp(54px, 7.1vw, 105px); font-weight: 600; letter-spacing: -.06em; line-height: 1.04; margin: 20px 0 }
 .intro p { font-size: clamp(16px, 1.38vw, 20px); color: #bebfc8; max-width: 22em; line-height: 1.5; text-wrap: pretty }
 .actions { margin-top: 32px; gap: 12px }
 .button, .square {
@@ -226,7 +227,7 @@ code { display: block; padding-left: 3.3em; counter-reset: row; font-family: inh
   #search kbd, #search span, #detail { display: none }
   #info { font-size: 13px }
   .feature { flex-direction: column; align-items: stretch; padding: 0 0 26px }
-  #hero { position: relative; width: 100%; height: auto; aspect-ratio: 1.55; max-height: 320px; margin: 8px 0 14px }
+  #hero { position: relative; mask-image: none; width: 100%; height: auto; aspect-ratio: 1.55; max-height: 320px; margin: 8px 0 14px }
   .intro { width: 100% }
   .label { font-size: 11px }
   #title { font-size: clamp(50px, 13vw, 66px); margin: 12px 0 }

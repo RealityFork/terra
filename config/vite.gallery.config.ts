@@ -39,6 +39,7 @@ export default defineConfig({
         stage: path('examples/gallery/stage.html'),
         runner: path('examples/gallery/runner.html'),
         'black-fairway': path('examples/gallery/black-fairway.html'),
+        fourier: path('examples/gallery/fourier.html'),
         'tokyo': path('examples/gallery/tokyo.html'),
         'light': path('examples/gallery/light.html'),
         'light-player': path('examples/gallery/light-player.html'),

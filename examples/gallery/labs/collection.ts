@@ -12,6 +12,12 @@ export type Exhibit = {
 
 const exhibits: Exhibit[] = [
   {
+    id: 'fourier', title: 'Fourier Resonance', category: 'Effects', detail: '128 FFT bands · 196,608 particles',
+    keywords: 'Fourier transform spectrum sound music GPU particles audio Neuroglitch Protocol eclipse halo tide knot seraph butterfly wings wave DNA flower bloom',
+    text: 'Watch a black hole unwind into DNA, spread butterfly wings and blossom into a garden. Follow the waves of Neuroglitch Protocol or explore seven shapes at your own pace.',
+    page: 'fourier.html', poster: 'previews/fourier.webp',
+  },
+  {
     id: 'kinetic-foundry', title: 'Kinetic Foundry', category: 'Simulation', detail: '60,000 spheres · GPU collisions',
     keywords: 'compute shaders, collisions, particles bubbles gpu physics', text: 'Guide a glowing opal through up to 60,000 spheres. Compare all-pairs GPU collisions with the original WebGPU experiment.',
     page: 'stage.html?demo=kinetic-foundry', poster: 'previews/kinetic-foundry.webp',

@@ -3,8 +3,11 @@ import { collection, type Exhibit } from './labs/collection';
 
 export type Card = GalleryEntry | Exhibit;
 export const exhibits = collection(import.meta.env.MODE === 'collection');
-// The player, finder and cards must agree on one order, including the optional online scene.
-export const library: Card[] = [...scenes.slice(0, 4), ...exhibits.slice(0, 6), ...scenes.slice(4), ...exhibits.slice(6)];
+// The first exhibit leads the banner, finder and player. Keep its card for filtered views.
+export const featured = exhibits[0]!;
+export const library: Card[] = [
+  featured, ...scenes.slice(0, 4), ...exhibits.slice(1, 7), ...scenes.slice(4), ...exhibits.slice(7),
+];
 export function searchable(entry: Card) {
   return [entry.id, entry.title, entry.detail, entry.category, entry.keywords, 'text' in entry ? entry.text : ''].join(' ').toLowerCase();
 }
@@ -70,7 +73,7 @@ export function buildCards(container: HTMLElement, filters: HTMLElement, showCod
     selection = library.filter((entry, i) => {
       const match = (category === 'All' || entry.category === category) && matches(search[i], query.value);
       // The unfiltered gallery already shows the first scene in its feature.
-      cards[i].hidden = !match || (!restricted && i === 0);
+      cards[i].hidden = !match || (!restricted && entry === featured);
       return match;
     });
     document.getElementById('listing-name')!.textContent = restricted ? 'Results' : 'More scenes';

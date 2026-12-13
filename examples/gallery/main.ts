@@ -1,8 +1,7 @@
 import type { play } from './player';
 import type { SceneAction } from './stage';
-import { scenes } from './catalog';
 import { openExhibit, sceneNavigation } from './navigation';
-import { buildCards, preview, library, type Card } from './cards';
+import { buildCards, preview, library, featured, type Card } from './cards';
 import { sourceViewer } from './source';
 import { sceneFinder } from './finder';
 
@@ -48,7 +47,9 @@ let active: Awaited<ReturnType<typeof play>> | undefined;
 let transition = Promise.resolve();
 let preparation: AbortController | undefined;
 
-preview(el('#hero'), 'solar');
+preview(el('#hero'), featured.id);
+el('#title').textContent = featured.title;
+el<HTMLAnchorElement>('.feature .primary').href = '#' + featured.id;
 const scope = buildCards(el('.cards'), el('#filters'), showCode);
 const navigation = sceneNavigation(scope, entry => navigate('#' + entry.id));
 const suspended = () => paused || files.open || finder.open;
@@ -77,7 +78,7 @@ el('#share').onclick = async () => {
   clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => { notice.textContent = ''; }, 2300);
 };
-el('#source').onclick = () => showCode(scenes[0]);
+el('#source').onclick = () => showCode(featured);
 el('#scene-code').onclick = () => {
   active?.pause(true);
   if (selected) showCode(selected);
@@ -381,9 +382,9 @@ route();
 const requested = new URLSearchParams(location.search).get('source');
 const sample = library.find(entry => entry.id === requested);
 if (sample && !location.hash) {
-  const featured = sample === scenes[0];
-  history.replaceState(null, '', location.pathname + (featured ? '' : '#card-' + sample.id));
-  const trigger = featured ? el('#source') : el('#card-' + sample.id + ' button');
+  const isFeatured = sample === featured;
+  history.replaceState(null, '', location.pathname + (isFeatured ? '' : '#card-' + sample.id));
+  const trigger = isFeatured ? el('#source') : el('#card-' + sample.id + ' button');
   trigger.focus();
   showCode(sample);
 }

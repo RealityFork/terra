@@ -334,5 +334,9 @@
   "sponza/metadata.json": {
     "bytes": 530,
     "sha256": "1a4a8b80b6e0298f844d28fef25e92b27d654859cce8f003ef871c2e008d53c2"
+  },
+  "light/neuroglitch-fft.bin": {
+    "bytes": 700416,
+    "sha256": "11f8540a7915296c5a707e49bdba48a77b54caf06555d4cf86c5a7424753cc34"
   }
 }

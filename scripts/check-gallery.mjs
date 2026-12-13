@@ -47,7 +47,7 @@ try {
   const allCards = await page.locator('.cards a').count();
   const links = await page.locator('.cards a').evaluateAll(all => all.map(a => a.hash.slice(1)));
   assert.equal(new Set(links).size, allCards);
-  assert.equal(allCards, 39);
+  assert.equal(allCards, 40);
   assert.equal(await page.locator('.card .scope').count(), 0);
   const core = await page.locator('.card[data-player="core"] a').evaluateAll(all => all.map(a => a.hash.slice(1)));
   assert.deepEqual(core, ['solar', 'caldera', 'spiral', 'cascade', 'wave', 'island', 'pulse', 'drift', 'bloom', 'studio']);
@@ -58,7 +58,20 @@ try {
     assert.equal(await page.locator('#message').textContent(), '', errors.join('\n') || 'No live WebGPU frame');
     assert.equal(await canvas.isVisible(), true);
   }
-  await page.locator('main a').first().click();
+  assert.equal(links[0], 'fourier');
+  assert.equal(await page.textContent('#title'), 'Fourier Resonance');
+  assert.equal(await page.getAttribute('.feature .primary', 'href'), '#fourier');
+  assert.ok(await page.locator('#card-fourier').isHidden());
+  assert.equal(await page.locator('.card:visible').first().getAttribute('id'), 'card-solar');
+  await page.click('#source');
+  await page.locator('#copy:enabled').waitFor();
+  assert.equal(await page.textContent('#files select option:checked'), 'fourier/main.ts');
+  await page.keyboard.press('Escape');
+  await page.click('.feature .primary');
+  await page.waitForURL('**/#fourier');
+  await page.frameLocator('#exhibit').locator('#status[data-state=ready]').waitFor({ state: 'attached' });
+  assert.equal(await page.textContent('#position'), '1 / ' + allCards);
+  await page.click('#next-scene');
   await ready();
   console.log('WebGPU adapter', await assertWebGPU(page, software));
   for (const [i, id] of core.entries()) {
