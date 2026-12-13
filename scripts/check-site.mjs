@@ -163,6 +163,16 @@ try {
   assert.equal(await page.locator('.card').count(), 39);
   for (const id of scenes) assert.equal(await page.locator('#card-' + id + ' a[href="#' + id + '"]').count(), 1);
   await page.goto(new URL('gallery/credits.html', home).href);
+  const original = 'https://the-light.m01-lab.workers.dev/';
+  assert.equal(await page.locator('#the-light a').first().getAttribute('href'), original);
+  assert.match(await page.textContent('#the-light'), /Mariusz Mitkow/);
+  const demo = await page.evaluate(async () => {
+    const html = await fetch('./light.html').then(response => response.text());
+    const caption = new DOMParser().parseFromString(html, 'text/html').querySelector('figcaption');
+    return [caption.querySelector('a').getAttribute('href'), caption.textContent];
+  });
+  assert.equal(demo[0], original);
+  assert.match(demo[1], /Mariusz Mitkow/);
   await page.locator('#three-license').filter({ hasText: 'MIT' }).waitFor({ state: 'attached' });
   assert.equal(await page.locator('#sponza-license').evaluate(a => fetch(a.href).then(r => r.status)), 200);
   if (blockedOrigins.size) console.warn('Blocked external origins during site test:', blockedOrigins.size);

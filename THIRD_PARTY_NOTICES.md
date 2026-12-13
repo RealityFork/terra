@@ -1,5 +1,14 @@
 # Third-party notices
 
+## Demo gallery
+
+The gallery is distributed separately from the engine package. The engine's MIT license does not grant rights to third-party demo assets.
+
+- **The Light of Terra** is adapted from [The Light](https://the-light.m01-lab.workers.dev/) by [Mariusz Mitkow](https://x.com/MariuszMitkow). The files in `examples/gallery/labs/light/reference/` include ports of the original camera, configuration, noise, orb motion and particle initialization. RealityFork adapted the scene for Terra and added music synchronization. RealityFork created *Neuroglitch Protocol* with Suno.
+- **Global Illumination** includes [Sponza](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Sponza), © 2016 Crytek. The [upstream license notice](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/Sponza/LICENSE.md) distinguishes the CRYENGINE terms for the scene files from the CC BY 4.0 metadata.
+
+See `examples/gallery/credits.html` in the repository for the complete gallery credits.
+
 ## watlas / xatlas
 
 The static GI UV unwrapper uses [watlas](https://github.com/toji/watlas), a WebAssembly wrapper around [xatlas](https://github.com/jpcy/xatlas).
