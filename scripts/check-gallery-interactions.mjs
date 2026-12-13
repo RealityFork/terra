@@ -91,11 +91,22 @@ export async function checkTouch(page, url) {
   console.log('PASS direct link, touch launch and scoring at 360×740');
 }
 
+async function filterCategory(page, name) {
+  const picker = page.locator('#category-picker');
+  if (await picker.isVisible()) {
+    await picker.selectOption({ value: name });
+  } else {
+    await page.locator('#filters').getByRole('button', { name, exact: true }).click();
+  }
+  // Both controls must keep the selection if the viewport changes.
+  assert.equal(await picker.inputValue(), name);
+  assert.deepEqual(await page.locator('#filters button[aria-pressed=true]').allTextContents(), [name]);
+}
+
 export async function checkCatalog(page, ready) {
-  const filter = name => page.locator('#filters').getByRole('button', { name, exact: true }).click();
   await page.click('#browse-scenes');
   await page.getByRole('button', { name: 'List view' }).click();
-  await filter('Simulation');
+  await filterCategory(page, 'Simulation');
   const results = page.locator('.card:visible');
   const count = await results.count();
   const water = page.locator('#card-tidal-cell a');
@@ -135,8 +146,7 @@ export async function checkCatalog(page, ready) {
 }
 
 export async function checkDiscovery(page, ready) {
-  const filter = name => page.locator('#filters').getByRole('button', { name, exact: true }).click();
-  await filter('Simulation');
+  await filterCategory(page, 'Simulation');
   assert.deepEqual(await page.locator('.card:visible strong').allTextContents(), ['Spiral Atlas', 'Cascade', 'Kinetic Foundry', 'Kinetic Meteorites', 'Tidal Cell']);
   const codeButton = page.getByRole('button', { name: 'View Cascade code' });
   await codeButton.press('Enter');
@@ -147,14 +157,18 @@ export async function checkDiscovery(page, ready) {
   assert.notEqual(await page.locator('#wrap').getAttribute('aria-pressed'), wrapped);
   await page.keyboard.press('Escape');
   await focused(codeButton);
-  await filter('All');
+  await filterCategory(page, 'All');
 
-  await page.keyboard.press('/');
+  // Native selects handle typing themselves. Open the finder from its button on narrow screens.
+  const compact = await page.locator('#category-picker').isVisible();
+  const opener = page.locator(compact ? '#search' : '#filters button[aria-pressed=true]');
+  if (compact) await opener.click();
+  else await page.keyboard.press('/');
   const search = page.locator('#finder input');
   await focused(search);
   await search.fill('physics');
   await search.press('Escape');
-  await focused(page.locator('#filters button[aria-pressed=true]'));
+  await focused(opener);
   await page.keyboard.press('/');
   await search.fill('no-such-scene');
   assert.ok(await page.locator('#finder p').isVisible());
