@@ -1,19 +1,22 @@
-[![Terra, a WebGPU 3D engine for AI agents](docs/terra-cover.jpg)](#run-the-website)
+[![Terra, a WebGPU 3D engine for AI agents](docs/terra-cover.jpg)](https://realityfork.github.io/terra/)
 
-**[Website](#run-the-website)　·　[39 demos](#explore-39-scenes)　·　[API index](docs/agent/index.md#find-a-public-api)　·　[Agent instructions](AGENTS.md)**
+**[Website](https://realityfork.github.io/terra/)　·　[Live gallery · 39 demos](https://realityfork.github.io/terra/gallery/)　·　[API index](https://realityfork.github.io/terra/api.html)　·　[Agent instructions](AGENTS.md)**
 
 **Terra is a TypeScript 3D engine built for AI coding agents.** Describe what you want to see. Your agent can look up the API for this exact build, adapt a working scene and check the result against a concrete test.
 
-## Run the website
+## Explore 39 scenes
 
-Use Node.js 22. From the repository root, run
+**[Open the live gallery on GitHub Pages →](https://realityfork.github.io/terra/gallery/)**
 
-```sh
-npm ci
-npm run demo:site
-```
+Pick a scene to run it in your browser. Live rendering uses WebGPU. Previews, source code and agent briefs are available on any device.
 
-Open the address printed by Vite. Drag **Solar Knot** to rotate it, switch to **Spiral Atlas** or **Caldera**, or open the gallery. The site includes a searchable TypeScript API index. Live scenes need WebGPU. Previews, source and agent briefs work without it.
+[![Spiral Atlas](examples/gallery/previews/spiral.jpg)](https://realityfork.github.io/terra/gallery/#spiral) | [![Caldera](examples/gallery/previews/caldera.jpg)](https://realityfork.github.io/terra/gallery/#caldera) | [![Cascade](examples/gallery/previews/cascade.jpg)](https://realityfork.github.io/terra/gallery/#cascade)
+:---:|:---:|:---:
+**Spiral Atlas** · 32,768 stars on the GPU | **Caldera** · HDR lighting and terrain | **Cascade** · Fixed-step physics
+
+Fly through [Million Relics](https://realityfork.github.io/terra/gallery/#million) to see GPU level of detail in action, or play [Gatebreaker](https://realityfork.github.io/terra/gallery/#gatebreaker) to explore the game runtime and ECS.
+
+To adapt a scene, select **View code → Agent brief → Copy** and paste the brief into your coding agent with the change you want.
 
 ## Give your agent a first task
 
@@ -28,15 +31,16 @@ Show me the result and tell me what you tested.
 
 The instructions are **already in the repository**. [Eight skills](.agents/skills) cover setup, rendering, animation, lighting, VFX, gameplay, performance and migration. [Scenarios](docs/agent/scenarios.md) connect a request to the relevant code and a way to verify it.
 
-## Explore 39 scenes
+## Run the website
 
-Choose a scene and select **View code → Agent brief → Copy**. Paste the brief into your agent and add what you want to change. For just the [gallery](examples/gallery), use `npm run demo:gallery` after installing dependencies.
+To run the [website](https://realityfork.github.io/terra/) locally, use Node.js 22 and run these commands from the repository root.
 
-[![Spiral Atlas](examples/gallery/previews/spiral.jpg)](examples/gallery/spiral.ts) | [![Caldera](examples/gallery/previews/caldera.jpg)](examples/gallery/caldera.ts) | [![Cascade](examples/gallery/previews/cascade.jpg)](examples/gallery/cascade.ts)
-:---:|:---:|:---:
-**Spiral Atlas** · 32,768 stars on the GPU | **Caldera** · HDR lighting and terrain | **Cascade** · Fixed-step physics
+```sh
+npm ci
+npm run demo:site
+```
 
-Terra handles repeated geometry with instancing and GPU level of detail. [Million Relics](examples/gallery/labs/million/flight.ts) puts both to work. Use the renderer on its own, or add the [game runtime and ECS](examples/gallery/labs/gatebreaker/simulation.ts) for interactive worlds.
+Open the address printed by Vite. To run just the [gallery](https://realityfork.github.io/terra/gallery/), use `npm run demo:gallery` after installing dependencies.
 
 ## Moving an existing project?
 
@@ -69,4 +73,4 @@ The result includes the public import, declaration location and, where available
 
 </details>
 
-[Alpha status](docs/release-alpha.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Engine license · MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Demo credits](examples/gallery/credits.html)
+[Alpha status](docs/release-alpha.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Engine license · MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Demo credits](https://realityfork.github.io/terra/gallery/credits.html)
