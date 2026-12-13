@@ -2,6 +2,9 @@ name: Terra checks
 
 on:
   push:
+    # Each dependency update already runs the full matrix on its pull request.
+    branches-ignore:
+      - 'dependabot/**'
   pull_request:
   workflow_dispatch:
 
