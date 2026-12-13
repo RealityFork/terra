@@ -10,8 +10,8 @@ export const guides: Record<string, { goal: string; recipe: string; files: strin
   'black-fairway': {
     goal: 'Sample the sea spectrum at the hull. Keep buoyancy, surface shading and bow spray on the same clock.',
     recipe: 'effect-patterns.md',
-    files: ['black-fairway/main.ts', 'black-fairway/water.ts', 'black-fairway/sea.wgsl', 'black-fairway/camera.ts', 'black-fairway/spectrum.js', 'black-fairway/spray.js', 'black-fairway/three/main.js', 'black-fairway/three/ocean.js'],
-    check: 'Orbit the hull, vary the swell and inspect the waterline from both sides. Switch to Three.js and back using the same ship.',
+    files: ['black-fairway/main.ts', 'black-fairway/water.ts', 'black-fairway/sea.wgsl', 'black-fairway/camera.ts', 'black-fairway/spectrum.js', 'black-fairway/spray.js'],
+    check: 'Orbit the hull, vary the swell and inspect the waterline from both sides. Pause the waves, switch to the bow camera and resume the voyage.',
   },
   'gatebreaker': {
     goal: 'Separate fixed-step movement and impacts from rendering. Use the same ECS session for keyboard input and touch controls.',

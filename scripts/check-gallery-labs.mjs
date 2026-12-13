@@ -140,9 +140,16 @@ async function exercise(page, id) {
   }
   if (id === 'black-fairway') {
     await assertWebGPU(page, false);
-    await page.getByRole('link', { name: 'Three.js' }).click();
-    await page.locator('#status').filter({ hasText: 'Galleon at sea' }).waitFor();
-    await page.getByRole('link', { name: 'Terra', exact: true }).click();
+    assert.equal(await page.locator('nav[aria-label="Rendering engine"]').count(), 0);
+    await page.getByRole('button', { name: 'Storm', exact: true }).click();
+    await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.sea) > 1.1);
+    await page.click('#pause');
+    const time = await page.getAttribute('#scene', 'data-time');
+    await page.getByRole('button', { name: 'Bow', exact: true }).click();
+    assert.equal(await page.getAttribute('[data-view="1"]', 'aria-pressed'), 'true');
+    assert.equal(await page.getAttribute('#scene', 'data-time'), time);
+    await page.click('#pause');
+    await page.waitForFunction(last => Number(document.querySelector('#scene').dataset.time) > last, Number(time));
   }
   if (id === 'gatebreaker') {
     await page.click('#action');

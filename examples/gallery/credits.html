@@ -35,10 +35,9 @@
       bakes skinned meshes into their rest poses and omits the ambient occlusion map from the second UV set.</p>
     <h1>Worlds, characters and sound</h1>
     <ul>
-      <li><strong>Black Fairway</strong> features The Black Wake, an original galleon by RealityFork.
-        The model was built procedurally in Blender with Python. Terra and Three.js load the same GLB
-        with 173,154 triangles, 17 material groups and four embedded textures.
-        <details><summary>Three.js license</summary><pre id="three-license"></pre></details></li>
+      <li id="black-fairway"><strong>Black Fairway</strong> features The Black Wake, an original galleon by RealityFork.
+        The model was built procedurally in Blender with Python. Terra renders the GLB with
+        173,154 triangles, 17 material groups and four embedded textures.</li>
       <li>RealityFork created Runner, Infantry and Shieldbearer for IdleTowerD using Tripo.
         Gatebreaker, Lookout and Crowd Clash use these character models and their original Run and Idle animations.</li>
       <li>Global Illumination uses the <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Sponza">Sponza atrium</a>, © 2016 Crytek, distributed by Khronos.
@@ -58,9 +57,7 @@
     </ul>
     <script type="module">
       import sponza from './assets/sponza/LicenseRef-CRYENGINE-Agreement.txt?url&no-inline';
-      import three from '../../node_modules/three/LICENSE?raw';
       document.querySelector('#sponza-license').href = sponza;
-      document.querySelector('#three-license').textContent = three;
     </script>
     <h1>Scene inspiration</h1>
     <ul>

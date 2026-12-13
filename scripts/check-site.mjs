@@ -173,7 +173,13 @@ try {
   });
   assert.equal(demo[0], original);
   assert.match(demo[1], /Mariusz Mitkow/);
-  await page.locator('#three-license').filter({ hasText: 'MIT' }).waitFor({ state: 'attached' });
+  assert.match(await page.textContent('#black-fairway'), /The Black Wake/);
+  const ship = await page.evaluate(async () => {
+    const html = await fetch('./black-fairway.html').then(response => response.text());
+    return new DOMParser().parseFromString(html, 'text/html').body.textContent;
+  });
+  assert.match(ship, /Terra WebGPU/);
+  assert.doesNotMatch(ship, /Three\.js/i);
   assert.equal(await page.locator('#sponza-license').evaluate(a => fetch(a.href).then(r => r.status)), 200);
   if (blockedOrigins.size) console.warn('Blocked external origins during site test:', blockedOrigins.size);
   assert.deepEqual(errors, []);
