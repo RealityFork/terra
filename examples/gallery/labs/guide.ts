@@ -8,10 +8,10 @@ export const guides: Record<string, { goal: string; recipe: string; files: strin
     check: 'Steer without loading the track. Start the soundtrack, seek, change the particle budget, then leave the scene and verify the audio stops.',
   },
   'black-fairway': {
-    goal: 'Sample the sea spectrum at the hull. Keep buoyancy, surface shading and bow spray on the same clock.',
+    goal: 'Sample the same spectral waves at the hull and the camera. Bake a shared sky for the water and its reflections, then shade the wake from the foam history.',
     recipe: 'effect-patterns.md',
-    files: ['black-fairway/main.ts', 'black-fairway/water.ts', 'black-fairway/sea.wgsl', 'black-fairway/camera.ts', 'black-fairway/spectrum.js', 'black-fairway/spray.js'],
-    check: 'Orbit the hull, vary the swell and inspect the waterline from both sides. Pause the waves, switch to the bow camera and resume the voyage.',
+    files: ['black-fairway/main.ts', 'black-fairway/water.ts', 'black-fairway/sea.wgsl', 'black-fairway/horizon.wgsl', 'black-fairway/camera.ts', 'black-fairway/spectrum.js', 'black-fairway/spray.js'],
+    check: 'Try Waterline in a storm. Pause, switch from Sunset to Moonlight and check the same crests glow. Orbit to the stern to see the wake, then resume.',
   },
   'gatebreaker': {
     goal: 'Separate fixed-step movement and impacts from rendering. Use the same ECS session for keyboard input and touch controls.',

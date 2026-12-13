@@ -4,7 +4,7 @@ import modelUrl from '../../assets/ocean/ship.glb?url&no-inline';
 import { createSeaSpectrum, shipSpeed } from './spectrum.js';
 import { createSpray } from './spray.js';
 import { createShipCamera } from './camera.ts';
-import { createWater, sunlight, type OceanState } from './water.ts';
+import { createWater, sunlight, moonlight, type OceanState } from './water.ts';
 
 const scene = document.querySelector<HTMLElement>('#scene')!;
 const canvas = scene.querySelector('canvas')!;
@@ -12,15 +12,33 @@ const loading = scene.querySelector<HTMLDivElement>('#status')!;
 const message=loading.querySelector('p')!;
 const seaButtons = [...scene.querySelectorAll<HTMLButtonElement>('[data-sea]')];
 const viewButtons = [...scene.querySelectorAll<HTMLButtonElement>('[data-view]')];
+const lightButtons = [...scene.querySelectorAll<HTMLButtonElement>('[data-light]')];
 const pause = scene.querySelector<HTMLButtonElement>('#pause')!;
 const cinema = scene.querySelector<HTMLButtonElement>('#cinema')!;
 const restore = scene.querySelector<HTMLButtonElement>('#restore')!;
 const sky=[.058,.083,.115] as const;
-const light=[
-  {kind:'directional',light:{directionToLight:sunlight,irradiance:[2.72,1.40,.69]}},
-  {kind:'directional',light:{directionToLight:[.34,.62,.71],irradiance:[2.18,1.71,1.33]}},
+const sunset=[
+  {kind:'directional',light:{directionToLight:sunlight,irradiance:[3.92,1.77,.67]}},
+  {kind:'directional',light:{directionToLight:[.34,.62,.71],irradiance:[2.24,1.75,1.35]}},
   {kind:'directional',light:{directionToLight:[-.47,.80,.36],irradiance:[.73,1.01,1.35]}},
 ] as const;
+// Lantern positions are local to the glTF hull. Use the same transform as
+// the ship so their pools of light stay attached during pitch and roll.
+function nightLights(world:Float32Array){
+  const lantern=(x:number,y:number,z:number)=>({
+    kind:'point' as const,
+    light:{
+      position:[0,1,2].map(i=>world[i]!*x+world[i+4]!*y+world[i+8]!*z+world[i+12]!) as [number,number,number],
+      intensity:[42,12,2.1] as const,range:8,
+    },
+  });
+  return [
+    {kind:'directional',light:{directionToLight:moonlight,irradiance:[1.13,1.96,3.54]}},
+    {kind:'directional',light:{directionToLight:[.34,.62,.71],irradiance:[.42,.74,1.23]}},
+    lantern(-4.2,7.8,-16.9),lantern(4.2,7.8,-16.9),lantern(0,8.5,-17.9),
+    lantern(-1.35,5.1,15.8),lantern(1.35,5.1,15.8),
+  ] as const;
+}
 const states=[.28,1,1.69] as const;
 
 function pressed(buttons: readonly HTMLButtonElement[], active?: HTMLButtonElement) {
@@ -82,17 +100,30 @@ async function boot() {
     const spectrum=createSeaSpectrum();
     const spray=createSpray(spectrum);
     const camera=createShipCamera(canvas,signal,()=>pressed(viewButtons));
-    const state: OceanState={z:0,y:0,pitch:0,roll:0,strength:1,time:0};
+    const state: OceanState={z:0,y:0,pitch:0,roll:0,strength:1,time:0,night:false};
+    let world=transform([0,0,0],[1,1,1]);
     const hull={position:{y:0,z:0},rotation:{x:0,z:0}};
-    let targetSea=1, paused=false, first=true, last=performance.now();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let targetSea=1, paused=reduced, first=true, last=performance.now();
+    function syncPause(){
+      pause.textContent=paused?'Resume':'Pause';
+      pause.setAttribute('aria-pressed',String(paused));
+    }
+    syncPause();
     seaButtons.forEach((button,i)=>button.addEventListener('click',()=>{
-      targetSea=states[i]!; pressed(seaButtons,button);
+      targetSea=states[i]!;
+      if(paused)state.strength=targetSea;
+      pressed(seaButtons,button);
+    },{signal}));
+    lightButtons.forEach(button=>button.addEventListener('click',()=>{
+      state.night=button.dataset.light==='night';
+      pressed(lightButtons,button);
     },{signal}));
     viewButtons.forEach((button,i)=>button.addEventListener('click',()=>{
       camera.setPlan(i); pressed(viewButtons,button);
     },{signal}));
     pause.addEventListener('click',()=>{
-      paused=!paused; pause.textContent=paused?'Resume':'Pause'; pause.setAttribute('aria-pressed',String(paused));
+      paused=!paused; syncPause();
     },{signal});
     function setClean(value:boolean) {
       scene.classList.toggle('clean',value); restore.hidden=!value;
@@ -122,7 +153,7 @@ async function boot() {
           if(before)void render.device.queue.onSubmittedWorkDone().then(()=>before.dispose(),()=>before.dispose());
         }
         if(!paused)state.time+=dt;
-        state.strength+=(targetSea-state.strength)*(1-Math.exp(-1.7*dt));
+        if(!paused)state.strength+=(targetSea-state.strength)*(1-Math.exp(-1.7*dt));
         const changed=spectrum.update(state.time,state.strength,paused?0:dt);
         if(changed) {
           ocean.upload(spectrum.fields);
@@ -131,14 +162,16 @@ async function boot() {
           const bow=heightAt(0,z+12), stern=heightAt(0,z-12);
           const port=(heightAt(-3.7,z+4)+heightAt(-3.7,z-4))*.5;
           const starboard=(heightAt(3.7,z+4)+heightAt(3.7,z-4))*.5;
-          const blend=first ? 1 : 1-Math.exp(-dt*3.1);
+          const blend=first||paused ? 1 : 1-Math.exp(-dt*3.1);
           state.y+=((bow+stern+port+starboard)*.25-state.y)*blend;
           state.pitch+=(-Math.atan2(bow-stern,24)*.94-state.pitch)*blend;
           state.roll+=(Math.atan2(starboard-port,7.4)*.76-state.roll)*blend;
-          render.applySceneInstanceChanges({updates:[{handle:ship!,worldMatrix:transform([0,state.y,z],[1,1,1],0,state.pitch,state.roll)}]});
+          world=transform([0,state.y,z],[1,1,1],0,state.pitch,state.roll);
+          render.applySceneInstanceChanges({updates:[{handle:ship!,worldMatrix:world}]});
           hull.position.y=state.y; hull.position.z=z; hull.rotation.x=state.pitch; hull.rotation.z=state.roll;
         }
-        const pose=camera.frame(state.z,dt,width/height);
+        const light=state.night ? nightLights(world) : sunset;
+        const pose=camera.frame(state.z,dt,width/height,state.time,spectrum.waterHeight,reduced);
         ocean.frame(pose.mirror,pose.mirror,state,true);
         render.render(frame(pose.mirror,sky),{target:mirror,directLights:light,terrain:ocean.draw});
         ocean.frame(pose,pose.mirror,state,false);

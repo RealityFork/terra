@@ -32,8 +32,8 @@ const exhibits: Exhibit[] = [
     page: 'stage.html?demo=kinetic-foundry&render=meteorites', poster: 'captures/meteorites.jpg',
   },
   {
-    id: 'black-fairway', title: 'Black Fairway', category: 'Worlds', detail: 'Ocean swells · Ship buoyancy',
-    keywords: 'water, buoyancy, waves', text: 'Follow a galleon through a spectral ocean with live hull motion, foam, and reflections.',
+    id: 'black-fairway', title: 'Black Fairway', category: 'Worlds', detail: 'Spectral waves · Bioluminescence',
+    keywords: 'water, buoyancy, waves, ocean, moonlight, clouds, ship', text: 'Ride the swells beside a galleon at sunset. Switch to moonlight to see its wake glow from the stern.',
     page: 'black-fairway.html', poster: 'previews/black-fairway.webp',
   },
   {

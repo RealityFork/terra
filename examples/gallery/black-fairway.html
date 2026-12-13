@@ -11,19 +11,24 @@
   <canvas aria-label="A pirate galleon sailing through an animated ocean" tabindex="0"></canvas>
   <header>
     <a data-standalone href="./#card-black-fairway" target="_parent">← Demo gallery</a>
-    <h1>Black<br>Fairway</h1>
+    <h1>Black Fairway</h1>
     <p data-standalone><a target="_blank" rel="noopener" href="./?source=black-fairway">View source</a></p>
   </header>
   <section class="controls" aria-label="Scene controls">
+    <fieldset><legend>Light</legend>
+      <button type="button" data-light="sunset" aria-pressed="true">Sunset</button>
+      <button type="button" data-light="night" aria-pressed="false">Moonlight</button>
+    </fieldset>
     <fieldset><legend>Sea state</legend>
       <button type="button" data-sea="0" aria-pressed="false">Calm</button>
       <button type="button" data-sea="1" aria-pressed="true">Swell</button>
       <button type="button" data-sea="2" aria-pressed="false">Storm</button>
     </fieldset>
     <fieldset><legend>Camera</legend>
-      <button type="button" data-view="0" aria-pressed="true">Broadside</button>
+      <button type="button" data-view="0" aria-pressed="false">Broadside</button>
       <button type="button" data-view="1" aria-pressed="false">Bow</button>
       <button type="button" data-view="2" aria-pressed="false">Stern</button>
+      <button type="button" data-view="3" aria-pressed="true">Waterline</button>
     </fieldset>
     <div class="actions">
       <button type="button" id="pause" aria-pressed="false">Pause</button>
@@ -31,7 +36,11 @@
     </div>
   </section>
   <button type="button" id="restore" hidden>Show controls</button>
-  <div id="status" role="status"><p>Loading the galleon and spectral ocean…</p></div>
+  <div id="status" role="status">
+    <img id="stage-poster" alt="" src="/previews/black-fairway.webp">
+    <div><p>Loading the galleon and spectral ocean…</p>
+      <a id="read-source" href="./?source=black-fairway" target="_parent">View source</a></div>
+  </div>
   <footer><span>Terra WebGPU</span><span>Drag to orbit · Scroll to zoom</span></footer>
 </main>
 <script type="module" src="./labs/black-fairway/main.ts"></script>

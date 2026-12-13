@@ -17,14 +17,15 @@ let browser;
 // Capture the same moment of each live scene regardless of display refresh.
 // Only the pilot capture page is affected. Its GPU simulation and render loop
 // run normally, with a fixed 60 Hz presentation clock that stops at the shot.
-const pilots = new Map([['spotlight', 240], ['tidal-cell', 143], ['cloudlift', 462]]);
+const pilots = new Map([['spotlight', 240], ['tidal-cell', 143], ['cloudlift', 462], ['black-fairway', 141]]);
 const pilotsOnly = process.argv.includes('--pilots');
 const pilot = process.argv.find(arg => arg.startsWith('--pilot='))?.slice(8);
 if (pilot !== undefined) assert.ok(pilots.has(pilot), 'Unknown pilot: ' + pilot);
 
 async function installCaptureClock(page) {
   await page.addInitScript(frames => {
-    const limit = frames[new URLSearchParams(location.search).get('demo')];
+    const id = location.pathname.endsWith('/black-fairway.html') ? 'black-fairway' : new URLSearchParams(location.search).get('demo');
+    const limit = frames[id];
     if (!limit) return;
     const schedule = window.requestAnimationFrame.bind(window);
     let frame = 0, last = -1;
@@ -46,6 +47,7 @@ async function capturePilot(page, id) {
   await assertWebGPU(page, false);
   if (id === 'spotlight') await page.locator('.readout').filter({ hasText: 'Wings aligned' }).waitFor();
   if (id === 'cloudlift') await page.locator('.readout').filter({ hasText: '1/1 markers' }).waitFor();
+  if (id === 'black-fairway') await page.locator('#scene').evaluate(scene => scene.classList.add('clean'));
   const bytes = await page.locator('canvas').screenshot({ type: 'png' });
   const image = await page.evaluate(async png => {
     const bitmap = await createImageBitmap(await (await fetch('data:image/png;base64,' + png)).blob());
@@ -116,8 +118,9 @@ async function verifyPilotFallback(browser, home) {
   const page = await browser.newPage({ viewport: { width:390, height:844 } });
   try {
     await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
-    for (const id of pilots.keys()) {
-      await page.goto(new URL('stage.html?demo=' + id, home).href);
+    for (const { id, page: path } of examples) {
+      if (!pilots.has(id)) continue;
+      await page.goto(new URL(path, home).href);
       await page.locator('#status[data-state=error]').waitFor();
       assert.match(await page.locator('#status').textContent(), /WebGPU/);
       assert.ok(await page.locator('#read-source').isVisible());
@@ -141,12 +144,22 @@ async function exercise(page, id) {
   if (id === 'black-fairway') {
     await assertWebGPU(page, false);
     assert.equal(await page.locator('nav[aria-label="Rendering engine"]').count(), 0);
+    assert.equal(await page.getAttribute('[data-view="3"]', 'aria-pressed'), 'true');
+    assert.equal(await page.getAttribute('[data-light="sunset"]', 'aria-pressed'), 'true');
     await page.getByRole('button', { name: 'Storm', exact: true }).click();
     await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.sea) > 1.1);
     await page.click('#pause');
     const time = await page.getAttribute('#scene', 'data-time');
+    await page.getByRole('button', { name: 'Moonlight', exact: true }).click();
+    assert.equal(await page.getAttribute('[data-light="night"]', 'aria-pressed'), 'true');
     await page.getByRole('button', { name: 'Bow', exact: true }).click();
     assert.equal(await page.getAttribute('[data-view="1"]', 'aria-pressed'), 'true');
+    await page.getByRole('button', { name: 'Waterline', exact: true }).click();
+    assert.equal(await page.getAttribute('[data-view="1"]', 'aria-pressed'), 'false');
+    await page.click('#cinema');
+    assert.ok(await page.locator('.controls').isHidden());
+    await page.keyboard.press('Escape');
+    assert.ok(await page.locator('.controls').isVisible());
     assert.equal(await page.getAttribute('#scene', 'data-time'), time);
     await page.click('#pause');
     await page.waitForFunction(last => Number(document.querySelector('#scene').dataset.time) > last, Number(time));
@@ -254,7 +267,7 @@ try {
     if (pilotsOnly && !pilots.has(id)) continue;
     if (capture && !pilots.has(id) && !['million', 'meteorites'].includes(id)) continue;
     await page.setViewportSize({ width: 1312, height: 836 });
-    if (capture && pilots.has(id)) await page.setViewportSize({ width: 1440, height: 900 });
+    if (capture && pilots.has(id)) await page.setViewportSize({ width: 1440, height: id === 'black-fairway' ? 810 : 900 });
     await page.goto(new URL(path, home).href);
     if (id === 'light') await page.click('#interactive');
     await sceneReady(page);
