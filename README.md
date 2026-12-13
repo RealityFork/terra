@@ -1,10 +1,19 @@
-![Terra — a WebGPU 3D engine for coding agents](docs/terra-cover.jpg)
+[![Terra, a WebGPU 3D engine for AI agents](docs/terra-cover.jpg)](#run-the-website)
+
+**[Website](#run-the-website)　·　[39 demos](#explore-39-scenes)　·　[API index](docs/agent/index.md#find-a-public-api)　·　[Agent instructions](AGENTS.md)**
 
 **Terra is a TypeScript 3D engine built for AI coding agents.** Describe what you want to see. Your agent can look up the API for this exact build, adapt a working scene and check the result against a concrete test.
 
-**WebGPU · v0.1.0-alpha.2**
+## Run the website
 
-[Explore the gallery](#explore-39-scenes) · [Try a task](#give-your-agent-a-first-task) · [Agent instructions](AGENTS.md) · [Find an API](docs/agent/index.md#find-a-public-api) · [Source examples](examples/gallery)
+Use Node.js 22. From the repository root, run
+
+```sh
+npm ci
+npm run demo:site
+```
+
+Open the address printed by Vite. Drag **Solar Knot** to rotate it, switch to **Spiral Atlas** or **Caldera**, or open the gallery. The site includes a searchable TypeScript API index. Live scenes need WebGPU. Previews, source and agent briefs work without it.
 
 ## Give your agent a first task
 
@@ -21,14 +30,7 @@ The instructions are **already in the repository**. [Eight skills](.agents/skill
 
 ## Explore 39 scenes
 
-From the repository root, use Node.js 22 and a browser with WebGPU.
-
-```sh
-npm ci
-npm run demo:gallery
-```
-
-Open the URL printed by Vite. Choose a scene and select **View code → Agent brief → Copy**. Paste the brief into your agent and add what you want to change. You can browse the code and briefs even without WebGPU.
+Choose a scene and select **View code → Agent brief → Copy**. Paste the brief into your agent and add what you want to change. For just the [gallery](examples/gallery), use `npm run demo:gallery` after installing dependencies.
 
 [![Spiral Atlas](examples/gallery/previews/spiral.jpg)](examples/gallery/spiral.ts) | [![Caldera](examples/gallery/previews/caldera.jpg)](examples/gallery/caldera.ts) | [![Cascade](examples/gallery/previews/cascade.jpg)](examples/gallery/cascade.ts)
 :---:|:---:|:---:
@@ -53,9 +55,9 @@ node node_modules/@realityfork/terra/dist/agent-kit/setup.mjs --check
 The optional setup step adds one project skill and preserves existing instructions. If your tool doesn't discover skills, point it to `node_modules/@realityfork/terra/dist/agent-kit/docs/agent/index.md`.
 
 <details>
-<summary><strong>Find an API or run the full site</strong></summary>
+<summary><strong>Search the API from a terminal or run City Streaming</strong></summary>
 
-In the Terra checkout, run `npm run demo:site` for the homepage, searchable API index and gallery. Use `npm run demo:collection` to include City Streaming, which fetches Helsinki tiles online.
+Use `npm run demo:collection` to include City Streaming, which fetches Helsinki tiles online.
 
 After building Terra, your agent can also search the index from the terminal.
 

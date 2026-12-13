@@ -6,83 +6,141 @@
   <meta name="theme-color" content="#0b0b0d">
   <link rel="icon" href="../gallery/mark.svg">
   <link rel="stylesheet" href="./style.css">
-  <title>Terra · A WebGPU 3D engine for coding agents</title>
-  <meta name="description" content="Build 3D scenes with an AI coding agent. Terra ships WebGPU rendering, TypeScript APIs, agent skills and 39 interactive examples.">
+  <title>Terra · A WebGPU 3D engine for AI agents</title>
+  <meta name="description" content="Build 3D scenes with an AI coding agent. Explore 39 WebGPU demos with source, copy an agent brief and search Terra’s TypeScript API.">
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8"/></symbol>
+    <symbol id="run" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+  </svg>
   <header class="wrap top">
     <a class="brand" href="./" aria-label="Terra home"><img src="../gallery/mark.svg" alt="" width="34" height="30">Terra</a>
     <nav aria-label="Main">
-      <a href="./#start">Quickstart</a>
       <a href="./gallery/">Gallery</a>
+      <a href="./#start">Quickstart</a>
       <a href="./api.html">API index</a>
-      <a class="github" href="__GITHUB__">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
+    <a class="github" href="__GITHUB__" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.8-.25.8-.56v-2.16c-3.23.7-3.9-1.37-3.9-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.11 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.06.79 2.14v3.21c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
   </header>
   <main class="wrap">
     <section class="hero" aria-labelledby="title">
       <div class="intro">
-        <p class="eyebrow"><span class="dot"></span> WebGPU <span>/</span> TypeScript <span>/</span> __VERSION__</p>
-        <h1 id="title">A 3D engine for<br><em>coding agents.</em></h1>
-        <p class="lead">Describe the scene you want. Terra gives your AI agent the skills, working examples and API reference to build it and check the result.</p>
+        <p class="eyebrow"><span class="dot"></span> WebGPU <span>/</span> TypeScript <span>/</span> v__VERSION__</p>
+        <h1 id="title">A 3D engine for<br><em>AI agents.</em></h1>
+        <p class="lead">Describe a scene. Your coding agent gets the skills, working examples and exact API it needs to build and test it in Terra.</p>
         <div class="buttons">
-          <a class="button primary" href="./gallery/">Explore 39 demos <span aria-hidden="true">↗</span></a>
-          <a class="button" href="#start">Get started <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="./gallery/"><svg aria-hidden="true"><use href="#grid"/></svg>Explore 39 demos</a>
+          <a class="button" href="#start"><svg aria-hidden="true"><use href="#terminal"/></svg>Get started</a>
         </div>
       </div>
-      <figure aria-label="Featured examples">
-        <a class="art" href="./gallery/#solar" id="play">
-          <img src="../gallery/previews/solar.jpg" id="cover" alt="Solar Knot, a glowing trefoil of metallic wires" fetchpriority="high">
-        </a>
+      <figure aria-label="Featured examples" data-scene="solar">
+        <div class="viewport">
+          <div class="orbits" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <a class="art" href="./gallery/#solar" id="play">
+            <img src="../gallery/previews/solar.jpg" id="cover" alt="Solar Knot, a glowing trefoil of metallic wires" fetchpriority="high">
+          </a>
+          <div id="surface"></div>
+          <span id="hint" hidden>Drag to orbit</span>
+        </div>
         <figcaption>
-          <span id="counter">01 / 03</span>
-          <a id="scene" href="./gallery/#solar" aria-live="polite">Solar Knot ↗</a>
-          <button class="arrow" id="prev" aria-label="Previous example">←</button>
-          <button class="arrow" id="next" aria-label="Next example">→</button>
+          <div class="caption">
+            <span id="state">Preview</span>
+            <a id="scene" href="./gallery/#solar"><span id="name" aria-live="polite">Solar Knot</span><svg aria-hidden="true"><use href="#open"/></svg></a>
+          </div>
+          <div class="controls">
+            <button id="toggle" hidden aria-label="Pause animation"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+            <button id="prev" aria-label="Previous example"><svg aria-hidden="true"><use href="#left"/></svg></button>
+            <span id="counter">01 / 03</span>
+            <button id="next" aria-label="Next example"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
         </figcaption>
       </figure>
     </section>
-    <section class="task" aria-labelledby="task-title">
-      <div>
-        <h2 class="eyebrow" id="task-title"><span aria-hidden="true">›_</span> Try this with your agent</h2>
-        <p id="prompt" aria-live="polite">Read AGENTS.md. Add a silver finish to Solar Knot. Keep the original colors as an option. Pause the knot, switch finishes and check that the camera stays still.</p>
+    <section class="featured" aria-labelledby="gallery-title">
+      <div class="row">
+        <h2 id="gallery-title">Featured demos</h2>
+        <a class="more" href="./gallery/">View all 39 <svg aria-hidden="true"><use href="#right"/></svg></a>
       </div>
-      <button class="button copy" data-copy="prompt">Copy prompt</button>
+      <div class="cards">
+        <a href="./gallery/#black-fairway">
+          <div class="shot"><img alt="" src="../gallery/media/previews/black-fairway.webp"><svg aria-hidden="true"><use href="#open"/></svg></div>
+          <h3>Black Fairway</h3><p>Ocean swells and buoyancy</p>
+        </a>
+        <a href="./gallery/#spiral">
+          <div class="shot"><img alt="" src="../gallery/previews/spiral.jpg"><svg aria-hidden="true"><use href="#open"/></svg></div>
+          <h3>Spiral Atlas</h3><p>32,768 stars on the GPU</p>
+        </a>
+        <a href="./gallery/#bloom">
+          <div class="shot"><img alt="" src="../gallery/previews/bloom.jpg"><svg aria-hidden="true"><use href="#open"/></svg></div>
+          <h3>Bloom</h3><p>Procedural flower animation</p>
+        </a>
+        <a href="./gallery/#million">
+          <div class="shot"><img alt="" src="../gallery/media/captures/million.jpg"><svg aria-hidden="true"><use href="#open"/></svg></div>
+          <h3>Million Relics</h3><p>GPU level of detail at scale</p>
+        </a>
+      </div>
     </section>
-    <section id="start" aria-labelledby="getting-started">
+    <section class="kit split" aria-labelledby="kit-title">
       <div>
-        <p class="eyebrow">Quickstart</p>
-        <h2 id="getting-started">From checkout<br>to first frame.</h2>
-        <p class="muted">Use Node.js 22 and a browser with WebGPU. Previews, source and agent briefs also work without a GPU.</p>
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#terminal"/></svg>Agent kit</p>
+        <h2 id="kit-title">Start with a scene.<br>Make it yours.</h2>
+        <p class="muted">Every demo includes source files and a brief your agent can follow. Eight skills cover rendering, gameplay, performance and migration from Three.js or PixiJS.</p>
+        <a class="more" href="./api.html?q=pickRay">Explore the API <svg aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+      <div class="task">
+        <div class="row">
+          <h3>Try a prompt</h3>
+          <select id="example" aria-label="Prompt scene">
+            <option value="solar">Solar Knot</option>
+            <option value="spiral">Spiral Atlas</option>
+            <option value="caldera">Caldera</option>
+          </select>
+        </div>
+        <p id="prompt" aria-live="polite">Read AGENTS.md. Add a silver finish to Solar Knot. Keep the original colors as an option. Pause the knot, switch finishes and check that the camera stays still.</p>
+        <div class="row">
+          <button class="button copy" data-copy="prompt">Copy prompt</button>
+          <a id="source" href="./gallery/?source=solar">View source <svg aria-hidden="true"><use href="#open"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="start" class="split" aria-labelledby="getting-started">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Quickstart</p>
+        <h2 id="getting-started">Run Terra locally.</h2>
+        <p class="muted">Use Node.js 22 and a browser with WebGPU. Previews, source and agent briefs also work without WebGPU.</p>
+        <a class="more" href="__GITHUB__">Get the source on GitHub <svg aria-hidden="true"><use href="#open"/></svg></a>
       </div>
       <ol class="steps">
         <li>
-          <h3>Open Terra in your editor</h3>
-          <p>Run these commands at the repository root, then open the local address printed by Vite.</p>
+          <h3>Open the repository in your editor</h3>
+          <p>Run these commands at the project root and open the local address printed by Vite.</p>
           <div class="command"><pre id="commands">npm ci
 npm run demo:gallery</pre><button class="copy" data-copy="commands">Copy</button></div>
         </li>
         <li>
           <h3>Choose a scene and copy its brief</h3>
-          <p>In the <a href="./gallery/">gallery</a>, open <b>View code → Agent brief → Copy</b>. The brief includes source files, relevant APIs and a test for the finished scene.</p>
+          <p>In the <a href="./gallery/">gallery</a>, open <b>View code → Agent brief → Copy</b>. The brief includes relevant APIs and a test for the finished scene.</p>
         </li>
         <li>
           <h3>Tell your agent what to change</h3>
-          <p>Paste the brief and your request. Point the agent to <code>AGENTS.md</code> if your editor doesn't load it automatically. Ask it to run the scene and report what it verified.</p>
+          <p>Paste the brief and your request. Point the agent to <code>AGENTS.md</code> and ask it to run the scene and show you what changed.</p>
         </li>
       </ol>
     </section>
-    <section class="kit">
-      <h2>Inside the engine</h2>
-      <div class="trio">
-        <div><h3>Rendering at scale</h3><p>GPU level of detail, instancing and visibility checks let you move from a single object to a field of a million knots.</p><a href="./gallery/#million">Fly through Million Relics ↗</a></div>
-        <div><h3>Game systems</h3><p>Add a fixed timestep, input and an optional entity component system when a scene needs gameplay.</p><a href="./gallery/#gatebreaker">Play Gatebreaker ↗</a></div>
-        <div><h3>Eight agent skills</h3><p>Get guidance from project setup to performance tuning. The migration skill covers Three.js, React Three Fiber, PixiJS and @pixi/3d.</p><a href="./api.html?q=pickRay">Inspect pickRay ↗</a></div>
-      </div>
-    </section>
   </main>
   <footer class="wrap">
-    <a href="./">Terra</a><span>__VERSION__</span>
+    <a href="./">Terra</a><span>v__VERSION__</span>
+    <a href="./gallery/">Gallery</a><a href="./api.html">API</a>
     <a href="./gallery/credits.html">Demo credits</a>
     <a href="__GITHUB__">GitHub ↗</a>
   </footer>

@@ -1,6 +1,8 @@
 name: Terra website
 
 on:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       publish:
@@ -17,7 +19,13 @@ concurrency:
 
 jobs:
   build:
+    # Private releases never start an automatic public deployment.
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
     runs-on: ubuntu-latest
+    env:
+      PUBLISH_PAGES: ${{ github.event_name == 'release' || (inputs.publish && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch) }}
+    outputs:
+      upload: ${{ steps.upload.outcome }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -29,24 +37,28 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Check reachable history before publishing
-        if: inputs.publish
+        if: env.PUBLISH_PAGES == 'true'
         run: npm run check:release:history
       - run: npm ci
       - run: npm run build
       - run: npm run build:site
       - run: npm run check:release:artifacts
       - run: npx --no-install playwright-core install --with-deps chromium
-      - run: npm run test:site
+      - name: Check previews and live scenes under the project prefix
+        run: |
+          npm run test:site
+          node scripts/check-site.mjs --software
         env:
           TERRA_BROWSER_CHANNEL: chromium
-      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        if: inputs.publish && github.ref_name == github.event.repository.default_branch
+      - id: upload
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: env.PUBLISH_PAGES == 'true'
         with:
           path: dist/site
 
   deploy:
-    if: inputs.publish && github.ref_name == github.event.repository.default_branch
     needs: build
+    if: needs.build.outputs.upload == 'success'
     runs-on: ubuntu-latest
     permissions:
       pages: write

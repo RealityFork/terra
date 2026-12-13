@@ -3,7 +3,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
-import { webgpuBrowserOptions } from '../config/webgpu-browser.mjs';
+import { assertWebGPU, observeWebGPU, webgpuBrowserOptions } from '../config/webgpu-browser.mjs';
 
 const outDir = resolve(process.env.TERRA_SITE_OUT_DIR || 'dist/site');
 const index = JSON.parse(await readFile('packages/terra-experimental/dist/agent-kit/api.json', 'utf8'));
@@ -14,9 +14,13 @@ const server = await preview({
 const home = server.resolvedUrls.local[0];
 let browser;
 try {
-  browser = await chromium.launch(webgpuBrowserOptions());
+  const software = process.argv.includes('--software');
+  const live = software || process.argv.includes('--live');
+  browser = await chromium.launch(webgpuBrowserOptions({ software }));
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];
+  if (live) await observeWebGPU(page);
+  else await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', r => { if (r.url().startsWith(home) && r.status() >= 400) errors.push(r.url()); });
   const resources = new Set();
@@ -38,7 +42,10 @@ try {
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
     value: { writeText: async text => { window.copied = text; } },
   }));
-  const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const fits = async () => {
+    const [content, viewport] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    assert.ok(content <= viewport, 'Page width ' + content + ' exceeds viewport ' + viewport);
+  };
   await page.goto(home);
   assert.ok((await page.locator('.intro').textContent()).includes(index.version));
   await page.locator('#cover').evaluate(img => img.decode());
@@ -60,7 +67,8 @@ try {
       .intro h1 { font-size:49px; margin:34px 0 0; letter-spacing:-.04em }
       .intro h1 br { display:none }
       .intro h1 em { margin-left:.22em }
-      .art { height:480px }
+      .viewport { height:456px }
+      .intro h1 { white-space:nowrap }
       .buttons,.lead,figcaption { display:none }
     ` });
     if (social) {
@@ -70,7 +78,7 @@ try {
         .intro h1 { font-size:60px; line-height:1.04; margin-top:38px }
         .intro h1 br { display:block }
         .intro h1 em { margin-left:0 }
-        .art { height:560px }
+        .viewport { height:530px }
       ` });
       await mkdir('artifacts', { recursive: true });
     }
@@ -80,14 +88,55 @@ try {
     if (social) assert.ok(jpeg.length < 1_000_000, 'Social preview exceeds 1 MB');
     await page.reload();
   }
+  const cards = page.locator('.featured .cards a');
+  const scenes = await cards.evaluateAll(links => links.map(link => link.hash.slice(1)));
+  assert.deepEqual(scenes, ['black-fairway', 'spiral', 'bloom', 'million']);
+  await cards.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  if (live) {
+    await page.waitForSelector('figure.running canvas');
+    await page.click('#toggle');
+    assert.equal(await page.textContent('#state'), 'Paused');
+    await page.locator('canvas').press('ArrowRight');
+  } else {
+    assert.equal(await page.locator('#surface canvas').count(), 0);
+    assert.ok(await page.locator('#cover').isVisible());
+    assert.ok(await page.locator('#toggle').isHidden());
+  }
   for (const id of ['solar','spiral','caldera']) {
     await page.locator('#cover').evaluate(img => img.decode());
     assert.equal(await page.locator('#scene').evaluate(a => a.hash), '#' + id);
+    assert.equal(await page.inputValue('#example'), id);
+    assert.equal(await page.getAttribute('#source','href'), './gallery/?source=' + id);
+    if (live) {
+      await page.waitForSelector('figure.ready[data-scene=' + id + '] canvas');
+      assert.equal(await page.locator('canvas').count(), 1);
+      assert.equal(await page.textContent('#state'), 'Paused');
+    }
     await page.click('[data-copy=prompt]');
     assert.equal(await page.evaluate(() => window.copied), await page.locator('#prompt').textContent());
     await page.click('#next');
   }
-  await page.setViewportSize({ width: 360, height: 760 });
+  if (live) {
+    await page.evaluate(() => {
+      for (const id of ['prev', 'next', 'next', 'prev']) document.getElementById(id).click();
+    });
+    await page.waitForSelector('figure.ready[data-scene=solar] canvas');
+    await page.click('#toggle');
+    await page.waitForSelector('figure.running');
+    console.log('PASS live showcase, switching and pause', await assertWebGPU(page, software));
+  }
+  await page.selectOption('#example','spiral');
+  assert.match(await page.textContent('#prompt'), /Spiral Atlas/);
+  await page.click('#source');
+  await page.waitForSelector('#files[open] #copy:enabled');
+  assert.equal(await page.locator('#files select option:checked').textContent(), 'spiral.ts');
+  await page.keyboard.press('Escape');
+  await page.getByRole('link', { name: 'Terra home' }).click();
+  await page.waitForURL(home);
+  for (const width of [320, 390, 768, 1024, 360]) {
+    await page.setViewportSize({ width, height: 760 });
+    await fits();
+  }
   await fits();
   await page.getByRole('link', { name: 'API index' }).click();
   await page.waitForSelector('#matches button');
@@ -112,6 +161,7 @@ try {
   await page.getByRole('link', { name: 'Gallery', exact: true }).click();
   await page.locator('#card-spiral').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.card').count(), 39);
+  for (const id of scenes) assert.equal(await page.locator('#card-' + id + ' a[href="#' + id + '"]').count(), 1);
   await page.goto(new URL('gallery/credits.html', home).href);
   await page.locator('#three-license').filter({ hasText: 'MIT' }).waitFor({ state: 'attached' });
   assert.equal(await page.locator('#sponza-license').evaluate(a => fetch(a.href).then(r => r.status)), 200);

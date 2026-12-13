@@ -9,10 +9,16 @@ const api = JSON.parse(await readFile('packages/terra-experimental/dist/agent-ki
 if (api.version !== pkg.version || api.package !== pkg.name) throw new Error('Rebuild Terra before building the site.');
 
 const repo = process.env.GITHUB_REPOSITORY;
-const github = repo ? 'https://github.com/' + repo : 'https://github.com/RealityFork';
+const github = repo ? 'https://github.com/' + repo : 'https://github.com/RealityFork/terra';
 
 await build({
   configFile: false, root, base: './', publicDir: false,
+  resolve: {
+    alias: {
+      '@realityfork/terra/render': resolve('packages/terra-experimental/dist/terra/render.js'),
+      '@realityfork/terra/performance': resolve('packages/terra-experimental/dist/terra/performance.js'),
+    },
+  },
   plugins: [{
     name: 'terra-site-metadata',
     transformIndexHtml: html => html.replaceAll('__VERSION__', pkg.version).replaceAll('__GITHUB__', github),
@@ -26,6 +32,7 @@ await build({
 // Preserve the gallery's relative routes, workers, assets and standalone pages.
 await build({
   configFile: 'config/vite.gallery.config.ts',
+  define: { 'import.meta.env.TERRA_SITE': 'true' },
   build: { outDir: resolve(outDir, 'gallery'), emptyOutDir: false },
 });
 

@@ -56,4 +56,8 @@ npm run test:release-browser
 
 ## Preview the website
 
-`npm run demo:site` serves the homepage, API index and gallery. The production build writes to `dist/site` by default. When overriding `TERRA_SITE_OUT_DIR`, choose an empty directory. The [Pages workflow](../.github/workflows/pages.yml) builds and tests the site on manual dispatch. Publishing requires explicit selection and the default branch. Verify asset permissions, the source commit and site visibility before publishing.
+`npm run demo:site` serves the homepage, API index and gallery. The production build writes to `dist/site` by default. When overriding `TERRA_SITE_OUT_DIR`, choose an empty directory. Run `npm run test:site` for the fallback without WebGPU, `node scripts/check-site.mjs --live` for a hardware adapter or `node scripts/check-site.mjs --software` for SwiftShader.
+
+The [Pages workflow](../.github/workflows/pages.yml) tests the site under a repository prefix. Manual runs build a preview by default. To deploy manually, choose the default branch and enable **publish**. Once the repository is public, publishing a GitHub release or prerelease deploys the site from that tag. Drafts and private releases do not trigger automatic deployment.
+
+Before the first public release, verify asset permissions, review the history and configure GitHub Pages to use GitHub Actions. Check the homepage, `gallery/`, `gallery/#spiral` and `api.html` without signing in. Use the verified homepage URL for the repository website and README links.

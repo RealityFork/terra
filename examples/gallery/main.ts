@@ -2,11 +2,20 @@ import type { play } from './player';
 import type { SceneAction } from './stage';
 import { scenes } from './catalog';
 import { openExhibit, sceneNavigation } from './navigation';
-import { buildCards, preview, exhibits, library, type Card } from './cards';
+import { buildCards, preview, library, type Card } from './cards';
 import { sourceViewer } from './source';
 import { sceneFinder } from './finder';
 
 const el = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+if (import.meta.env.TERRA_SITE) {
+  const brand = el('.brand');
+  const home = document.createElement('a');
+  home.className = brand.className;
+  home.href = '../';
+  home.setAttribute('aria-label', 'Terra home');
+  home.append(...brand.childNodes);
+  brand.replaceWith(home);
+}
 const player = el<HTMLDialogElement>('#player');
 const files = el<HTMLDialogElement>('#files');
 const showCode = sourceViewer(files);
@@ -370,9 +379,11 @@ window.addEventListener('keydown', shortcut);
 window.addEventListener('hashchange', () => route());
 route();
 const requested = new URLSearchParams(location.search).get('source');
-const sample = exhibits.find(entry => entry.id === requested);
+const sample = library.find(entry => entry.id === requested);
 if (sample && !location.hash) {
-  history.replaceState(null, '', location.pathname + '#card-' + sample.id);
-  document.getElementById('card-' + sample.id)?.querySelector('button')?.focus();
+  const featured = sample === scenes[0];
+  history.replaceState(null, '', location.pathname + (featured ? '' : '#card-' + sample.id));
+  const trigger = featured ? el('#source') : el('#card-' + sample.id + ' button');
+  trigger.focus();
   showCode(sample);
 }
