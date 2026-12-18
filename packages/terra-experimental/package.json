@@ -781,6 +781,8 @@
     "dist/terra/renderer/static/static-renderer-patch-gi-lights.js",
     "dist/terra/renderer/static/static-renderer-picking.d.ts",
     "dist/terra/renderer/static/static-renderer-picking.js",
+    "dist/terra/renderer/static/static-renderer-pose-scatter.d.ts",
+    "dist/terra/renderer/static/static-renderer-pose-scatter.js",
     "dist/terra/renderer/static/static-renderer-programmatic-material-update.d.ts",
     "dist/terra/renderer/static/static-renderer-programmatic-material-update.js",
     "dist/terra/renderer/static/static-renderer-programmatic-materials.d.ts",

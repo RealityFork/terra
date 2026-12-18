@@ -7,6 +7,7 @@ Use this map when an agent changes engine or example code. Work from the reposit
 | Change | First check | Follow up |
 | --- | --- | --- |
 | Agent guidance, API metadata or repository links | `npm run test:files -- tests/terra-agent-routes.test.ts "tests/repository/*.test.ts"` | `npm run test:archive-consumer --prefix packages/terra-experimental` installs the package into a temporary application. |
+| Node transform uploads, sparse edits | `npm run test:files -- tests/terra-static-glb-renderer-acceptance.test.ts` | `npm run test:renderer -- node-poses` compares the GPU output with CPU world matrices. |
 | Vertex layout, mesh import, LOD | `npm run test:files -- tests/terra-viewer-geometry.test.ts tests/terra-viewer-attribute-aware-lod-repack.test.ts` | `npm run test:renderer -- lod scene-lod glb-lod picking` |
 | Shaders, materials, lights | `npm run test:files -- tests/terra-pbr-lighting.test.ts tests/terra-gltf-clearcoat.test.ts tests/terra-gltf-sheen.test.ts` | `npm run test:renderer -- lighting normals ibl shadows bloom hdr` |
 | Setup, borrowed resources or device loss | `npm run test:files -- tests/terra-static-renderer-options.test.ts tests/terra-static-glb-renderer-lifecycle-review.test.ts` | `npm run test:release-browser` exercises the installed app and source fixtures. |

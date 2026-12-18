@@ -1,4 +1,5 @@
 import { bindNodePoses, getNodeHierarchyRevision, Node, nodeLocalPose } from '../../scene/scene-graph.ts';
+import { PoseScatter, scatterBytes } from './static-renderer-pose-scatter.ts';
 import type { SceneAssetLimits, TerraSceneInstanceHandle } from './static-renderer-mixed-scene.ts';
 
 export interface NodePlacement {
@@ -80,10 +81,11 @@ class PoseUpload {
   private readonly data: Float32Array;
   private first: number;
   private end = 0;
-  private readonly rows = new Uint32Array(sparseRowLimit);
+  private readonly rows: Uint32Array;
   private edits = 0;
 
-  constructor(private readonly count: number) {
+  constructor(private readonly count: number, capacity = sparseRowLimit) {
+    this.rows = new Uint32Array(capacity);
     this.first = count;
     this.data = new Float32Array(count * 4);
   }
@@ -93,7 +95,7 @@ class PoseUpload {
     data[word] = x; data[word + 1] = y; data[word + 2] = z; data[word + 3] = w;
     if (row < this.first) this.first = row;
     if (row >= this.end) this.end = row + 1;
-    if (this.edits < sparseRowLimit) this.rows[this.edits] = row;
+    if (this.edits < this.rows.length) this.rows[this.edits] = row;
     this.edits++;
   }
 
@@ -103,22 +105,38 @@ class PoseUpload {
   invalidate() {
     this.first = 0;
     this.end = this.count;
-    this.edits = sparseRowLimit + 1;
+    this.edits = this.rows.length + 1;
   }
 
-  upload(queue: GPUQueue, buffer: GPUBuffer, limit: number) {
-    const end = Math.min(this.end, limit);
+  upload(queue: GPUQueue, buffer: GPUBuffer, limit: number, scatter?: PoseScatter, placement = false) {
+    let end = Math.min(this.end, limit);
     if (this.first >= end) return;
     let first = this.first;
     const span = end - first;
-    if (this.edits <= sparseRowLimit && span > 256) {
+    if (this.edits <= this.rows.length && span > 256) {
       const rows = this.rows.subarray(0, this.edits).sort();
-      // Keep at most eight ranges. Merge gaps smaller than a 4 KiB upload.
+      // During a CPU trial only the prefix is resident on the GPU.
+      let length = rows.length;
+      while (rows[length - 1]! >= end) length--;
+      end = rows[length - 1]! + 1;
+      // For a few clusters, copying up to 4 KiB of gaps saves a dispatch.
+      // Bound the write count even when the device has no budget for scatter.
+      const gap = scatter ? 256 : Math.max(256, Math.ceil(span / 8));
+      if (scatter) {
+        let ranges = 1, wasted = 0;
+        for (let i = 1; i < length; i++) {
+          const distance = rows[i]! - rows[i - 1]!;
+          if (distance >= gap) ranges++;
+          else if (distance > 1) wasted += distance - 1;
+          if (ranges > 8 || wasted > 256) {
+            scatter.append(rows, length, this.data, placement);
+            return;
+          }
+        }
+      }
       let last = first;
-      const gap = Math.max(256, Math.ceil(span / 8));
-      for (let i = 1; i < rows.length; i++) {
+      for (let i = 1; i < length; i++) {
         const row = rows[i]!;
-        if (row >= end) break;
         if (row - last >= gap) {
           queue.writeBuffer(buffer, first * 16, this.data.buffer, first * 16, (last + 1 - first) * 16);
           first = row;
@@ -212,11 +230,27 @@ export function createNodeHierarchy(device: GPUDevice, modelBuffer: GPUBuffer, s
   }
   const count = nodes.length;
   const linkBytes = (count + gpuPlacements.length * 2) * 4;
-  const gpuBytes = count * 32 + linkBytes;
-  const cpuBytes = count * 160 + linkBytes + targets.size * 8 +
+  let gpuBytes = count * 32 + linkBytes;
+  let cpuBytes = count * 160 + linkBytes + targets.size * 8 +
     (contiguous ? (gpuPlacements.length - splitIndex) * 8 : 0) + sparseRowLimit * 2 * Uint32Array.BYTES_PER_ELEMENT;
   if (gpuBytes > budget.maxSceneGpuBytes || cpuBytes > budget.maxSceneCpuBytes ||
       Math.max(count * 16, linkBytes) > Math.min(device.limits.maxStorageBufferBindingSize, device.limits.maxBufferSize)) return;
+  // Reserve bounded scratch for both channels without displacing an otherwise valid hierarchy.
+  let capacity = sparseRowLimit;
+  let scatter: PoseScatter | undefined;
+  if (count >= 4096) {
+    const rows = Math.min(4096, Math.floor(count / 16));
+    const bytes = scatterBytes(rows);
+    const extraCpu = bytes + (rows - capacity) * 2 * Uint32Array.BYTES_PER_ELEMENT;
+    if (cpuBytes + extraCpu <= budget.maxSceneCpuBytes && gpuBytes + bytes <= budget.maxSceneGpuBytes &&
+        bytes <= Math.min(device.limits.maxStorageBufferBindingSize, device.limits.maxBufferSize) &&
+        Math.ceil(2 * rows / 64) <= device.limits.maxComputeWorkgroupsPerDimension) {
+      capacity = rows;
+      cpuBytes += extraCpu;
+      gpuBytes += bytes;
+      scatter = new PoseScatter(bytes);
+    }
+  }
   const links = new Uint32Array(linkBytes / 4);
   const parents = nodes.map((node, i) => {
     const parent = node.parent;
@@ -228,7 +262,7 @@ export function createNodeHierarchy(device: GPUDevice, modelBuffer: GPUBuffer, s
     links[offset++] = slot!; links[offset++] = indices.get(node[nodeLocalPose]!)!;
   }
   const poses = nodes.map(node => node[nodeLocalPose]!);
-  const rotations = new PoseUpload(count), placements = new PoseUpload(count);
+  const rotations = new PoseUpload(count, capacity), placements = new PoseUpload(count, capacity);
   const buffers: GPUBuffer[] = [];
   function buffer(label: string, size: number, contents?: Uint32Array) {
     const result = device.createBuffer({ label, size, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
@@ -287,9 +321,21 @@ export function createNodeHierarchy(device: GPUDevice, modelBuffer: GPUBuffer, s
           }
         }
         if (rotations.dirty || placements.dirty) {
-          // A failed write must leave both channels available for retry.
-          rotations.upload(device.queue, rotationBuffer, uploadLimit);
-          placements.upload(device.queue, placementBuffer, uploadLimit);
+          // New edits after an abandoned frame must include any packet never submitted.
+          if (scatter?.pending) {
+            rotations.invalidate();
+            placements.invalidate();
+            scatter.clear();
+          }
+          // Clear the mirrors only after every queue write succeeds.
+          try {
+            rotations.upload(device.queue, rotationBuffer, uploadLimit, scatter);
+            placements.upload(device.queue, placementBuffer, uploadLimit, scatter, true);
+            scatter?.upload(device, rotationBuffer, placementBuffer);
+          } catch (error) {
+            scatter?.clear();
+            throw error;
+          }
           rotations.clear();
           placements.clear();
           pending = true;
@@ -299,13 +345,15 @@ export function createNodeHierarchy(device: GPUDevice, modelBuffer: GPUBuffer, s
       encode(encoder: GPUCommandEncoder) {
         if (!pending) return false;
         const pass = encoder.beginComputePass({ label: 'Terra scene node transforms' });
+        scatter?.encode(pass);
         pass.setPipeline(pipeline); pass.setBindGroup(0, group);
         pass.dispatchWorkgroups(groups); pass.end();
         return true;
       },
-      submitted() { pending = false; },
+      submitted() { pending = false; scatter?.clear(); },
       dispose() {
         unbind();
+        scatter?.dispose();
         for (const buffer of buffers) buffer.destroy();
       },
     };

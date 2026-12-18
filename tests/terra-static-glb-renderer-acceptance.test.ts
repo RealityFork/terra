@@ -4971,6 +4971,86 @@ test('shared node streams keep independent row orders, upload retries and lifeti
   } finally { if (!disposed) await first.dispose(); }
 });
 
+test('sparse node edits combine channels, retry uploads, and preserve the original budget fallback', async () => {
+  const { Node } = await import('../src/terra/render.ts');
+  const { createNodeHierarchy } = await import('../src/terra/renderer/static/static-renderer-node-hierarchy.ts');
+  const count = 4096;
+  const nodes = Array.from({ length: count }, (_, i) => new Node().setLocalTRS(i, 0, 0, 0, 0, 0, 1));
+  const targets = new Map(nodes.map((node, slot) => {
+    const handle = { kind: 'instance', id: String(slot), generation: slot + 1 } as const;
+    return [handle, { node, handle, slot, worldMatrix: new Float32Array(16) }] as const;
+  }));
+  const mock = makeMockGpu();
+  const models = mock.device.createBuffer({ size: count * 256, usage: GPUBufferUsage.STORAGE });
+  const make = (gpu: number, cpu = 1e7) => createNodeHierarchy(mock.device, models, 256, targets, {
+    maxSceneCpuBytes: cpu, maxSceneGpuBytes: gpu, maxSceneTextureBytes: 0, maxDrawCount: count,
+  })!;
+  const baseGpu = count * 44;
+  const limited = make(baseGpu);
+  const cpuLimited = make(1e7, limited.cpuBytes);
+  const full = make(1e7);
+  const write = mock.device.queue.writeBuffer.bind(mock.device.queue);
+  const writes: [string, number][] = [];
+  let reject = false;
+  mock.device.queue.writeBuffer = (buffer, off, data, start, size) => {
+    if (reject && buffer.label === 'Terra sparse node edits') throw Error('packet rejected');
+    writes.push([buffer.label, size ?? data.byteLength]);
+    write(buffer, off, data, start, size);
+  };
+  const upload = (h: typeof full) => {
+    writes.length = 0;
+    assert.ok(h.sync());
+    const encoder = mock.device.createCommandEncoder();
+    assert.ok(h.encode(encoder));
+    mock.device.queue.submit([encoder.finish()]);
+    h.submitted();
+    return writes;
+  };
+  const label = 'Terra node translations and scales';
+  const packet = () => mock.buffers.find(b => b.label === 'Terra sparse node edits');
+  try {
+    assert.equal(cpuLimited.gpuBytes, baseGpu);
+    assert.ok(full.gpuBytes > baseGpu && full.cpuBytes > limited.cpuBytes);
+    for (const h of [limited, cpuLimited, full]) upload(h);
+    for (let i = 0; i < 64; i++) nodes[i]!.setLocalTRS(i, 5, 0, 0, 0, 0, 1);
+    nodes[count - 1]!.setLocalTRS(0, 5, 0, 0, 0, 0, 1);
+    assert.deepEqual(upload(full), [[label, 64 * 16], [label, 16]]);
+    assert.equal(packet(), undefined, 'two direct writes do not allocate a packet');
+    for (let i = 63; i >= 0; i--) {
+      const row = i * 65;
+      nodes[row]!.setLocalTRS(1, i, 0, 0, 0, 0.6, 0.8);
+      nodes[row]!.setLocalTRS(2, i, 0, 0, 0, 1, 0);
+    }
+    for (const h of [limited, cpuLimited]) {
+      upload(h);
+      assert.equal(writes.length, 2);
+      assert.equal(packet(), undefined);
+    }
+    reject = true;
+    assert.throws(() => full.sync(), /packet rejected/);
+    reject = false;
+    nodes[0]!.setLocalTRS(123, 10, 0, 0, 0, 1, 0);
+    assert.deepEqual(upload(full), [['Terra sparse node edits', 4 + 128 * 20]]);
+    const edits = packet()!;
+    assert.equal(edits.size, full.gpuBytes - baseGpu);
+    const words = new DataView(edits.data.buffer, edits.data.byteOffset, edits.data.length);
+    assert.equal(words.getUint32(0, true), 128);
+    assert.equal(words.getUint32(4, true), 0);
+    assert.equal(words.getUint32(4 + 64 * 20, true), 0x80000000);
+    assert.equal(words.getFloat32(8 + 64 * 20, true), 123);
+    assert.equal(full.encode(mock.device.createCommandEncoder()), false);
+    nodes.forEach((node, i) => node.setLocalTRS(i, 9, 0, 0, 0, 0, 1));
+    // All translations changed but only 64 rotations were reset.
+    assert.deepEqual(upload(full), [[label, count * 16], ['Terra sparse node edits', 4 + 64 * 20]]);
+    nodes.forEach((node, i) => node.setLocalTRS(i, 10, 0, 0, 1, 0, 0));
+    assert.deepEqual(upload(full), [['Terra node rotations', count * 16], [label, count * 16]]);
+  } finally {
+    limited.dispose(); cpuLimited.dispose(); full.dispose();
+    models.destroy(); mock.resolveLost();
+  }
+  assert.equal(packet()?.destroyCount, 1);
+});
+
 test('node uploads split distant edits, retry failed writes and ignore unrelated animation', async () => {
   const { createTerraBox, createTerraPbrMaterial, Node } = await import('../src/terra/render.ts');
   const mock = makeMockGpu();

@@ -26,6 +26,7 @@
     "tests/support/terra/viewer-picking-browser-test.ts",
     "tests/terra-bloom-gpu.browser.ts",
     "tests/terra-directional-shadow-lifecycle-browser.ts",
+    "tests/terra-node-poses.browser.ts",
     "tests/terra-instance-position-lod-gpu.browser.ts",
     "tests/terra-public-hdr-exposure.browser.ts",
     "tests/terra-public-programmatic-lod.browser.ts",
