@@ -83,8 +83,9 @@ test('gallery briefs cover every route and point to real examples and recipes', 
 test('portable and opt-in exhibits have distinct routes, source guides and offline assets', () => {
   const local = collection(true);
   const portable = collection(false);
-  assert.equal(portable.length, 30);
-  assert.equal(local.length, 31);
+  assert.equal(portable.length, 31);
+  assert.equal(local.length, 32);
+  assert.ok(portable.some(exhibit => exhibit.id === 'horizon' && exhibit.page === 'horizon.html'));
   const ids = [...scenes, ...local].map(scene => scene.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(Object.keys(guides).sort(), local.map(scene => scene.id).sort());
