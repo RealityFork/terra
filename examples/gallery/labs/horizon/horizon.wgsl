@@ -1,6 +1,6 @@
 // Distances in the image plane are measured in photon-ring radii.
 // Closed-form lens approximation for a nearly edge-on Keplerian disk.
-// The direct and bent rays sample the same orbiting gas at different depths.
+// One projected orbit runs over the shadow and around both limbs of the disk.
 struct Camera {
   viewport: vec2f,
   time: f32,
@@ -80,12 +80,14 @@ fn sky(p: vec2f, r: f32, px: f32) -> vec3f {
 
 // Each octave mixes a radial striation with an azimuthal eddy. The orbital
 // period grows as r^1.5. Bounded shear keeps the filaments intact over long runs.
-fn gas(radial: f32, direction: vec2f, orbit: f32, stretch: f32, speed: f32) -> vec3f {
-  let speedAtR = speed * inverseSqrt(orbit * orbit * orbit);
-  let baseSpeed = speed * .42;
-  let age = 8.0 * sin((cam.time-6.)*.125) + 6.;
-  let d = spin(direction, -cam.time*baseSpeed - age*(speedAtR-baseSpeed));
-  let v = radial * stretch;
+fn advect(direction: vec2f, orbit: f32) -> vec2f {
+  let phase = .56*inverseSqrt(orbit*orbit*orbit);
+  let age = 8.*sin((cam.time-6.)*.125)+6.;
+  return spin(direction,-.18*cam.time-age*(phase-.18));
+}
+
+fn gas(radial: f32, d: vec2f) -> vec3f {
+  let v = radial*7.6;
   let swirl = grain(d * 4.4 + vec2f(v * .18, v*.3)).xy;
   let warp = v + 1.28*swirl.y + .66*grain(d*12. + v*.6).x;
   let flow = vec2f(d.x*29. + d.y*17., warp + .45*d.y);
@@ -109,49 +111,134 @@ fn surfaceHeight(x: f32, open: f32) -> f32 {
   return -.009-.088*open + (.021+.037*open)*min(x*x,1.25);
 }
 
-fn lens(p: vec2f, r: f32, open: f32, px: f32) -> vec3f {
+const innerOrbit = 1.22;
+
+// Unproject a pixel onto one disk. x is the impact parameter along the
+// major axis, z is signed depth in the disk. A streamline is x² + z² = R².
+// The near side projects almost linearly. On the far side the lens limits
+// the orbital radius a ray can reach, turning the ellipse up over the shadow.
+fn orbitPoint(p: vec2f, r: f32, open: f32) -> vec2f {
+  let side = abs(p.x);
+  let nearSlope = .145+.046*open;
+  let farSlope = max(.034,.06+.064*open);
+  let chord = innerOrbit*innerOrbit-p.x*p.x;
+  let nearDepth = sqrt(.5*(chord+sqrt(chord*chord+.148)));
+  let tangentHeight = surfaceHeight(p.x,open) + nearSlope*nearDepth
+    - .045*max(0.,side-1.28) - .044*smoothstep(.81,1.53,side);
+  // A near ray clears the limb as it moves down the screen. Release
+  // the deflection gradually so the front of a ring is a shallow arc.
+  let nearHeight = (surfaceHeight(0.,open)+nearSlope*innerOrbit)*bell(.55*side)
+    - .014*side*side;
+  let v = p.y-mix(tangentHeight,nearHeight,smoothstep(.0,.36,-p.y));
+  let foregroundSlope = nearSlope + .053*smoothstep(.032,.72,-p.y);
+  let flatZ = v*mix(1./foregroundSlope,1./farSlope,smoothstep(-.024,.082,v));
+
+  // Limit line-of-sight depth on the far side. At the tangent the
+  // scale tends to one, so both sides have the same first derivative.
+  let cap = max(0.,innerOrbit + (r-1.147-.009*open)*8.35);
+  let capZ2 = max(.001,cap*cap-p.x*p.x);
+  let farZ = max(0.,flatZ);
+  let coupling = .59*farZ*sqrt(capZ2);
+  let z = flatZ*sqrt(capZ2/(capZ2+farZ*farZ+coupling));
+  return vec2f(p.x,z);
+}
+
+fn primaryDisk(p: vec2f, r: f32, open: f32) -> vec3f {
+  let disk = orbitPoint(p,r,open);
+  let radius = max(.01,length(disk));
+  let dir = disk/radius;
+  let side = abs(p.x);
+  let right = smoothstep(-1.45,1.45,p.x);
+  let front = 1.-smoothstep(-.12,.28,dir.y);
+  let arc = smoothstep(.08,.72,dir.y);
+  let orbit = max(innerOrbit,radius);
+  // Angular magnification varies around a projected orbit. Keep phase
+  // continuous at both tangents, slowing the knots as the path turns.
+  let azimuth = spin(dir,dir.x*(.305*dir.y-.123));
+  let matter = advect(azimuth,orbit);
+  let v = p.y-surfaceHeight(p.x,open);
+  let face = 1.-smoothstep(-.02,.04,v);
+  let clear = mix(smoothstep(1.154,1.2,r),1.,face);
+
+  // Every band, bright core and knot is indexed by the same radius and
+  // advected azimuth, including the two folds beside the photon ring.
+  let clumps = gas(radius,matter);
+  let eddy = grain(matter*6.4+radius*2.7).x;
+  let eddyScale = 1.+.8*(1.-arc);
+  let knot = grain(matter*32.+radius*9.);
+  let warp = radius + eddyScale*(.054*eddy+.014*knot.y+.015*clumps.z);
+  let stripe = grain(vec2f(warp*10.8,matter.y*2.+matter.x*1.6));
+  let fine = grain(vec2f(warp*24.3+.23*stripe.x,matter.x*6.+matter.y*3.));
+  let specks = grain(matter*67.+radius*21.);
+  let pattern = clumps.x*1.24+clumps.y*.54+clumps.z*.65+stripe.g*1.83+fine.z*1.34
+    + knot.z*(1.44-.95*arc)+specks.y*(1.18-.53*arc);
+  let streak = exp2(pattern);
+  let edge = smoothstep(1.056,1.426,warp);
+  let cutoff = 1.-smoothstep(3.49,5.36+1.57*front,radius);
+  let distance = max(0.,warp-innerOrbit);
+  let warmth = smoothstep(1.74,4.,radius);
+  let tint = mix(vec3f(1.,.438,.098),vec3f(1.,.212,.042),warmth);
+  let sideGain = mix(1.43,.78,right)*(1.-.24*bell(p.x*1.6));
+  let body = 3.33*exp(-(1.01-.18*front)*distance)*sideGain;
+  let rim = 1.17*bell((warp-2.62)*19.)+.74*bell((warp-1.98)*24.)
+    +.46*bell((warp-3.68)*19.);
+  let hot = 9.5*bell((warp-1.574)*21.)+.57*bell((warp-1.64)*9.);
+  let tangent = bell(dir.y*2.6);
+  let compression = 1.+(.22+1.45*tangent)*(1.-arc);
+  var light = tint*(body*streak+rim)*compression;
+  let ribbon = bell((warp-2.18)*10.4)+.47*bell((warp-3.08)*11.5);
+  light += vec3f(1.85,1.02,.37)*ribbon*(.34+streak)*(.59+1.95*tangent);
+  light += vec3f(1.,.67,.24)*hot*streak*sideGain;
+  let contact = bell((radius-1.69)*1.58)*bell((side-1.34)*2.24);
+  light += vec3f(18.,9.2,2.7)*contact*mix(1.,.15,right)*streak;
+  light *= edge*cutoff*(1.-.56*front+.29*tangent);
+
+  let beam = (1.-smoothstep(.88,1.53,side))*face*(1.-.5*right);
+  let d = max(0.,radius-innerOrbit);
+  let surface = smoothstep(1.07,1.25,warp);
+  let turbulence = mix(.94,streak,smoothstep(.04,1.24,d));
+  light += (vec3f(58.,16.,3.)*exp(-2.94*d)+vec3f(66.,52.,29.)*exp(-5.65*d))
+    *beam*surface*turbulence;
+  // Finite bright filaments travel with the gas. Their cooler margins
+  // keep their course visible through the glare at either turn.
+  let arms = vec2f(dot(matter,vec2f(-.651,.759)),dot(matter,vec2f(.711,-.703)));
+  let knots = pow(max(arms,vec2f(0.)),vec2f(13.,21.));
+  let run = vec2f(warp-2.19,warp-2.91);
+  let edgeLine = dot(exp2(-run*run*116.),knots);
+  let fire = dot(exp2(-run*run*630.),knots);
+  light *= 1.-.52*edgeLine;
+  light += vec3f(5.8,3.65,1.52)*fire*(.64+.65*streak);
+  let diffuse = vec3f(.22,.06,.021)*exp(-1.06*max(0.,radius-2.67))*edge;
+  light = (light+diffuse)*clear;
+  let gap = max(0.,v);
+  light += vec3f(.73,.38,.14)*exp(-gap*22.+min(0.,v)*7.)*(1.-smoothstep(1.,1.55,side));
+  light += vec3f(.034,.016,.009)*exp(-gap*4.25+min(0.,v)*3.9);
+  light += vec3f(.134,.042,.012)*bell((r-1.26)*7.2)*smoothstep(.07,.55,p.y);
+  let exposure = smoothstep(1.42,2.59,side)*(.69+.3*right)+right*.18*smoothstep(.8,1.32,side);
+  return light/(vec3f(1.)+light*exposure);
+}
+
+// Secondary image visible beneath the foreground, plus the narrow photon ring.
+fn higherImages(p: vec2f, r: f32, open: f32, px: f32) -> vec3f {
   let x = p.x;
   let h = p.y;
   let v = h-surfaceHeight(x,open);
-  let below = 1.0 - smoothstep(-.09,.025,v);
   let right = smoothstep(-.9,.9,x);
   let foot = bell(v*5.)*bell((r-1.22)*2.8);
-  let slope = mix(max(.018, .066 + open*.14), .06, below);
-  // Approximate the disc intersection of rays which bend around the far side.
-  // At grazing angles a circular orbit opens into the flattened outer disk.
-  let height = sqrt(h*h+.0006);
-  let grazing = sqrt(v*v+.0064);
-  let b = max(0.,r-1.);
-  let bend = max(0.,r/mix(height,grazing,foot)-1.);
-  let coord = b / (1. + b*slope*bend) - .012*smoothstep(.03,.25,h)*bell((r-1.32)*3.)
-    - (.007+.012*right)*foot;
-  let q = coord + .006*grain(vec2f(p.x*4.,coord*14.)).r*bell(height*2.7);
-  let dir = normalize(vec2f(x*(.24+.12*open),height));
-  let disc = gas(q,dir,1.4+q*3.,60.,.52);
-  let fall = (1. - smoothstep(.06,.27,height)) * smoothstep(1.4,1.91,r);
-  let edge = mix(.146+.015*open,.133-.034*open,below);
-  let bright = edge + .047-.008*open + .005*disc.z;
-  let inner = smoothstep(edge-.028,edge+.053,q);
-  let outer = 1.-smoothstep(.48,.69,q);
-  let arc = grain(vec2f(coord*88.,dir.x*1.3+cam.time*.27));
-  let lines = grain(vec2f(coord*172.,dir.x*1.8+cam.time*.43));
-  let streak = exp2(disc.x*.85 + disc.y*.96 + disc.z*.26 + arc.g*1.69 + lines.r*1.28);
-  let band = 2.96*exp(-7.8*(q-.175))*inner*outer;
-  let caustic = (6.*bell((q-bright)*183.) + .33*bell((q-bright-.009)*72.))*streak
-     * max(smoothstep(.08,.35,height), .48*foot);
-  let rim = (.1*bell((q-.2)*8.) + .78*bell((q-.33)*225.)
-    + .4*bell((q-.46)*220.) + .7*bell((q-.244)*240.))*inner;
-  let tint = mix(vec3f(1.,.472,.113), vec3f(1.,.235,.046),smoothstep(.24,.57,q));
-  let lensFade = (1.-.84*below)*(1.-.92*fall)*(1.-.28*x/max(r,1.))
-    * (1.-.24*bell(p.x*1.6));
-  var light = tint * ((band*streak+rim)*lensFade);
-  light += vec3f(1.,.71,.31)*caustic*lensFade;
   let face = smoothstep(-.046,.048,v);
-  light *= max(foot*face*3.1,mix(smoothstep(.03,.125,height), smoothstep(.08,.27,height),smoothstep(1.3,2.1,r)));
-  let upperLimb = smoothstep(.02,.31,h);
-  light *= (1.-.975*smoothstep(1.48,2.03+.34*upperLimb,r))
-    * (1.+upperLimb*bell((r-1.53)*3.2)*.56);
-  light += vec3f(.012,.006,.003)*bell((q-edge-.14)*2.85)*smoothstep(.0,.11,b)*(1.-smoothstep(1.48,1.98,r));
+  let b = max(0.,r-1.);
+  let height = sqrt(h*h+.0006);
+  let q = b / (1. + b*.06*max(0.,r/height-1.));
+  let dir = normalize(vec2f(x*(.24+.12*open),-height));
+  let edge = .133-.034*open;
+  let radius = max(.6,innerOrbit+7.8*(q-edge));
+  let disc = gas(radius,advect(dir,radius));
+  let streak = exp2(disc.x*.85+disc.y*.96+grain(vec2f(q*88.,dir.x*1.3+cam.time*.27)).g*1.69);
+  let gate = smoothstep(edge-.028,edge+.053,q)*(1.-smoothstep(.47,.68,q))
+    *smoothstep(.062,.26,-h)*(1.-smoothstep(1.48,1.96,r));
+  var light = vec3f(1.,.45,.102)*.55*exp(-7.8*(q-.175))*streak*gate;
+  let rings = 1.24*bell((q-edge-.042)*176.)+.34*bell((q-edge-.1)*169.);
+  light += vec3f(1.,.65,.29)*rings*streak*gate;
   // The upper image curls into the disk. Its dim lower counterpart stays
   // behind the foreground gas. Follow the bend with the reflected filaments.
   let branch = roundedMin(r-1.,v+.027,.164+.043*right);
@@ -162,7 +249,7 @@ fn lens(p: vec2f, r: f32, open: f32, px: f32) -> vec3f {
   let core = 80.*bell(dr/width) + 1.2*bell(dr/.013);
   let lower = (r-1.) - (.05+.032*right)*bell((v+.042)*10.);
   let echoWidth = max(.00335,.43*px)+.002*foot;
-  let echo = (1.-face)*(.072+6.2*bell((v+.043)*10.))
+  let echo = (1.-face)*(.037+7.3*bell((v+.043)*7.))
     * (bell(lower/echoWidth)+.075*bell(lower/.02));
   light += (vec3f(1.,.4,.082)*core + vec3f(1.,.32,.078)*halo)*turn + vec3f(1.,.4,.082)*echo;
   // Light from the outer limb wraps back under the rim. Use the same
@@ -183,90 +270,6 @@ fn lens(p: vec2f, r: f32, open: f32, px: f32) -> vec3f {
   return light;
 }
 
-fn direct(p: vec2f, open: f32) -> vec3f {
-  let x = p.x;
-  let h = p.y;
-  let side = abs(x);
-  let channel = bell((side-1.115)*10.);
-  let innerHeight = surfaceHeight(x,open) - (.018+.008*open)*channel;
-  let depth = (innerHeight-h)/(1.+.42*open);
-  let z = max(.03, 1.+depth*6.8);
-  let plane = vec2f(x,-z);
-  let orbit = length(plane);
-  let dir = plane/orbit;
-  let profile = gas(depth + .011*x*x,dir,1.+.18*orbit,14.,.54);
-  let stream = vec2f((x-.68*cam.time)*4.7,(depth+.012*x*x)*29.);
-  let knots = grain(stream*.78).x*.83 + grain(stream*2.2).y + grain(stream*4.3).z*.7;
-  let s = max(depth,0.);
-  let flecks = grain(stream*vec2f(6.7,4.2) + 1.4*profile.x).w;
-  let turbulenceGain = exp2(.57*profile.x+.61*profile.y+.66*profile.z+.94*knots+.65*flecks);
-  let right = smoothstep(.1,2.1,x);
-  let beam = (48.*exp(-15.8*s)+10.8*exp(-7.9*s)+.52*exp(-2.93*s))
-     * mix(.88, turbulenceGain,smoothstep(.0,.13,s));
-  let softness = .025+.003*profile.z+.009*smoothstep(.72,1.02,side);
-  let above = max(-depth,0.);
-  let surface = smoothstep(-softness,.014, depth+.003*profile.x+.0018*flecks);
-  let v = h-innerHeight;
-  var front = vec3f(1.,.272,.056) * beam;
-  front += vec3f(61.,47.,26.)*exp(-25.5*s)*mix(.9,turbulenceGain,smoothstep(.02,.16,s));
-  front *= surface * (1.-smoothstep(.85,1.44,side)) *
-    (1.-.86*bell((side-1.11)*8.)*smoothstep(-.04,.018,v));
-  front += vec3f(.41,.21,.068)*exp(-above*28.)*exp(-s*9.);
-  front += vec3f(.78,.48,.175)*bell(depth/.031)*(1.-smoothstep(.88,1.34,side));
-  front += vec3f(.022,.012,.007)*exp(-above*5.)*exp(-s*6.);
-  // See the outer annulus in perspective where the rays miss the shadow.
-  let flatten = .067+.065*open;
-  let lift = (.115+.064*open)*bell((side-1.18)*2.32)*smoothstep(-.14,.28,h);
-  let sideZ = (h + .087 + .014*open - lift)/flatten;
-  let disk = vec2f(x, sideZ);
-  let fixedDir = disk/max(.001,length(disk));
-  // One projected orbit sweeps down the far image, turns at the sky
-  // plane, and returns along the underside of the foreground sheet.
-  let dx = max(0.,side-1.135);
-  let planeDist = v-.006+.014*right;
-  let projected = side + (80.*dx/(1.+3.*dx))*planeDist*planeDist;
-  let sweep = (1.-smoothstep(1.61,2.52,side))*smoothstep(-.37,-.08,v);
-  let diskR = max(.001,mix(length(disk),projected,sweep));
-  let rings = gas(diskR,fixedDir,1.1+diskR*.36,6.6,.68);
-  let lag = inverseSqrt(max(diskR,1.))-.68;
-  let matter = spin(fixedDir,-.41*cam.time - lag*4.8*sin((cam.time-6.)*.127));
-  let ridges = diskR*8.3 + .58*grain(matter*7.+diskR*4.).x + .38*grain(matter*31.+diskR*12.).y;
-  let stripes = grain(vec2f(ridges, matter.y*4. + matter.x*2.));
-  let lace = grain(vec2f(ridges*2.3, matter.x*8.+matter.y*4.));
-  let spiral = rings.x*1.56 + rings.y*.3 + rings.z*.59 + stripes.y*3.2 + lace.z*1.68
-    + .64*cos(17.*diskR+matter.x*3.);
-  let plasma = exp2(spiral) * (1.-smoothstep(3.12,4.3,diskR));
-  let outer = exp(-max(diskR-1.5,0.)*1.38) * (plasma+.092);
-  let flare = bell((h+.04)*10.5)*bell((x+1.19)*3.65)
-     * smoothstep(.906,1.17,side) * (1.-smoothstep(.0,.18,h));
-  let rolloff = smoothstep(1.1,2.63,side);
-  let folded = side - .70*max(0.,h-.03) + .021*rings.z;
-  let edge = smoothstep(.932,1.25,folded) * smoothstep(-.74,-.12,h)
-    * smoothstep(.92,1.18,diskR);
-  let sideHeat = exp(-max(0.,-h-.2)*3.55) * exp(-max(0.,h)*15.)
-    * smoothstep(.87,1.4,folded) * turbulenceGain;
-  let veins = 1. + .48*grain(vec2f(matter.x*40.+ridges*2.,ridges*3.1)).x + .63*rings.x;
-  let back = vec3f(6.7,3.46,.92)*outer*edge*max(.18,veins)
-     + vec3f(.85,.207,.04)*sideHeat;
-  let veil = exp(-abs(h+.108)*4.3) * smoothstep(.87,1.65,folded) * (1.-smoothstep(2.33,4.,side));
-  front *= mix(1., .15, rolloff) * (1.-.58*right);
-  let hot = vec3f(12.,9.,6.)*flare*(.77+.3*plasma);
-  // The back sheet appears only beyond the bend. Its contours must not
-  // run horizontally across the dark channel between the two images.
-  let horizon = side - (1.212+.047*right) - .63*max(v,0.) + .031*rings.z;
-  let clearance = -roundedMin(-horizon,v,.156);
-  let feather = smoothstep(.053,.32,v);
-  let visible = smoothstep(-.044-.111*feather,.071+.32*feather,clearance);
-  let contact = bell((side-1.34)*3.02)*bell(v*6.7);
-  let scatter = vec3f(23.,10.,2.8)*contact*exp2(1.2*rings.z+.68*knots)*(1.-.9*right);
-  let haze = vec3f(.18,.046,.014)*bell((side-1.76)*2.1)*bell((v-.09)*4.7);
-  let sheet = back + hot + scatter + haze + vec3f(.35,.099,.015)*veil;
-  let emission = front + sheet*visible*mix(vec3f(1.),vec3f(1.,.74,.61),feather);
-  // A gradual exposure change across the torus keeps the receding limb amber.
-  let exposure = 1. + smoothstep(1.21,2.08,side)*(.81+.47*right) + right*.21*smoothstep(.86,1.17,side);
-  return emission/(vec3f(1.)+emission*(exposure-1.));
-}
-
 @fragment fn trace(@builtin(position) pos: vec4f) -> @location(0) vec4f {
   let aspect = cam.viewport.x/cam.viewport.y;
   let t = cam.approach;
@@ -279,8 +282,8 @@ fn direct(p: vec2f, open: f32) -> vec3f {
   let r = max(.0001,length(p));
   let bg = sky(p,r,1./scale);
   let shadow = vec3f(.0073,.0036,.0048);
-  let glow = lens(p,r,open,1./scale);
-  let cloud = direct(p,open);
+  let glow = higherImages(p,r,open,1./scale);
+  let cloud = primaryDisk(p,r,open);
   let skyMask = smoothstep(1.19,1.72,r) * smoothstep(.17,.55,abs(p.y));
   let space = mix(shadow,bg,skyMask) / (1. + 24.*(cloud.g+glow.g));
   let rgb = space + glow + cloud*vec3f(1.,.92,.76);
