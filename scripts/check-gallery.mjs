@@ -47,7 +47,7 @@ try {
   const allCards = await page.locator('.cards a').count();
   const links = await page.locator('.cards a').evaluateAll(all => all.map(a => a.hash.slice(1)));
   assert.equal(new Set(links).size, allCards);
-  assert.equal(allCards, 40);
+  assert.equal(allCards, 41);
   assert.equal(await page.locator('.card .scope').count(), 0);
   const core = await page.locator('.card[data-player="core"] a').evaluateAll(all => all.map(a => a.hash.slice(1)));
   assert.deepEqual(core, ['solar', 'caldera', 'spiral', 'cascade', 'wave', 'island', 'pulse', 'drift', 'bloom', 'studio']);

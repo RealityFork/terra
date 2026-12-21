@@ -17,7 +17,7 @@ let browser;
 // Capture the same moment of each live scene regardless of display refresh.
 // Only the pilot capture page is affected. Its GPU simulation and render loop
 // run normally, with a fixed 60 Hz presentation clock that stops at the shot.
-const pilots = new Map([['spotlight', 240], ['tidal-cell', 143], ['cloudlift', 462], ['black-fairway', 141], ['fourier', 2]]);
+const pilots = new Map([['spotlight', 240], ['tidal-cell', 143], ['cloudlift', 462], ['black-fairway', 141], ['fourier', 2], ['horizon', 300]]);
 const pilotsOnly = process.argv.includes('--pilots');
 const pilot = process.argv.find(arg => arg.startsWith('--pilot='))?.slice(8);
 if (pilot !== undefined) assert.ok(pilots.has(pilot), 'Unknown pilot: ' + pilot);
@@ -47,7 +47,7 @@ async function capturePilot(page, id) {
   await assertWebGPU(page, false);
   if (id === 'spotlight') await page.locator('.readout').filter({ hasText: 'Wings aligned' }).waitFor();
   if (id === 'cloudlift') await page.locator('.readout').filter({ hasText: '1/1 markers' }).waitFor();
-  if (id === 'black-fairway' || id === 'fourier') await page.locator('#scene').evaluate(scene => scene.classList.add('clean'));
+  if (id === 'black-fairway' || id === 'fourier' || id === 'horizon') await page.locator('#scene').evaluate(scene => scene.classList.add('clean'));
   const bytes = await page.locator('canvas').screenshot({ type: 'png' });
   const image = await page.evaluate(async png => {
     const bitmap = await createImageBitmap(await (await fetch('data:image/png;base64,' + png)).blob());
@@ -107,6 +107,10 @@ async function verifyPilotReentry(page, id) {
     await page.locator('.readout').filter({ hasText: 'Wings aligned' }).waitFor();
     await page.locator('canvas').press('ArrowRight');
     assert.equal(await page.getByRole('slider', { name: 'Lamp position' }).inputValue(), '2');
+  } else if (id === 'horizon') {
+    assert.equal(await page.getAttribute('#scene', 'data-time'), '0.000');
+    await page.getByRole('button', { name: 'Resume', exact: true }).click();
+    await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.time) > 0);
   } else if (id === 'fourier') {
     assert.equal(await page.getAttribute('#audio', 'src'), null);
     assert.equal(await page.getAttribute('#scene', 'data-time'), '0.000');
@@ -135,6 +139,27 @@ async function verifyPilotFallback(browser, home) {
 }
 
 async function exercise(page, id) {
+  if (id === 'horizon') {
+    const scene = page.locator('#scene');
+    await page.keyboard.press('Space');
+    for (const t of [0, 6, 12, 6]) {
+      await page.locator('#seek').fill(String(t));
+      await page.waitForFunction(value => document.querySelector('#scene').dataset.time === value, t.toFixed(3));
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await sceneReady(page);
+    assert.equal(await scene.getAttribute('data-time'), '6.000');
+    await page.setViewportSize({ width: 3840, height: 2160 });
+    await page.waitForFunction(() => document.querySelector('canvas').width === 3840 ||
+      document.querySelector('#status').dataset.state === 'error');
+    await sceneReady(page);
+    assert.deepEqual(await page.locator('canvas').evaluate(c => [c.width, c.height]), [3840, 2160]);
+    await page.setViewportSize({ width: 1312, height: 836 });
+    await page.keyboard.press('KeyR');
+    await page.locator('#scene[data-time="0.000"]').waitFor();
+    await page.keyboard.press('Space');
+    await page.waitForFunction(() => Number(document.querySelector('#scene').dataset.time) > 0);
+  }
   if (id === 'fourier') {
     const scene = page.locator('#scene');
     const audio = page.locator('#audio');
@@ -321,7 +346,7 @@ try {
     if (pilotsOnly && !pilots.has(id)) continue;
     if (capture && !pilots.has(id) && !['million', 'meteorites'].includes(id)) continue;
     await page.setViewportSize({ width: 1312, height: 836 });
-    if (capture && pilots.has(id)) await page.setViewportSize({ width: 1440, height: id === 'black-fairway' ? 810 : 900 });
+    if (capture && pilots.has(id)) await page.setViewportSize({ width: 1440, height: id === 'black-fairway' || id === 'horizon' ? 810 : 900 });
     await page.goto(new URL(path, home).href);
     if (id === 'light') await page.click('#interactive');
     await sceneReady(page);

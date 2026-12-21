@@ -53,12 +53,12 @@ export async function checkNavigation(page) {
   await page.keyboard.press('Escape');
   await focused(page.locator('#expand'));
   await page.keyboard.press(']');
-  await page.waitForURL('**/#kinetic-foundry');
+  await page.waitForURL('**/#horizon');
   await page.frameLocator('#exhibit').locator('#status[data-state=error]').waitFor();
   await page.goBack();
   await page.waitForURL('**/#cascade');
   await page.goForward();
-  await page.waitForURL('**/#kinetic-foundry');
+  await page.waitForURL('**/#horizon');
   await page.keyboard.press('Escape');
   await page.locator('#player').waitFor({ state: 'hidden' });
   assert.equal(new URL(page.url()).hash, '');

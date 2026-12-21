@@ -1,6 +1,6 @@
 # Terra 0.1.0-alpha.2
 
-This source release targets desktop WebGPU. The API can change during the alpha. Start with the [gallery](../README.md#explore-40-scenes) or build an ESM application with [the renderer](../packages/terra-experimental/README.md#current-limits). The runtime and ECS are optional.
+This source release targets desktop WebGPU. The API can change during the alpha. Start with the [gallery](../README.md#explore-41-scenes) or build an ESM application with [the renderer](../packages/terra-experimental/README.md#current-limits). The runtime and ECS are optional.
 
 ## What to try
 
@@ -50,7 +50,7 @@ npm run test:release-browser
 ```
 
 - The site check serves the built project under a repository prefix. It verifies prompts, API lookup, gallery navigation and a narrow viewport.
-- Gallery checks cover the ten core examples and 30 additional labs. Exercise local GLB and audio input, invalid input recovery, scene switches, motion, LOD and adapter selection.
+- Gallery checks cover the ten core examples and 31 additional labs. Exercise local GLB and audio input, invalid input recovery, scene switches, motion, LOD and adapter selection.
 - The release browser check installs a packaged build in a temporary application and verifies imports, declarations, the agent kit, first frames, resize, device recovery and [renderer fixtures](../config/renderer-fixtures.mjs). Run `npm run test:release-soak` for repeated scene replacement.
 - For a focused renderer change, use `npm run test:renderer -- --list` and then select the affected pages. On software WebGPU, use `npm run test:release-browser:software` and `npm run test:gallery -- --software`. Report hardware and software results separately.
 

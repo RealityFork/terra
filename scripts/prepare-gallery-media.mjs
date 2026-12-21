@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const origin = process.argv[2];
 if (!origin) throw new Error('Provide the public directory of the original Terra Demos collection');
 const output = fileURLToPath(new URL('../examples/gallery/media/', import.meta.url));
-const bundled = ['fourier', 'light', 'black-fairway', 'gatebreaker', 'crowd-clash', 'lookout', 'keyframes', 'gi', 'city'];
+const bundled = ['fourier', 'horizon', 'light', 'black-fairway', 'gatebreaker', 'crowd-clash', 'lookout', 'keyframes', 'gi', 'city'];
 const scenes = [
   'fox-crossing', 'parcel-switch', 'cloudlift', 'frostgarden', 'canopy-atlas', 'kinetic-foundry',
   'chromatic-ribbons', 'tidal-cell', 'skin', 'herd', 'terrain', 'terrain-raycast', 'reflections',

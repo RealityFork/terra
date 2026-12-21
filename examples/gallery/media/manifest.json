@@ -154,5 +154,9 @@
   "previews/fourier.webp": {
     "bytes": 289326,
     "sha256": "8b063712a398a0125f0283e6f69ef2fd402d02dc476726bf8a4c9507d473fc4f"
+  },
+  "previews/horizon.webp": {
+    "bytes": 165684,
+    "sha256": "07a9124189a487b37719600e5668f2204262d00ef746780465b245a2c96012b7"
   }
 }

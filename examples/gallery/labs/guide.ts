@@ -7,6 +7,12 @@ export const guides: Record<string, { goal: string; recipe: string; files: strin
     files: ['fourier/main.ts', 'fourier/score.ts', 'fourier/fft.js', 'fourier/field.ts', 'fourier/field.wgsl', 'fourier/life.wgsl', 'fourier/trails.wgsl', 'common.ts'],
     check: 'In Auto, compare Eclipse at 0:07, DNA at 0:14, Seraph at 0:24 and Bloom at 0:36. Check that the cycle restarts at 0:45. Check that the trails and light shafts move with the grains. Seek back and check the same folds return. Switch forms, mute, resume and exit while the track plays.',
   },
+  'horizon': {
+    goal: 'Use createTerraStaticGlbRenderer with a custom TerraTerrainDraw in its HDR pass. Project the near side of the disk and curve the far side into the foreground at both limbs. Sample one star field with a signed lens map. Its sign reverses the angular motion of the secondary image. Keep the orbital clock running forward during the camera return.',
+    recipe: 'vfx.md',
+    files: ['horizon/main.ts', 'horizon/lens.ts', 'horizon/horizon.wgsl', 'common.ts'],
+    check: 'Pause and scrub from 0 to 12 seconds. At 6 seconds, check both junctions for an unbroken curl of light. Step with the arrow keys to see stars on either side of the lensing arcs travel in opposite directions. Drag to tilt and roll, zoom with the wheel and double-click to reset. Restart and confirm that the returning camera keeps the gas moving forward.',
+  },
   'light': {
     goal: 'Keep free flight separate from the score clock. Load the audio and score on request and synchronize camera cuts to playback time.',
     recipe: 'vfx.md',

@@ -18,6 +18,12 @@ const exhibits: Exhibit[] = [
     page: 'fourier.html', poster: 'previews/fourier.webp',
   },
   {
+    id: 'horizon', title: 'Event Horizon', category: 'Effects', detail: 'Gravitational lensing · HDR',
+    keywords: 'black hole accretion disk photon ring stars space plasma gravitational lensing procedural shader HDR',
+    text: 'Follow a twelve-second approach to a black hole. Tilt the disk and see its far side sweep above the shadow and curl underneath.',
+    page: 'horizon.html', poster: 'previews/horizon.webp',
+  },
+  {
     id: 'kinetic-foundry', title: 'Kinetic Foundry', category: 'Simulation', detail: '60,000 spheres · GPU collisions',
     keywords: 'compute shaders, collisions, particles bubbles gpu physics', text: 'Guide a glowing opal through up to 60,000 spheres. Compare all-pairs GPU collisions with the original WebGPU experiment.',
     page: 'stage.html?demo=kinetic-foundry', poster: 'previews/kinetic-foundry.webp',
